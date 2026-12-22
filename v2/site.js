@@ -180,3 +180,26 @@ document.addEventListener('click', e => { if (!e.target.closest('.pin')) documen
   });
   draw();
 })();
+
+// Header: hide while scrolling down, show again as soon as the reader scrolls up
+(() => {
+  let last = scrollY, ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, d = y - last;
+      const menuOpen = document.querySelector('header nav.open, .loc-panel:not([hidden])');
+      if (y < 80 || d < -4 || menuOpen) document.body.classList.remove('hide-head');
+      else if (d > 6) document.body.classList.add('hide-head');
+      if (Math.abs(d) > 4) last = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+
+// Shop: each product rises in as it reaches the screen
+(() => {
+  const t = document.querySelectorAll('.tile'); if (!t.length) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  t.forEach(x => io.observe(x));
+})();

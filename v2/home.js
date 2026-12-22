@@ -182,3 +182,34 @@
   addEventListener('resize', draw);
   draw();
 })();
+
+// Music from the chlorella story to the end of the page. Browsers only allow sound after the visitor has
+// tapped or clicked something, so until then the small button pulses; one tap turns it on. Off stays off.
+(() => {
+  const a = document.getElementById('music'), b = document.getElementById('snd'), chl = document.getElementById('chlorella');
+  if (!a || !b || !chl) return;
+  const KEY = 'nl-music';
+  let want = sessionStorage.getItem(KEY) !== 'off', zone = false, fadeT = 0;
+  const fade = (to, then) => {
+    clearInterval(fadeT); const step = (to - a.volume) / 20;
+    fadeT = setInterval(() => { const v = a.volume + step; if ((step > 0 && v >= to) || (step <= 0 && v <= to)) { a.volume = Math.max(0, Math.min(1, to)); clearInterval(fadeT); then && then(); } else a.volume = Math.max(0, Math.min(1, v)); }, 40);
+  };
+  const play = () => {
+    if (a.preload === 'none') { a.preload = 'auto'; }
+    a.volume = a.paused ? 0 : a.volume;
+    a.play().then(() => { b.setAttribute('aria-pressed', 'true'); b.classList.remove('hint'); fade(.45); })
+      .catch(() => { b.setAttribute('aria-pressed', 'false'); b.classList.add('hint'); });
+  };
+  const stop = () => { b.setAttribute('aria-pressed', 'false'); fade(0, () => a.pause()); };
+  const check = () => {
+    const r = chl.getBoundingClientRect(), now = r.top < innerHeight * .5;
+    if (now === zone) return; zone = now;
+    b.classList.toggle('show', zone);
+    if (zone && want) play(); else if (!zone && !a.paused) stop();
+  };
+  b.addEventListener('click', () => { want = a.paused; sessionStorage.setItem(KEY, want ? 'on' : 'off'); want ? play() : stop(); });
+  // the first tap anywhere in the zone counts as permission
+  addEventListener('pointerdown', e => { if (zone && want && a.paused && e.target !== b && !e.target.closest('#snd')) play(); }, { passive: true });
+  addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
+  check();
+})();

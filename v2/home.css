@@ -306,3 +306,31 @@
 #chlorella .credit{font-size:11px;color:rgba(255,255,255,.45);margin-top:40px}
 @media (max-width:1000px){.panel{grid-template-columns:1fr}}
 [dir=rtl] #chlorella .tint{background:linear-gradient(270deg,rgba(5,14,9,.86) 0%,rgba(5,14,9,.55) 45%,rgba(5,14,9,.12) 100%),linear-gradient(0deg,rgba(5,14,9,.5),transparent 30%)}
+
+/* ===== round 2 (22 Dec) ===== */
+/* Twenty years: photos on a tilted plane, columns drifting up and down (never stops) */
+.collage{position:relative;z-index:1;height:min(88vh,860px);margin:64px calc(var(--pad) * -1) 0;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 14%,#000 82%,transparent) intersect,linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.collage .view{position:absolute;inset:0;perspective:1500px}
+.collage .plane{--w:clamp(200px,19vw,320px);position:absolute;left:50%;top:50%;display:flex;gap:calc(var(--w) * .09);transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(22deg) rotateY(9deg) rotateZ(-16deg)}
+.collage .col{display:flex;flex-direction:column;animation:colDown 60s linear infinite}
+.collage .col.up{animation-name:colUp}
+.collage .col:nth-child(3){animation-duration:75s}
+.collage .run{display:flex;flex-direction:column;gap:calc(var(--w) * .09);padding-bottom:calc(var(--w) * .09)}
+.collage img{display:block;width:var(--w);height:calc(var(--w) * .75);object-fit:cover;border-radius:calc(var(--w) * .05);box-shadow:0 18px 40px -18px rgba(0,0,0,.7);filter:saturate(.95)}
+@keyframes colDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes colUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.gnote{text-align:center;margin-top:8px}
+@media (max-width:760px){.collage{height:70vh;margin-inline:-20px}.collage .plane{--w:46vw}}
+@media (prefers-reduced-motion:reduce){.collage .col{animation:none}}
+
+/* Sound for the chlorella story onwards: a small round button, top right */
+#snd{position:fixed;top:76px;inset-inline-end:clamp(16px,3vw,44px);z-index:26;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.55);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s,top .4s}
+#snd.show{opacity:1;pointer-events:auto}
+#snd svg{width:18px;height:18px}
+#snd .on{display:none}#snd[aria-pressed=true] .on{display:block}#snd[aria-pressed=true] .off{display:none}
+#snd.hint::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:1.5px solid #02cff6;animation:ping 2.2s ease-out infinite}
+body.hide-head #snd{top:14px}
+@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.collage .plane{width:max-content}
+.collage .col,.collage .run,.collage img{flex:none}
+.collage img{max-width:none}
