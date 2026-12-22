@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797923603">
+<link rel="stylesheet" href="../site.css?v=1797938975">
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -31,7 +31,13 @@
     <div class="lines" aria-live="polite"></div>
     <aside class="sumbox">
       <h2>الملخص</h2>
-      <dl><dt>المنتجات</dt><dd class="n">0</dd><dt>المجموع الفرعي</dt><dd class="sub">0</dd><dt>التوصيل</dt><dd><span class="tbc">To be confirmed</span></dd></dl>
+      <dl><dt>المنتجات</dt><dd class="n">0</dd><dt>المجموع الفرعي</dt><dd class="sub">0</dd><dt>التوصيل</dt><dd class="shipfee">يُحسب عند الدفع</dd></dl>
+      <fieldset class="ship" data-sg>
+        <legend>التوصيل</legend>
+        <label class="opt"><input type="radio" name="ship" value="deliver" checked><span><b>التوصيل إلى المنزل</b><small>عبر SingPost، مع التتبع وتحديثات الرسائل القصيرة. خلال 3 أيام عمل.</small></span><em class="fee" data-fee="deliver"></em></label>
+        <label class="opt"><input type="radio" name="ship" value="collect"><span><b>الاستلام من مكتبنا</b><small>7 Temasek Boulevard, #12-7 Suntec Tower One. نرسل لك رسالة عندما يكون جاهزًا.</small></span><em class="fee" data-fee="collect"></em></label>
+      </fieldset>
+      <p class="ship-other" hidden>يتولى فريقنا المحلي ترتيب التوصيل إلى الإمارات. سنؤكد لك التكلفة قبل الدفع.</p>
       <p class="tot"><span>الإجمالي</span><b class="sub">0</b></p>
       <button class="btn dark go" type="button">إتمام الطلب</button>
       <p class="pay">دفع آمن بالبطاقة وPayNow والمحافظ الإلكترونية عبر HitPay. <span class="tbc">Checkout being set up.</span></p>
@@ -58,8 +64,8 @@
     <div class="row"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">أضف إلى السلة</button></div></div>
 </a></div></section>
 </main>
-<span id="w-remove" hidden>إزالة</span><span id="w-each" hidden>للواحد</span>
-<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "AED 188", "amount": "188", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "AED 78", "amount": "78", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "AED 188", "amount": "188", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "AED"; window.CHECKOUT_URL = "";</script>
+<span id="w-calc" hidden>يُحسب عند الدفع</span><span id="w-free" hidden>مجانًا</span><span id="w-freeover" hidden>توصيل مجاني للطلبات فوق</span><span id="w-remove" hidden>إزالة</span><span id="w-each" hidden>للواحد</span>
+<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "AED 188", "amount": "188", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "AED 78", "amount": "78", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "AED 188", "amount": "188", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "AED"; window.CHECKOUT_URL = ""; window.SHIP = {"courier": "SingPost", "deliver": {"fee": null, "free_over": null}, "collect": {"fee": 0}};</script>
 <footer class="site-foot">
   <div>
     <img src="../logo-clear.png" alt="NobleLife">
@@ -103,7 +109,7 @@
   </section>
 </dialog>
 <span id="w-cart" hidden>السلة</span><span id="w-added" hidden>تمت الإضافة</span><span id="w-soon" hidden>الدفع الإلكتروني متاح قريبًا. للطلب الآن، راسلنا على واتساب.</span>
-<script src="../site.js?v=1797923603"></script>
+<script src="../site.js?v=1797938975"></script>
 
 </body>
 </html>

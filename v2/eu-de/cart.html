@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797923603">
+<link rel="stylesheet" href="../site.css?v=1797938975">
 
 
 </head>
@@ -31,7 +31,13 @@
     <div class="lines" aria-live="polite"></div>
     <aside class="sumbox">
       <h2>Übersicht</h2>
-      <dl><dt>Artikel</dt><dd class="n">0</dd><dt>Zwischensumme</dt><dd class="sub">0</dd><dt>Lieferung</dt><dd><span class="tbc">To be confirmed</span></dd></dl>
+      <dl><dt>Artikel</dt><dd class="n">0</dd><dt>Zwischensumme</dt><dd class="sub">0</dd><dt>Lieferung</dt><dd class="shipfee">Wird an der Kasse berechnet</dd></dl>
+      <fieldset class="ship" data-sg>
+        <legend>Lieferung</legend>
+        <label class="opt"><input type="radio" name="ship" value="deliver" checked><span><b>Lieferung nach Hause</b><small>Mit SingPost, mit Sendungsverfolgung und SMS-Updates. Innerhalb von 3 Werktagen.</small></span><em class="fee" data-fee="deliver"></em></label>
+        <label class="opt"><input type="radio" name="ship" value="collect"><span><b>Abholung in unserem Büro</b><small>7 Temasek Boulevard, #12-7 Suntec Tower One. Wir schreiben Ihnen, sobald es bereit ist.</small></span><em class="fee" data-fee="collect"></em></label>
+      </fieldset>
+      <p class="ship-other" hidden>Die Lieferung nach Europa organisiert unser Team vor Ort. Wir bestätigen Ihnen die Kosten, bevor Sie bezahlen.</p>
       <p class="tot"><span>Gesamt</span><b class="sub">0</b></p>
       <button class="btn dark go" type="button">Zur Kasse</button>
       <p class="pay">Sichere Zahlung per Karte, PayNow und E-Wallet über HitPay. <span class="tbc">Checkout being set up.</span></p>
@@ -58,8 +64,8 @@
     <div class="row"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">In den Warenkorb</button></div></div>
 </a></div></section>
 </main>
-<span id="w-remove" hidden>Entfernen</span><span id="w-each" hidden>je Stück</span>
-<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "39 €", "amount": "39", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "13 €", "amount": "13", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "39 €", "amount": "39", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "EUR"; window.CHECKOUT_URL = "";</script>
+<span id="w-calc" hidden>Wird an der Kasse berechnet</span><span id="w-free" hidden>Kostenlos</span><span id="w-freeover" hidden>Kostenlose Lieferung ab</span><span id="w-remove" hidden>Entfernen</span><span id="w-each" hidden>je Stück</span>
+<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "39 €", "amount": "39", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "13 €", "amount": "13", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "39 €", "amount": "39", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "EUR"; window.CHECKOUT_URL = ""; window.SHIP = {"courier": "SingPost", "deliver": {"fee": null, "free_over": null}, "collect": {"fee": 0}};</script>
 <footer class="site-foot">
   <div>
     <img src="../logo-clear.png" alt="NobleLife">
@@ -103,7 +109,7 @@
   </section>
 </dialog>
 <span id="w-cart" hidden>Warenkorb</span><span id="w-added" hidden>Hinzugefügt</span><span id="w-soon" hidden>Die Kasse öffnet bald. Bitte bestellen Sie bis dahin per WhatsApp.</span>
-<script src="../site.js?v=1797923603"></script>
+<script src="../site.js?v=1797938975"></script>
 
 </body>
 </html>

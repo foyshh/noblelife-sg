@@ -369,7 +369,7 @@ dialog.quiz .note,dialog.quiz .care-note{font-size:13px}
 /* Cart */
 .cartp .cwrap{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
 .cartp .lines{border-top:1px solid var(--line)}
-.cartp .line{display:grid;grid-template-columns:96px 1fr auto auto;grid-template-areas:"pic info qty tot" "pic info rm rm";gap:6px 22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);animation:rise .5s both}
+.cartp .line{display:grid;grid-template-columns:96px 1fr auto auto;grid-template-areas:"pic info qty tot" "pic info rm rm";gap:6px 22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .cartp .line>a{grid-area:pic}.cartp .line img{width:96px;height:96px;border-radius:12px;object-fit:cover}
 .cartp .li{grid-area:info;display:grid;gap:2px}.cartp .li small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a877f}
 .cartp .li a{text-decoration:none;font-size:20px}.cartp .li span{font-size:14px;color:#6b685f}
@@ -431,3 +431,16 @@ header nav a{color:#3a3833}
 .tile.in{opacity:1;transform:none}
 @media(max-width:900px){.tile,.tile:nth-child(even){grid-template-columns:1fr;min-height:0}.tile:nth-child(even) .pic{order:0}.tile .pic{min-height:0;aspect-ratio:1}}
 @media (prefers-reduced-motion:reduce){.tile{opacity:1;transform:none}}
+
+/* Cart: delivery choice */
+.sumbox .ship{border:0;padding:0;margin:18px 0 6px;display:grid;gap:10px}
+.sumbox .ship legend{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b675f;margin-bottom:8px}
+.sumbox .opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px 16px;border:1px solid rgba(30,30,30,.14);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.sumbox .opt:has(input:checked){border-color:#1e1e1e;background:rgba(2,207,246,.06)}
+.sumbox .opt input{accent-color:#1e1e1e;margin-top:3px}
+.sumbox .opt b{display:block;font-size:15px}
+.sumbox .opt small{display:block;font-size:13px;line-height:1.45;color:#6b675f;margin-top:3px}
+.sumbox .opt .fee{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.sumbox .ship-other{font-size:14px;line-height:1.5;color:#55524b;margin:14px 0}
+@media(max-width:480px){.sumbox .opt{grid-template-columns:auto 1fr}.sumbox .opt .fee{grid-column:2}}
+.sumbox .opt{grid-template-columns:auto 1fr}.sumbox .opt .fee{grid-column:2;margin-top:-4px}

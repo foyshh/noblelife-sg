@@ -139,6 +139,9 @@ document.addEventListener('click', e => { if (!e.target.closest('.pin')) documen
 (() => {
   const root = document.querySelector('.cartp'); if (!root || !window.CATALOG) return;
   const $ = s => root.querySelector(s), lines = $('.lines'), C = window.CATALOG;
+  // catalog paths are from the site root; country folders (/ae-en/ etc.) sit one level down
+  const base = (document.querySelector('script[src*="site.js"]') || {}).src || location.href;
+  const at = u => new URL(u, base).href;
   const lang = document.documentElement.lang || 'en';
   // write totals the way the page writes its prices (S$55, AED 120, 55 €)
   const tpl = (Object.values(C).map(p => p.price).find(t => /\d/.test(t)) || '');
@@ -151,14 +154,24 @@ document.addEventListener('click', e => { if (!e.target.closest('.pin')) documen
     lines.innerHTML = slugs.map(s => {
       const p = C[s], q = cart[s], a = parseFloat(p.amount);
       if (isNaN(a)) unknown = true; else sum += a * q; n += q;
-      return `<div class="line" data-s="${s}"><a href="${p.url}"><img src="${p.img}" alt=""></a>
+      return `<div class="line" data-s="${s}"><a href="${p.url}"><img src="${at(p.img)}" alt=""></a>
         <div class="li"><small>${p.kind}</small><a href="${p.url}"><b>${p.name}</b></a><span>${p.price} ${w('w-each') || 'each'}</span></div>
         <div class="qty"><div class="step"><button class="minus" type="button" aria-label="One fewer">&minus;</button><span>${q}</span><button class="plus" type="button" aria-label="One more">+</button></div></div>
         <b class="lt">${isNaN(a) ? '' : money(a * q)}</b>
         <button class="link rm" type="button">${w('w-remove') || 'Remove'}</button></div>`;
     }).join('');
     root.querySelectorAll('.n').forEach(e => e.textContent = n);
-    root.querySelectorAll('.sub').forEach(e => e.textContent = unknown ? '' : money(sum));
+    $('dd.sub').textContent = unknown ? '' : money(sum);
+    // delivery: Singapore chooses home delivery or office collection; other countries arrange it with the local team
+    const S = window.SHIP || {}, sg = (document.documentElement.dataset.region || 'sg') === 'sg';
+    $('.ship').hidden = !sg; $('.ship-other').hidden = sg;
+    const feeOf = k => { const o = S[k] || {}; if (o.fee == null) return null; return (o.free_over != null && sum >= o.free_over) ? 0 : o.fee; };
+    const label = f => f == null ? w('w-calc') : f === 0 ? w('w-free') : money(f);
+    root.querySelectorAll('[data-fee]').forEach(e => e.textContent = label(feeOf(e.dataset.fee)));
+    const pick = sg ? ((root.querySelector('input[name=ship]:checked') || {}).value || 'deliver') : null;
+    const fee = sg ? feeOf(pick) : null;
+    $('.shipfee').textContent = sg ? label(fee) : w('w-calc');
+    $('.tot b').textContent = unknown ? '' : money(sum + (fee || 0));
   }
   lines.addEventListener('click', e => {
     const l = e.target.closest('.line'); if (!l) return;
@@ -168,13 +181,14 @@ document.addEventListener('click', e => { if (!e.target.closest('.pin')) documen
     else if (e.target.closest('.rm')) NLCart.set(s, 0);
   });
   document.addEventListener('cart', draw);
+  root.addEventListener('change', e => { if (e.target.name === 'ship') draw(); });
   // Checkout: HitPay hook. A small server at CHECKOUT_URL takes the cart, creates the HitPay payment
   // request with the secret key (kept on the server, never here) and returns { url } to send the shopper to.
   $('.go').addEventListener('click', async () => {
     const msg = $('.msg');
     if (!window.CHECKOUT_URL) { msg.textContent = w('w-soon'); msg.hidden = false; return; }
     try {
-      const r = await fetch(window.CHECKOUT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: NLCart.read(), currency: window.CURRENCY, region: document.documentElement.dataset.region || 'sg' }) });
+      const r = await fetch(window.CHECKOUT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: NLCart.read(), delivery: (root.querySelector('input[name=ship]:checked') || {}).value || 'arranged', currency: window.CURRENCY, region: document.documentElement.dataset.region || 'sg' }) });
       const j = await r.json(); if (j.url) location.href = j.url; else throw 0;
     } catch (e) { msg.textContent = w('w-soon'); msg.hidden = false; }
   });

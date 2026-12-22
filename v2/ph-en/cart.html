@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797923603">
+<link rel="stylesheet" href="../site.css?v=1797938975">
 
 
 </head>
@@ -31,7 +31,13 @@
     <div class="lines" aria-live="polite"></div>
     <aside class="sumbox">
       <h2>Summary</h2>
-      <dl><dt>Items</dt><dd class="n">0</dd><dt>Subtotal</dt><dd class="sub">0</dd><dt>Delivery</dt><dd><span class="tbc">To be confirmed</span></dd></dl>
+      <dl><dt>Items</dt><dd class="n">0</dd><dt>Subtotal</dt><dd class="sub">0</dd><dt>Delivery</dt><dd class="shipfee">Calculated at checkout</dd></dl>
+      <fieldset class="ship" data-sg>
+        <legend>Delivery</legend>
+        <label class="opt"><input type="radio" name="ship" value="deliver" checked><span><b>Home delivery</b><small>By SingPost, with tracking and SMS updates. Within 3 working days.</small></span><em class="fee" data-fee="deliver"></em></label>
+        <label class="opt"><input type="radio" name="ship" value="collect"><span><b>Collect from our office</b><small>7 Temasek Boulevard, #12-7 Suntec Tower One. We message you when it is ready.</small></span><em class="fee" data-fee="collect"></em></label>
+      </fieldset>
+      <p class="ship-other" hidden>Delivery to Philippines is arranged by our local team. We will confirm the cost with you before you pay.</p>
       <p class="tot"><span>Total</span><b class="sub">0</b></p>
       <button class="btn dark go" type="button">Checkout</button>
       <p class="pay">Secure payment by card, PayNow and e-wallets through HitPay. <span class="tbc">Checkout being set up.</span></p>
@@ -58,8 +64,8 @@
     <div class="row"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">Add to cart</button></div></div>
 </a></div></section>
 </main>
-<span id="w-remove" hidden>Remove</span><span id="w-each" hidden>each</span>
-<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "₱2,188", "amount": "2188", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "₱828", "amount": "828", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "₱2,188", "amount": "2188", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "PHP"; window.CHECKOUT_URL = "";</script>
+<span id="w-calc" hidden>Calculated at checkout</span><span id="w-free" hidden>Free</span><span id="w-freeover" hidden>Free delivery over</span><span id="w-remove" hidden>Remove</span><span id="w-each" hidden>each</span>
+<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "₱2,188", "amount": "2188", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "₱828", "amount": "828", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "₱2,188", "amount": "2188", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "PHP"; window.CHECKOUT_URL = ""; window.SHIP = {"courier": "SingPost", "deliver": {"fee": null, "free_over": null}, "collect": {"fee": 0}};</script>
 <footer class="site-foot">
   <div>
     <img src="../logo-clear.png" alt="NobleLife">
@@ -103,7 +109,7 @@
   </section>
 </dialog>
 <span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Added</span><span id="w-soon" hidden>Checkout opens soon. Please WhatsApp us to order for now.</span>
-<script src="../site.js?v=1797923603"></script>
+<script src="../site.js?v=1797938975"></script>
 
 </body>
 </html>

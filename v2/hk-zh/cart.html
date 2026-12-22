@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797923603">
+<link rel="stylesheet" href="../site.css?v=1797938975">
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -31,7 +31,13 @@
     <div class="lines" aria-live="polite"></div>
     <aside class="sumbox">
       <h2>摘要</h2>
-      <dl><dt>件數</dt><dd class="n">0</dd><dt>小計</dt><dd class="sub">0</dd><dt>送貨</dt><dd><span class="tbc">To be confirmed</span></dd></dl>
+      <dl><dt>件數</dt><dd class="n">0</dd><dt>小計</dt><dd class="sub">0</dd><dt>送貨</dt><dd class="shipfee">结账时计算</dd></dl>
+      <fieldset class="ship" data-sg>
+        <legend>送貨</legend>
+        <label class="opt"><input type="radio" name="ship" value="deliver" checked><span><b>送货上门</b><small>由 SingPost 配送，可追踪并有短信通知。3 个工作日内送达。</small></span><em class="fee" data-fee="deliver"></em></label>
+        <label class="opt"><input type="radio" name="ship" value="collect"><span><b>到我们的办公室自取</b><small>7 Temasek Boulevard, #12-7 Suntec Tower One。准备好后我们会发消息通知您。</small></span><em class="fee" data-fee="collect"></em></label>
+      </fieldset>
+      <p class="ship-other" hidden>寄往香港的配送由我们当地团队安排。付款前我们会先与您确认运费。</p>
       <p class="tot"><span>總計</span><b class="sub">0</b></p>
       <button class="btn dark go" type="button">結帳</button>
       <p class="pay">透過 HitPay 以信用卡、PayNow 和電子錢包安全付款。 <span class="tbc">Checkout being set up.</span></p>
@@ -58,8 +64,8 @@
     <div class="row"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">加入購物車</button></div></div>
 </a></div></section>
 </main>
-<span id="w-remove" hidden>移除</span><span id="w-each" hidden>每盒</span>
-<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "HK$350", "amount": "350", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "HK$178", "amount": "178", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "HK$350", "amount": "350", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "HKD"; window.CHECKOUT_URL = "";</script>
+<span id="w-calc" hidden>结账时计算</span><span id="w-free" hidden>免费</span><span id="w-freeover" hidden>订单满额免运费：</span><span id="w-remove" hidden>移除</span><span id="w-each" hidden>每盒</span>
+<script>window.CATALOG = {"cryptomonadales": {"name": "CryptoMonadales", "kind": "Chlorella tablets", "img": "img/studio-cryptomonadales-s.jpg", "price": "HK$350", "amount": "350", "url": "cryptomonadales.html"}, "crypto-coffee": {"name": "Crypto Coffee", "kind": "Coffee drink mix", "img": "img/studio-crypto-coffee-s.jpg", "price": "HK$178", "amount": "178", "url": "crypto-coffee.html"}, "cleanse": {"name": "Noble Life Cleanse", "kind": "Fibre drink", "img": "img/studio-cleanse-s.jpg", "price": "HK$350", "amount": "350", "url": "cleanse.html"}, "ppars-plus": {"name": "Crypto PPARs Plus", "kind": "Capsules", "img": "img/studio-ppars-plus-s.jpg", "price": "Price to be confirmed", "amount": "", "url": "ppars-plus.html"}}; window.CURRENCY = "HKD"; window.CHECKOUT_URL = ""; window.SHIP = {"courier": "SingPost", "deliver": {"fee": null, "free_over": null}, "collect": {"fee": 0}};</script>
 <footer class="site-foot">
   <div>
     <img src="../logo-clear.png" alt="NobleLife">
@@ -103,7 +109,7 @@
   </section>
 </dialog>
 <span id="w-cart" hidden>購物車</span><span id="w-added" hidden>已加入</span><span id="w-soon" hidden>結帳功能即將開放。現在請透過 WhatsApp 向我們訂購。</span>
-<script src="../site.js?v=1797923603"></script>
+<script src="../site.js?v=1797938975"></script>
 
 </body>
 </html>
