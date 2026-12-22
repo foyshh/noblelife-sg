@@ -3,17 +3,52 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Cart count, kept across pages (prototype only, nothing is ordered)
-  const KEY = 'nl-proto-cart';
-  const count = () => +(localStorage.getItem(KEY) || 0);
+  // Cart, kept in the browser across pages: { slug: quantity }
+  const KEY = 'nl-cart';
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const save = c => { localStorage.setItem(KEY, JSON.stringify(c)); show(); document.dispatchEvent(new Event('cart')); };
+  const count = () => Object.values(read()).reduce((a, b) => a + b, 0);
   const word = id => ($('#' + id) || {}).textContent;
   const show = () => { const c = $('#cart'); if (c) c.textContent = `${word('w-cart') || 'Cart'} (${count()})`; };
-  window.addToCart = (n = 1, btn) => {
-    localStorage.setItem(KEY, count() + n); show();
-    if (btn) { const was = btn.textContent; btn.textContent = word('w-added') || 'Added'; setTimeout(() => btn.textContent = was, 1400); }
+  window.NLCart = { read, save, set(slug, n) { const c = read(); if (n > 0) c[slug] = n; else delete c[slug]; save(c); } };
+
+  // The product picture flies up into the Cart button
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fly(img) {
+    const cart = $('#cart'); if (!img || !cart || calm) return;
+    const a = img.getBoundingClientRect(), b = cart.getBoundingClientRect();
+    if (!a.width) return;
+    const size = Math.min(140, Math.max(a.width, 60)), x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 2 - size / 2;
+    const ghost = Object.assign(document.createElement('img'), { src: img.currentSrc || img.src, alt: '' });
+    ghost.className = 'fly';
+    Object.assign(ghost.style, { left: x0 + 'px', top: y0 + 'px', width: size + 'px', height: size + 'px' });
+    document.body.appendChild(ghost);
+    const dx = b.left + b.width / 2 - (x0 + size / 2), dy = b.top + b.height / 2 - (y0 + size / 2);
+    ghost.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * .45}px,${dy * .45 - 120}px) scale(.62)`, opacity: 1, offset: .5 },
+      { transform: `translate(${dx}px,${dy}px) scale(.14)`, opacity: .2 }
+    ], { duration: 900, easing: 'cubic-bezier(.45,.05,.3,1)' }).onfinish = () => {
+      ghost.remove(); cart.classList.remove('bump'); void cart.offsetWidth; cart.classList.add('bump');
+    };
+  }
+  const picFor = btn => {
+    const box = btn.closest('.panel, .prod, .tile, .res, .pp, #bar, .all4');
+    if (!box) return null;
+    if (box.id === 'bar') { const pn = $('.panel:not([hidden])'); return $('.sl.on img', pn) || $('.sl:last-child img', pn) || $('img', box); }
+    return $('.sl.on img', box) || $('.sl:last-child img', box) || $('.main img', box) || $('img', box);
+  };
+  window.addToCart = (slugs, n = 1, btn) => {
+    const c = read();
+    (slugs || '').split(' ').filter(Boolean).forEach(s => c[s] = Math.min(20, (c[s] || 0) + n));
+    save(c);
+    if (btn) {
+      fly(picFor(btn));
+      const was = btn.textContent; btn.textContent = word('w-added') || 'Added'; setTimeout(() => btn.textContent = was, 1400);
+    }
   };
   show();
-  $$('[data-add]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); addToCart(1, b); }));
+  $$('[data-add]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); addToCart(b.dataset.add, 1, b); }));
 
   // Header line once the page moves; phone menu
   const head = $('header');
@@ -35,7 +70,7 @@
     let n = 1; const out = $('.step span', q);
     $('.minus', q).addEventListener('click', () => { n = Math.max(1, n - 1); out.textContent = n; });
     $('.plus', q).addEventListener('click', () => { n = Math.min(20, n + 1); out.textContent = n; });
-    $('.btn', q).addEventListener('click', e => addToCart(n, e.currentTarget));
+    $('.btn', q).addEventListener('click', e => addToCart(e.currentTarget.dataset.qadd, n, e.currentTarget));
   }
 
   // Prototype form: never sends
@@ -73,3 +108,75 @@ document.querySelectorAll('.pin button').forEach(b => b.addEventListener('click'
   e.stopPropagation();
 }));
 document.addEventListener('click', e => { if (!e.target.closest('.pin')) document.querySelectorAll('.pin.open').forEach(x => x.classList.remove('open')); });
+
+// Quiz pop-up: any [data-quiz] button or a link to #quiz opens it
+(() => {
+  const d = document.getElementById('quizDlg'); if (!d) return;
+  const f = d.querySelector('#quiz'), steps = [...f.querySelectorAll('.qz')], back = d.querySelector('#qBack'), res = d.querySelector('#result');
+  let at = 0;
+  const show = n => { at = n; steps.forEach((s, k) => s.hidden = k !== n); back.hidden = n === 0; };
+  const reset = () => { f.reset(); f.hidden = false; res.hidden = true; show(0); };
+  const open = e => { if (e) e.preventDefault(); reset(); d.showModal(); };
+  document.querySelectorAll('[data-quiz], a[href="#quiz"]').forEach(b => b.addEventListener('click', open));
+  if (location.hash === '#quiz') open();
+  d.querySelector('.x').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  f.addEventListener('change', () => { if (at < steps.length - 1) setTimeout(() => show(at + 1), 250); else setTimeout(done, 250); });
+  back.addEventListener('click', () => show(Math.max(0, at - 1)));
+  function done() {
+    const t = { "cryptomonadales": 0.3, "crypto-coffee": 0.2, "cleanse": 0.1, "ppars-plus": 0 };
+    let care = false;
+    f.querySelectorAll('input:checked').forEach(i => { const s = JSON.parse(i.dataset.s); for (const k in s) k === '_care' ? care = true : t[k] += s[k]; });
+    const best = Object.keys(t).sort((a, b) => t[b] - t[a])[0];
+    d.querySelectorAll('.res').forEach(r => r.hidden = r.dataset.p !== best);
+    d.querySelector('.care-note').hidden = !care;
+    f.hidden = true; res.hidden = false; res.classList.remove('in'); void res.offsetWidth; res.classList.add('in');
+  }
+  d.querySelector('#qAgain').addEventListener('click', reset);
+})();
+
+// Cart page
+(() => {
+  const root = document.querySelector('.cartp'); if (!root || !window.CATALOG) return;
+  const $ = s => root.querySelector(s), lines = $('.lines'), C = window.CATALOG;
+  const lang = document.documentElement.lang || 'en';
+  // write totals the way the page writes its prices (S$55, AED 120, 55 €)
+  const tpl = (Object.values(C).map(p => p.price).find(t => /\d/.test(t)) || '');
+  const money = n => { if (tpl) { const t = Number.isInteger(n) ? String(n) : n.toFixed(2); return tpl.replace(/\d[\d.,]*/, tpl.includes(',') && !tpl.includes('.') ? t.replace('.', ',') : t); } try { return new Intl.NumberFormat(lang, { style: 'currency', currency: window.CURRENCY }).format(n); } catch (e) { return window.CURRENCY + ' ' + n.toFixed(2); } };
+  const w = id => (document.getElementById(id) || {}).textContent;
+  function draw() {
+    const cart = NLCart.read(), slugs = Object.keys(cart).filter(s => C[s]);
+    root.querySelector('.cwrap').hidden = !slugs.length; $('.empty').hidden = !!slugs.length;
+    let sum = 0, n = 0, unknown = false;
+    lines.innerHTML = slugs.map(s => {
+      const p = C[s], q = cart[s], a = parseFloat(p.amount);
+      if (isNaN(a)) unknown = true; else sum += a * q; n += q;
+      return `<div class="line" data-s="${s}"><a href="${p.url}"><img src="${p.img}" alt=""></a>
+        <div class="li"><small>${p.kind}</small><a href="${p.url}"><b>${p.name}</b></a><span>${p.price} ${w('w-each') || 'each'}</span></div>
+        <div class="qty"><div class="step"><button class="minus" type="button" aria-label="One fewer">&minus;</button><span>${q}</span><button class="plus" type="button" aria-label="One more">+</button></div></div>
+        <b class="lt">${isNaN(a) ? '' : money(a * q)}</b>
+        <button class="link rm" type="button">${w('w-remove') || 'Remove'}</button></div>`;
+    }).join('');
+    root.querySelectorAll('.n').forEach(e => e.textContent = n);
+    root.querySelectorAll('.sub').forEach(e => e.textContent = unknown ? '' : money(sum));
+  }
+  lines.addEventListener('click', e => {
+    const l = e.target.closest('.line'); if (!l) return;
+    const s = l.dataset.s, q = NLCart.read()[s] || 0;
+    if (e.target.closest('.plus')) NLCart.set(s, Math.min(20, q + 1));
+    else if (e.target.closest('.minus')) NLCart.set(s, q - 1);
+    else if (e.target.closest('.rm')) NLCart.set(s, 0);
+  });
+  document.addEventListener('cart', draw);
+  // Checkout: HitPay hook. A small server at CHECKOUT_URL takes the cart, creates the HitPay payment
+  // request with the secret key (kept on the server, never here) and returns { url } to send the shopper to.
+  $('.go').addEventListener('click', async () => {
+    const msg = $('.msg');
+    if (!window.CHECKOUT_URL) { msg.textContent = w('w-soon'); msg.hidden = false; return; }
+    try {
+      const r = await fetch(window.CHECKOUT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: NLCart.read(), currency: window.CURRENCY, region: document.documentElement.dataset.region || 'sg' }) });
+      const j = await r.json(); if (j.url) location.href = j.url; else throw 0;
+    } catch (e) { msg.textContent = w('w-soon'); msg.hidden = false; }
+  });
+  draw();
+})();

@@ -16,14 +16,13 @@
   const layers = $$('.m'), HOLD = 4500, words = $('#mwords');
   let cur = -1, paused = calm, running = false, timer = 0, started = 0, elapsed = 0;
   layers.forEach((m, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', $('h3', m).textContent);
-    b.innerHTML = '<i></i>'; b.addEventListener('click', () => go(i));
+    const b = document.createElement('span');
+    b.innerHTML = '<i></i>';
     $('#bars').appendChild(b);
     const v = $('video', m);
     if (v) { v.src = v.dataset.src; v.addEventListener('ended', () => go(i + 1)); }
   });
-  const bars = $$('#bars button');
+  const bars = $$('#bars span');
   function go(i){
     i = (i + layers.length) % layers.length;
     clearTimeout(timer); elapsed = 0;
@@ -31,7 +30,7 @@
       m.classList.toggle('on', k === i);
       const v = $('video', m); if (v && k !== i) v.pause();
     });
-    bars.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.firstChild.style.setProperty('--p', k < i ? 1 : 0); });
+    bars.forEach((b, k) => { b.classList.toggle('on', k === i); b.firstChild.style.setProperty('--p', k < i ? 1 : 0); });
     if (cur !== i) {
       words.classList.add('out');
       setTimeout(() => { $('h2', words).textContent = $('h3', layers[i]).textContent; $('p', words).textContent = $('.cap p', layers[i]).textContent; words.classList.remove('out'); }, cur < 0 ? 0 : 450);
@@ -60,12 +59,6 @@
     }
     requestAnimationFrame(tick);
   })();
-  $('#pause').addEventListener('click', () => {
-    paused = !paused; $('#pause').textContent = paused ? $('#pause').dataset.play : $('#pause').dataset.pause;
-    paused ? hold() : play();
-  });
-  $('#pause').dataset.pause = $('#pause').textContent; $('#pause').dataset.play = ($('#playWord') || {}).textContent || 'Play';
-  if (calm) $('#pause').textContent = $('#pause').dataset.play;
   go(0); hold();
 
   // 3. Chlorella: each step rises in as it reaches the middle of the screen; years count up
@@ -89,7 +82,7 @@
     panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('in', k === i); });
     if (focus) tabs[i].focus();
     const p = panels[i];
-    $('#bar img').src = p.dataset.cut; $('#bar span').innerHTML = `<b>${p.dataset.name}</b>${p.dataset.price}`;
+    $('#bar img').src = p.dataset.cut; $('#bar button').dataset.add = p.dataset.slug; $('#bar span').innerHTML = `<b>${p.dataset.name}</b>${p.dataset.price}`;
     draw();
   }
   tabs.forEach((t, i) => {
@@ -101,7 +94,7 @@
   const autoOK = () => { const r = $('#range').getBoundingClientRect(); return !hover && Date.now() - lastTouch > 8000 && r.top < innerHeight * .6 && r.bottom > innerHeight * .4 && !document.hidden; };
   setInterval(() => { if (autoOK() && panels[prod] && panels[prod]._tick) panels[prod]._tick(); }, 4000);
   panels.forEach(p => {
-    const sl = $$('.sl', p), th = $$('.th button', p), count = $('.count', p);
+    const sl = $$('.sl', p), th = $$('.th i', p);
     let at = 0;
     const to = (n) => {
       n = (n + sl.length) % sl.length; if (n === at) return;
@@ -111,20 +104,15 @@
       sl.forEach(s => { const v = $('video', s); if (v) v.pause(); });
       at = n; sl[at].classList.add('on');
       const v = $('video', sl[at]); if (v) { v.currentTime = 0; v.play().catch(() => {}); }
-      th.forEach((b, k) => b.setAttribute('aria-pressed', k === at));
-      count.textContent = `${at + 1} / ${sl.length}`;
+      th.forEach((b, k) => b.classList.toggle('on', k === at));
     };
     // auto-play: photos hold 4 s, videos play to the end; any tap or hover pauses it for a while
     p._tick = () => { const v = $('video', sl[at]); if (!v || v.ended || v.paused) to(at + 1); };
     sl.forEach(s => { const v = $('video', s); if (v) v.addEventListener('ended', () => { if (autoOK()) to(at + 1); }); });
     $('.gal', p).addEventListener('pointerenter', () => hover = true);
     $('.gal', p).addEventListener('pointerleave', () => hover = false);
-    ['.next', '.prev'].forEach(q => $(q, p).addEventListener('click', touched));
-    th.forEach(b => b.addEventListener('click', touched));
     $('.gal', p).addEventListener('touchstart', touched, { passive: true });
-    $('.next', p).addEventListener('click', () => to(at + 1));
-    $('.prev', p).addEventListener('click', () => to(at - 1));
-    th.forEach((b, k) => b.addEventListener('click', () => to(k)));
+    $('.gal', p).addEventListener('click', () => { touched(); to(at + 1); });
     let x0 = null;
     $('.gal', p).addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
     $('.gal', p).addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) to(at + (dx < 0 ? 1 : -1)); x0 = null; });
@@ -136,35 +124,18 @@
     });
   });
 
-  // 3b. Chlorella background: soft round cells drifting at different depths (drawn, so it is light and always sharp)
-  const chlEl = $('#chlorella'), steps = $$('#chlorella .step'), ct = $('#chlorella .ct');
-  let lastCur = -1, cellsOn = false;
-  if (chlEl) chlEl.style.setProperty('--n', steps.length);
-  (function cells() {
-    const c = $('#cells'); if (!c) return;
-    const g = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = 0, H = 0, pts = [];
-    const size = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight;
-      c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      pts = Array.from({length: Math.round(W * H / 16000)}, () => {
-        const z = Math.random();
-        return {x: Math.random() * W, y: Math.random() * H, z, r: 4 + z * z * 34, vx: (Math.random() - .5) * .12 * (.3 + z), vy: (-.05 - Math.random() * .12) * (.3 + z), ph: Math.random() * 6.3};
-      }).sort((a, b) => a.z - b.z);
-    };
-    const paint = t => {
-      g.fillStyle = 'rgba(0,0,0,0)'; g.globalCompositeOperation = 'copy'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
-      for (const p of pts) {
-        if (!still) { p.x += p.vx; p.y += p.vy + Math.sin(t / 2400 + p.ph) * .05; if (p.y < -60) p.y = H + 60; if (p.x < -60) p.x = W + 60; if (p.x > W + 60) p.x = -60; }
-        const a = .18 + p.z * .55, gr = g.createRadialGradient(p.x - p.r * .3, p.y - p.r * .3, p.r * .1, p.x, p.y, p.r);
-        gr.addColorStop(0, 'rgba(196,236,160,' + a + ')'); gr.addColorStop(.55, 'rgba(92,170,92,' + (a * .8) + ')'); gr.addColorStop(1, 'rgba(40,110,60,0)');
-        g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.2832); g.fill();
-        if (p.z > .75) { g.strokeStyle = 'rgba(210,245,180,' + ((p.z - .75) * .9) + ')'; g.lineWidth = 1; g.beginPath(); g.arc(p.x, p.y, p.r * .82, 0, 6.2832); g.stroke(); }
-      }
-    };
-    size(); addEventListener('resize', size); paint(0);
-    if (!still) (function loop(t) { if (cellsOn) paint(t); requestAnimationFrame(loop); })(0);
-  })();
+  // 3b. Chlorella film: the footage for the part of the story in view fades in; only that clip plays
+  const chlEl = $('#chlorella'), steps = $$('#chlorella .step'), ct = $('#chlorella .ct'), films = $$('#chlorella .fv');
+  let lastCur = -1, chlSeen = false;
+  function film(i){
+    films.forEach((v, k) => {
+      const on = k === Math.min(i, films.length - 1);
+      if (on && !v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+      if (k === i + 1 && !v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }   // get the next one ready
+      v.classList.toggle('on', on);
+      if (on && chlSeen && !calm) v.play().catch(() => {}); else v.pause();
+    });
+  }
 
   // 5. On scroll: the montage steps back as the chlorella story covers it; videos play only when seen
   const playIf = (v, on) => { if (on && !paused) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); };
@@ -177,15 +148,14 @@
     const montageSeen = mon.top < h * .5 && chl.top > h * .35;
     if (montageSeen && !running) { running = true; play(); }
     if (!montageSeen && running) { running = false; hold(); }
-    cellsOn = chl.top < h && chl.bottom > 0;
-    // sideways story: each slide holds, then glides to the next
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const n = steps.length, p = clamp(-chl.top / Math.max(1, chl.height - h)), seg = p * (n - 1), i = Math.min(n - 2, Math.floor(seg)), f = seg - i;
-      const e = (t => t * t * (3 - 2 * t))(clamp((f - .3) / .4));
-      const x = n > 1 ? i + e : 0, cur = Math.round(x);
-      chlEl.style.setProperty('--x', x.toFixed(4)); chlEl.style.setProperty('--p', p.toFixed(3));
-      if (cur !== lastCur) { lastCur = cur; ct.textContent = (cur + 1) + ' / ' + n; steps[cur].classList.add('in'); }
-    }
+    const seen = chl.top < h * .9 && chl.bottom > 0;
+    // the story step nearest the middle of the screen picks the footage
+    let cur = 0;
+    steps.forEach((s, k) => { if (s.getBoundingClientRect().top < h * .55) cur = k; });
+    chlEl.style.setProperty('--p', clamp(-chl.top / Math.max(1, chl.height - h)).toFixed(3));
+    if (cur !== lastCur || seen !== chlSeen) { chlSeen = seen; lastCur = cur; ct.textContent = (cur + 1) + ' / ' + steps.length; film(cur); }
+    const yr = $('#years').getBoundingClientRect();
+    if (!calm && yr.top < h && yr.bottom > 0) $('#years').style.setProperty('--y', ((h - yr.top) / (h + yr.height)).toFixed(3));
     const r = $('#range').getBoundingClientRect();
     panels.forEach((p, i) => { const v = $('.sl.on video', p); if (v) playIf(v, i === prod && r.top < h && r.bottom > 0); });
     $('#bar').classList.toggle('on', scrollY > h * .9 && !(r.top < h * .5 && r.bottom > h * .5) && $('.site-foot').getBoundingClientRect().top > h);

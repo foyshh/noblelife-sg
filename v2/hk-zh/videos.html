@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797918551">
+<link rel="stylesheet" href="../site.css?v=1797920838">
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -23,7 +23,7 @@
   <nav><a href="shop.html">選購</a><a href="about.html">關於我們</a><a href="offices.html">我們在哪裡</a><a href="blog.html">部落格</a><a href="faq.html">常見問題</a><a href="contact.html">聯絡我們</a></nav>
   <button id="menuBtn" type="button" aria-expanded="false">選單</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="地區, 語言"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>HK / 中</span></button><div class="loc-panel" hidden><div><p>地區</p><ul><li><a href="../videos.html">新加坡<small>SGD</small></a></li><li><a href="../ph-fil/videos.html">菲律賓<small>PHP</small></a></li><li><a href="../ae-ar/videos.html">阿聯酋<small>AED</small></a></li><li><a href="../hk-zh/videos.html" aria-current=true>香港<small>HKD</small></a></li><li><a href="../eu-en/videos.html">歐洲<small>EUR</small></a></li><li><a href="../nz-en/videos.html">紐西蘭<small>NZD</small></a></li></ul></div><div><p>語言</p><ul><li><a href="../hk-zh/videos.html" lang="zh-Hant" aria-current=true>繁體中文</a></li><li><a href="../hk-en/videos.html" lang="en">English</a></li><li><a href="../hk-fil/videos.html" lang="fil">Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="shop.html">購物車 (0)</a>
+  <a id="cart" href="cart.html">購物車 (0)</a>
 </header>
 <main class="page">
   <h1>影片</h1>
@@ -39,13 +39,43 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>產品</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="shop.html">選購全部</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">關於我們</a><a href="offices.html">我們在哪裡</a><a href="videos.html">影片</a><a href="blog.html">部落格</a><a href="faq.html">常見問題</a><a href="quiz.html">找到適合你的</a><a href="contact.html">聯絡我們</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">關於我們</a><a href="offices.html">我們在哪裡</a><a href="videos.html">影片</a><a href="blog.html">部落格</a><a href="faq.html">常見問題</a><a href="#quiz" data-quiz>找到適合你的</a><a href="contact.html">聯絡我們</a></div>
   <div><h4>關注我們</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>原型版本，僅供審閱，不對外使用</span></div>
 </footer>
 
-<span id="w-cart" hidden>購物車</span><span id="w-added" hidden>已加入</span>
-<script src="../site.js?v=1797918551"></script>
+<dialog id="quizDlg" class="quiz" aria-labelledby="quizT">
+  <button class="x" type="button" aria-label="關閉">&times;</button>
+  <div class="qhead"><span class="a-kick">找到適合你的</span><h2 id="quizT">四個簡單問題</h2><p>關於您的日常，不涉及健康。答案沒有對錯。</p></div>
+  <form id="quiz"><fieldset class="qz" data-step="0"><legend><span class="qn">第 1 題，共 4 題</span>你覺得在一天的什麼時候最適合？</legend><div class="opts"><label><input type="radio" name="q0" value="0" data-s='{"crypto-coffee": 2}'><span>配我的早晨咖啡</span></label><label><input type="radio" name="q0" value="1" data-s='{"cryptomonadales": 2, "ppars-plus": 1}'><span>外出時隨時都可以</span></label><label><input type="radio" name="q0" value="2" data-s='{"cleanse": 2}'><span>在家配一杯水</span></label><label><input type="radio" name="q0" value="3" data-s='{}'><span>還未確定</span></label></div></fieldset><fieldset class="qz" data-step="1" hidden><legend><span class="qn">第 2 題，共 4 題</span>你有喝咖啡嗎？</legend><div class="opts"><label><input type="radio" name="q1" value="0" data-s='{"crypto-coffee": 2}'><span>有，每天都喝</span></label><label><input type="radio" name="q1" value="1" data-s='{"crypto-coffee": 1}'><span>間中</span></label><label><input type="radio" name="q1" value="2" data-s='{"crypto-coffee": -3, "cryptomonadales": 1, "cleanse": 1, "ppars-plus": 1}'><span>沒有</span></label></div></fieldset><fieldset class="qz" data-step="2" hidden><legend><span class="qn">第 3 題，共 4 題</span>錠劑、飲品還是膠囊？</legend><div class="opts"><label><input type="radio" name="q2" value="0" data-s='{"cryptomonadales": 2}'><span>錠劑</span></label><label><input type="radio" name="q2" value="1" data-s='{"crypto-coffee": 1, "cleanse": 1}'><span>飲品</span></label><label><input type="radio" name="q2" value="2" data-s='{"ppars-plus": 3}'><span>膠囊</span></label><label><input type="radio" name="q2" value="3" data-s='{}'><span>沒有偏好</span></label></div></fieldset><fieldset class="qz" data-step="3" hidden><legend><span class="qn">4 / 4</span>是給誰的？</legend><div class="opts"><label><input type="radio" name="q3" value="0" data-s='{}'><span>自己</span></label><label><input type="radio" name="q3" value="1" data-s='{"_care": 1}'><span>家人</span></label><label><input type="radio" name="q3" value="2" data-s='{"_care": 1}'><span>禮物</span></label></div></fieldset><div class="qnav"><button type="button" class="btn line" id="qBack" hidden>返回</button></div></form>
+  <section id="result" hidden><div class="res" data-p="cryptomonadales" hidden>
+      <img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales">
+      <div><span class="kind">我們建議</span><h2>CryptoMonadales</h2><p>以 Cryptomonadales（Chlorella sorokiniana）製成的小綠錠，Cryptomonadales 是一種單細胞淡水藻類。</p>
+        <ul><li>植物蛋白、鐵質、維他命B及葉綠素</li><li>支援日常活力與整體健康</li><li>無味、毋須沖調:配水吞服即可</li></ul>
+        <div class="buy"><b>HK$350</b><button class="btn dark" type="button" data-add="cryptomonadales">加入購物車</button><a href="cryptomonadales.html">查看詳情</a></div></div>
+    </div><div class="res" data-p="crypto-coffee" hidden>
+      <img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee">
+      <div><span class="kind">我們建議</span><h2>Crypto Coffee</h2><p>一款混入 Cryptomonadales 小球藻萃取及肉桂的咖啡沖飲粉。一包沖一杯。</p>
+        <ul><li>真正咖啡的晨間提神</li><li>每杯都有小球藻提取物和肉桂</li><li>20包獨立包裝:家中、辦公室、旅途皆宜</li></ul>
+        <div class="buy"><b>HK$178</b><button class="btn dark" type="button" data-add="crypto-coffee">加入購物車</button><a href="crypto-coffee.html">查看詳情</a></div></div>
+    </div><div class="res" data-p="cleanse" hidden>
+      <img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse">
+      <div><span class="kind">我們建議</span><h2>Noble Life Cleanse</h2><p>一款以洋車前子殼、蘋果纖維及蔬菜粉製成的纖維飲品。將一包攪入一杯水中。</p>
+        <ul><li>有助維持腸胃規律</li><li>讓你更持久有飽足感</li><li>洋車前子、燕麥及蘋果纖維,另含蔬菜</li></ul>
+        <div class="buy"><b>HK$350</b><button class="btn dark" type="button" data-add="cleanse">加入購物車</button><a href="cleanse.html">查看詳情</a></div></div>
+    </div><div class="res" data-p="ppars-plus" hidden>
+      <img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus">
+      <div><span class="kind">我們建議</span><h2>Crypto PPARs Plus</h2><p>含 Cryptomonadales 小球藻萃取及葡萄皮白藜蘆醇的膠囊。</p>
+        <ul><li>白藜蘆醇,來自葡萄皮的抗氧化物</li><li>濃縮小球藻提取物</li><li>一粒膠囊,毋須沖調</li></ul>
+        <div class="buy"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">加入購物車</button><a href="ppars-plus.html">查看詳情</a></div></div>
+    </div>
+    <p class="care-note">為孕婦、哺乳中的人士、小朋友或正在服藥的人購買？請先向他們的醫生查詢。</p>
+    <p class="note">這只是產品的簡單指南，並非健康建議。如你正在服藥或有任何健康狀況，請先諮詢你的醫生或藥劑師。</p>
+    <p class="again"><button type="button" class="btn line" id="qAgain">重新開始</button> <a class="btn dark" href="https://wa.me/6567352204">在 WhatsApp 詢問我們的團隊</a></p>
+  </section>
+</dialog>
+<span id="w-cart" hidden>購物車</span><span id="w-added" hidden>已加入</span><span id="w-soon" hidden>結帳功能即將開放。現在請透過 WhatsApp 向我們訂購。</span>
+<script src="../site.js?v=1797920838"></script>
 
 </body>
 </html>

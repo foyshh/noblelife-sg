@@ -13,7 +13,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to build a daily supplement routine that sticks", "description": "Habits take weeks, not days, to form. Simple, research-based ways to remember your daily supplement, and what to do when you miss a day.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en", "author": {"@type": "Organization", "name": "Noble Life Singapore", "url": "https://www.ournoblelife.com"}, "publisher": {"@id": "https://www.ournoblelife.com/#org"}, "mainEntityOfPage": "https://www.ournoblelife.com/blog/daily-supplement-routine.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ournoblelife.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.ournoblelife.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "How to build a daily supplement routine that sticks", "item": "https://www.ournoblelife.com/blog/daily-supplement-routine.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to form a habit?", "acceptedAnswer": {"@type": "Answer", "text": "In a study published in 2010, it took people a median of 66 days, with a range from 18 to 254 days."}}, {"@type": "Question", "name": "What should I do if I miss a day?", "acceptedAnswer": {"@type": "Answer", "text": "Carry on as normal the next day. Do not take a double amount to make up for it."}}, {"@type": "Question", "name": "Should I check with a doctor before starting a supplement?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you take any medicine, have a health condition, or are pregnant or breastfeeding."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../site.css?v=1797918551">
+<link rel="stylesheet" href="../../site.css?v=1797920838">
 
 
 </head>
@@ -23,7 +23,7 @@
   <nav><a href="../shop.html">Shop</a><a href="../about.html">Tungkol sa amin</a><a href="../offices.html">Nasaan kami</a><a href="../blog.html" aria-current=page>Blog</a><a href="../faq.html">FAQ</a><a href="../contact.html">Makipag-ugnayan</a></nav>
   <button id="menuBtn" type="button" aria-expanded="false">Menu</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="Bansa, Wika"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>NZ / FIL</span></button><div class="loc-panel" hidden><div><p>Bansa</p><ul><li><a href="../../blog/daily-supplement-routine.html">Singapore<small>SGD</small></a></li><li><a href="../../ph-fil/blog/daily-supplement-routine.html">Pilipinas<small>PHP</small></a></li><li><a href="../../ae-ar/blog/daily-supplement-routine.html">UAE<small>AED</small></a></li><li><a href="../../hk-zh/blog/daily-supplement-routine.html">Hong Kong<small>HKD</small></a></li><li><a href="../../eu-en/blog/daily-supplement-routine.html">Europe<small>EUR</small></a></li><li><a href="../../nz-en/blog/daily-supplement-routine.html" aria-current=true>New Zealand<small>NZD</small></a></li></ul></div><div><p>Wika</p><ul><li><a href="../../nz-en/blog/daily-supplement-routine.html" lang="en">English</a></li><li><a href="../../nz-fil/blog/daily-supplement-routine.html" lang="fil" aria-current=true>Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="../shop.html">Cart (0)</a>
+  <a id="cart" href="../cart.html">Cart (0)</a>
 </header>
 <main class="page post">
   <a class="back" href="../blog.html">Blog</a>
@@ -65,13 +65,43 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>Mga produkto</h4><a href="../cryptomonadales.html">CryptoMonadales</a><a href="../crypto-coffee.html">Crypto Coffee</a><a href="../cleanse.html">Noble Life Cleanse</a><a href="../ppars-plus.html">Crypto PPARs Plus</a><a href="../shop.html">Tingnan lahat</a></div>
-  <div><h4>Noble Life</h4><a href="../about.html">Tungkol sa amin</a><a href="../offices.html">Nasaan kami</a><a href="../videos.html">Mga Video</a><a href="../blog.html">Blog</a><a href="../faq.html">FAQ</a><a href="../quiz.html">Hanapin ang para sa iyo</a><a href="../contact.html">Makipag-ugnayan</a></div>
+  <div><h4>Noble Life</h4><a href="../about.html">Tungkol sa amin</a><a href="../offices.html">Nasaan kami</a><a href="../videos.html">Mga Video</a><a href="../blog.html">Blog</a><a href="../faq.html">FAQ</a><a href="#quiz" data-quiz>Hanapin ang para sa iyo</a><a href="../contact.html">Makipag-ugnayan</a></div>
   <div><h4>Sundan kami</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>Prototype para sa review. Hindi para sa publiko</span></div>
 </footer>
 
-<span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Naidagdag na</span>
-<script src="../../site.js?v=1797918551"></script>
+<dialog id="quizDlg" class="quiz" aria-labelledby="quizT">
+  <button class="x" type="button" aria-label="Isara">&times;</button>
+  <div class="qhead"><span class="a-kick">Hanapin ang para sa iyo</span><h2 id="quizT">Apat na mabilis na tanong</h2><p>Tungkol sa araw mo, hindi sa kalusugan mo. Walang tama o maling sagot.</p></div>
+  <form id="quiz"><fieldset class="qz" data-step="0"><legend><span class="qn">1 sa 4</span>Kailan ito babagay sa inyong araw?</legend><div class="opts"><label><input type="radio" name="q0" value="0" data-s='{"crypto-coffee": 2}'><span>Kasabay ng kape ko sa umaga</span></label><label><input type="radio" name="q0" value="1" data-s='{"cryptomonadales": 2, "ppars-plus": 1}'><span>Anumang oras, kapag nasa labas ako</span></label><label><input type="radio" name="q0" value="2" data-s='{"cleanse": 2}'><span>Kasabay ng isang basong tubig sa bahay</span></label><label><input type="radio" name="q0" value="3" data-s='{}'><span>Hindi pa sigurado</span></label></div></fieldset><fieldset class="qz" data-step="1" hidden><legend><span class="qn">2 sa 4</span>Umiinom ba kayo ng kape?</legend><div class="opts"><label><input type="radio" name="q1" value="0" data-s='{"crypto-coffee": 2}'><span>Oo, araw-araw</span></label><label><input type="radio" name="q1" value="1" data-s='{"crypto-coffee": 1}'><span>Paminsan-minsan</span></label><label><input type="radio" name="q1" value="2" data-s='{"crypto-coffee": -3, "cryptomonadales": 1, "cleanse": 1, "ppars-plus": 1}'><span>Hindi</span></label></div></fieldset><fieldset class="qz" data-step="2" hidden><legend><span class="qn">3 sa 4</span>Tableta, inumin o kapsula?</legend><div class="opts"><label><input type="radio" name="q2" value="0" data-s='{"cryptomonadales": 2}'><span>Tableta</span></label><label><input type="radio" name="q2" value="1" data-s='{"crypto-coffee": 1, "cleanse": 1}'><span>Inumin</span></label><label><input type="radio" name="q2" value="2" data-s='{"ppars-plus": 3}'><span>Mga kapsula</span></label><label><input type="radio" name="q2" value="3" data-s='{}'><span>Wala akong preference</span></label></div></fieldset><fieldset class="qz" data-step="3" hidden><legend><span class="qn">4 sa 4</span>Para kanino ito?</legend><div class="opts"><label><input type="radio" name="q3" value="0" data-s='{}'><span>Para sa akin</span></label><label><input type="radio" name="q3" value="1" data-s='{"_care": 1}'><span>Para sa isang kapamilya</span></label><label><input type="radio" name="q3" value="2" data-s='{"_care": 1}'><span>Regalo</span></label></div></fieldset><div class="qnav"><button type="button" class="btn line" id="qBack" hidden>Bumalik</button></div></form>
+  <section id="result" hidden><div class="res" data-p="cryptomonadales" hidden>
+      <img src="../../img/studio-cryptomonadales.jpg" alt="CryptoMonadales">
+      <div><span class="kind">Iminumungkahi namin</span><h2>CryptoMonadales</h2><p>Maliliit na berdeng tableta na gawa sa Cryptomonadales (Chlorella sorokiniana), isang single-cell na alga na nabubuhay sa tubig-tabang.</p>
+        <ul><li>Plant protein, iron, B vitamins at chlorophyll</li><li>Sumusuporta sa pang-araw-araw na lakas at kapakanan</li><li>Walang lasa, walang hahaluin: lunukin lang kasama ng tubig</li></ul>
+        <div class="buy"><b>NZ$45</b><button class="btn dark" type="button" data-add="cryptomonadales">Idagdag sa cart</button><a href="../cryptomonadales.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="crypto-coffee" hidden>
+      <img src="../../img/studio-crypto-coffee.jpg" alt="Crypto Coffee">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Crypto Coffee</h2><p>Isang coffee drink mix na hinaluan ng Cryptomonadales chlorella extract at cinnamon. Isang sachet para sa isang tasa.</p>
+        <ul><li>Ang morning lift ng totoong kape</li><li>May chlorella extract at cinnamon sa bawat tasa</li><li>20 sachet: para sa bahay, opisina, at biyahe</li></ul>
+        <div class="buy"><b>NZ$25</b><button class="btn dark" type="button" data-add="crypto-coffee">Idagdag sa cart</button><a href="../crypto-coffee.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="cleanse" hidden>
+      <img src="../../img/studio-cleanse.jpg" alt="Noble Life Cleanse">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Noble Life Cleanse</h2><p>Isang fibre drink na gawa sa psyllium husk, apple fibre at vegetable powders. Haluin ang isang sachet sa isang basong tubig.</p>
+        <ul><li>Tumutulong panatilihing regular ang pagdumi</li><li>Nakakabusog nang mas matagal</li><li>Psyllium, oat at apple fibre, kasama ang mga gulay</li></ul>
+        <div class="buy"><b>NZ$45</b><button class="btn dark" type="button" data-add="cleanse">Idagdag sa cart</button><a href="../cleanse.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="ppars-plus" hidden>
+      <img src="../../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Crypto PPARs Plus</h2><p>Mga kapsula na may Cryptomonadales chlorella extract at resveratrol mula sa balat ng ubas.</p>
+        <ul><li>Resveratrol, ang antioxidant mula sa balat ng ubas</li><li>Concentrated na chlorella extract</li><li>Isang capsule, walang hahaluin</li></ul>
+        <div class="buy"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">Idagdag sa cart</button><a href="../ppars-plus.html">Tingnan ang detalye</a></div></div>
+    </div>
+    <p class="care-note">Bibili para sa buntis, nagpapasuso, bata, o umiinom ng anumang gamot? Mangyaring kumonsulta muna sa kanilang doktor.</p>
+    <p class="note">Isa lamang itong simpleng gabay sa mga produkto, hindi payong pangkalusugan. Kung umiinom kayo ng gamot o may kondisyong pangkalusugan, mangyaring kumonsulta muna sa inyong doktor o pharmacist.</p>
+    <p class="again"><button type="button" class="btn line" id="qAgain">Magsimulang muli</button> <a class="btn dark" href="https://wa.me/6567352204">Magtanong sa aming team sa WhatsApp</a></p>
+  </section>
+</dialog>
+<span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Naidagdag na</span><span id="w-soon" hidden>Malapit nang magbukas ang checkout. Sa ngayon, mag-WhatsApp sa amin para umorder.</span>
+<script src="../../site.js?v=1797920838"></script>
 
 </body>
 </html>

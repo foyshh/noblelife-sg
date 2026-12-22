@@ -13,8 +13,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797918551">
-<link rel="stylesheet" href="../home.css?v=1797918551">
+<link rel="stylesheet" href="../site.css?v=1797920838">
+<link rel="stylesheet" href="../home.css?v=1797920838">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -23,7 +23,7 @@
   <nav><a href="shop.html">المتجر</a><a href="about.html">من نحن</a><a href="offices.html">أين نحن</a><a href="blog.html">المدونة</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">اتصل بنا</a></nav>
   <button id="menuBtn" type="button" aria-expanded="false">القائمة</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="الدولة, اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>AE / AR</span></button><div class="loc-panel" hidden><div><p>الدولة</p><ul><li><a href="../index.html">سنغافورة<small>SGD</small></a></li><li><a href="../ph-fil/index.html">الفلبين<small>PHP</small></a></li><li><a href="../ae-ar/index.html" aria-current=true>الإمارات<small>AED</small></a></li><li><a href="../hk-zh/index.html">هونغ كونغ<small>HKD</small></a></li><li><a href="../eu-en/index.html">أوروبا<small>EUR</small></a></li><li><a href="../nz-en/index.html">نيوزيلندا<small>NZD</small></a></li></ul></div><div><p>اللغة</p><ul><li><a href="../ae-ar/index.html" lang="ar" aria-current=true>العربية</a></li><li><a href="../ae-en/index.html" lang="en">English</a></li><li><a href="../ae-fil/index.html" lang="fil">Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="shop.html">السلة (0)</a>
+  <a id="cart" href="cart.html">السلة (0)</a>
 </header>
 
 <main>
@@ -39,7 +39,7 @@
     <div id="hello">
       <h1>عادة يومية صغيرة</h1>
       <p>أقراص الكلوريلا والقهوة والألياف والكبسولات. Noble Life، منذ عام 2006</p>
-      <div class="acts"><a class="btn" href="#range">تعرّف على المنتجات الأربعة</a><a class="btn ghost" href="quiz.html">اعثر على منتجك</a></div>
+      <div class="acts"><a class="btn" href="#range">تعرّف على المنتجات الأربعة</a><button class="btn ghost" type="button" data-quiz>اعثر على منتجك</button></div>
     </div>
   </section>
 
@@ -56,36 +56,33 @@
         <div class="m"><video data-src="../v4/cat.mp4" poster="../v4/cat.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>مضادات أكسدة يوميًا</h3><p>الريسفيراترول مضاد أكسدة يوجد في قشر العنب الأحمر. يجمعه Crypto PPARs Plus مع مستخلص الكلوريلا المركز في كبسولة صغيرة واحدة. لا خلط ولا قياس، كبسولة واحدة مع الماء. وسيلة سهلة لإضافة مضادات الأكسدة إلى يومك، والاهتمام بنفسك وأنت تهتم بالجميع.</p></div></div><span id="playWord" hidden>تشغيل</span>
         <div class="mshade"></div>
         <div id="mwords" aria-live="polite"><h2></h2><p></p></div>
-        <div id="bars" role="tablist" aria-label="اختر مشهدًا"></div>
-        <button id="pause" type="button">إيقاف مؤقت</button>
+        <div id="bars" aria-hidden="true"></div>
       </section>
 
-      <!-- 3. Chlorella, told as a story while the water moves behind it -->
+      <!-- 3. Chlorella: the film stays put while the story scrolls over it; each part of the story has its own footage -->
       <section id="chlorella" aria-labelledby="chl-title">
-        <div class="bg"><video src="../v4/leaves.mp4" poster="../v4/leaves.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="tint"></div></div>
-        <div class="rail"><div class="steps">
-          <div class="step intro">
+        <div class="bg"><video class="fv on" data-src="../v5/chl-0.mp4" poster="../v5/chl-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-1.mp4" poster="../v5/chl-1.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-2.mp4" poster="../v5/chl-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-3.mp4" poster="../v5/chl-3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-4.mp4" poster="../v5/chl-4.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="tint"></div><div class="dots" aria-hidden="true"><span class="ct">1 / 5</span><i><u></u></i></div></div>
+        <div class="steps">
+          <div class="step intro" data-v="0">
+            <span class="eyebrow">قصة الكلوريلا</span>
             <h2 id="chl-title">الكلوريلا</h2>
-            <p>الكلوريلا طحلب من المياه العذبة يتكون من خلية خضراء واحدة، أصغر من أن تُرى. تحت المجهر تبدو كأنها لا شيء تقريباً. ومع ذلك ساعدت العلماء خلال القرن الماضي على فهم كيف تحول الحياة ضوء الشمس إلى غذاء، ودُرست كوسيلة لإطعام رواد الفضاء، وأصبحت من أحب الأغذية الكاملة في آسيا. هذه قصة خلية صغيرة جداً ذات تاريخ كبير جداً.</p>
+            <p>طحلب من المياه العذبة مكوّن من خلية خضراء واحدة، أصغر من أن تُرى. وعلى مدى القرن الماضي ساعد العلماء على فهم كيف تحوّل الحياة ضوء الشمس إلى غذاء.</p>
           </div>
-          <div class="step"><b>1961</b><h3>جائزة نوبل</h3><p>في الخمسينيات، زوّد الكيميائي Melvin Calvin وفريقه في Berkeley خلايا الكلوريلا بثاني أكسيد كربون يمكن تتبعه، ثم تابعوه خطوة بخطوة وهي تحوله إلى سكر. هذا المسار، الذي يسمى الآن دورة كالفن، هو الطريقة التي ينتج بها كل نبات أخضر على الأرض غذاءه من ضوء الشمس. وفي عام 1961 نال Calvin عن هذا العمل جائزة نوبل في الكيمياء، وكانت الكلوريلا في قلبه.</p></div>
-          <div class="step"><b>1960s</b><h3>غذاء للفضاء</h3><p>مع بدء سباق الفضاء، احتاج العلماء إلى وسيلة لإبقاء الطواقم على قيد الحياة في المهمات الطويلة. تنمو الكلوريلا بسرعة، وتحول ثاني أكسيد الكربون الذي يزفره الناس إلى أكسجين نقي، وهي غنية بالعناصر الغذائية. وبدعم من NASA، درسها باحثون منهم Jack Myers في جامعة تكساس كنظام حي لدعم الحياة: هواء وغذاء من الخلية الصغيرة نفسها.</p></div>
-          <div class="step"><b>50%</b><h3>البروتين، بالوزن</h3><p>تشكل البروتينات نحو نصف وزن الكلوريلا الجاف، وتحتوي أيضاً على الحديد وفيتامينات ب وكمية وفيرة من الكلوروفيل، الصبغة التي تمنحها لونها الأخضر. بدأت اليابان زراعتها تجارياً نحو عام 1960، واليوم يتناولها الناس في أنحاء آسيا كغذاء أخضر يومي. ومنذ عام 2006 جعلت Noble Life تناولها يومياً أمراً سهلاً: أقراصاً أو في قهوتك أو في كبسولة.</p><a class="more" href="blog/what-is-chlorella.html">اقرأ القصة كاملة</a></div>
-        </div>
-          <div class="dots" aria-hidden="true"><span class="ct">1 / 4</span><i><u></u></i></div>
+          <div class="step" data-v="1"><b>1950s</b><h3>التجربة</h3><p>في بيركلي، سلّط ملفن كالفن وأندرو بنسون وجيمس باشام الضوء على الكلوريلا في دورق زجاجي مسطح، وأعطوها كربونًا يمكن تتبّعه، ثم أوقفوها بعد ثوانٍ ليروا ما الذي صار إليه الكربون.</p></div>
+          <div class="step" data-v="2"><b>1961</b><h3>جائزة نوبل</h3><p>خطوة بخطوة، رسموا كيف تحوّل خلية خضراء الهواء وضوء الشمس إلى سكر. هذا المسار، دورة كالفن، هو الطريقة التي يصنع بها كل نبات على الأرض غذاءه. ونال عنه كالفن جائزة نوبل في الكيمياء عام 1961.</p></div>
+          <div class="step" data-v="3"><b>1960s</b><h3>غذاء للفضاء</h3><p>تنمو الكلوريلا بسرعة، وتحوّل ثاني أكسيد الكربون الذي نزفره إلى أكسجين، وهي غنية بالعناصر الغذائية. وبدعم من ناسا، درسها العلماء كمصدر للهواء والغذاء في الرحلات الطويلة.</p></div>
+          <div class="step" data-v="4"><b>50%</b><h3>البروتين، بالوزن</h3><p>نحو نصفها بروتين، مع الحديد وفيتامينات B والكلوروفيل. تُزرع تجاريًا في اليابان منذ نحو عام 1960، ومنذ 2006 جعلتها Noble Life سهلة: أقراصًا، أو في قهوتك، أو في كبسولة.</p><a class="more" href="blog/what-is-chlorella.html">اقرأ القصة كاملة</a><small class="credit">خلايا الكلوريلا تحت المجهر: NEON، CC BY-SA 3.0. صور 1961: مختبر لورنس بيركلي. لقطات أخرى: Pexels.</small></div>
         </div>
       </section>
     </div>
 
     <!-- 4. The range: tap a product, click through its pictures -->
     <section id="range" class="band" aria-labelledby="range-title">
-      <div class="head"><h2 id="range-title">تعرّف على المنتجات الأربعة</h2><p>اضغط على منتج</p></div>
-      <div class="tabs" role="tablist" aria-label="المنتجات"><button type="button" role="tab" id="tab-cryptomonadales" aria-controls="panel-cryptomonadales"><img src="../box-tablets.png" alt=""><span>CryptoMonadales</span></button><button type="button" role="tab" id="tab-crypto-coffee" aria-controls="panel-crypto-coffee"><img src="../box-coffee.png" alt=""><span>Crypto Coffee</span></button><button type="button" role="tab" id="tab-cleanse" aria-controls="panel-cleanse"><img src="../box-cleanse.webp" alt=""><span>Noble Life Cleanse</span></button><button type="button" role="tab" id="tab-ppars-plus" aria-controls="panel-ppars-plus"><img src="../box-ppars.webp" alt=""><span>Crypto PPARs Plus</span></button></div>
-      <div class="panel" role="tabpanel" id="panel-cryptomonadales" aria-labelledby="tab-cryptomonadales" data-name="CryptoMonadales" data-price="AED 188" data-cut="../box-tablets.png" hidden>
-        <div class="gal" style="view-transition-name:p-cryptomonadales"><div class="sl on"><img src="../img/tablets-3.jpg" alt="CryptoMonadales، على طاولة بجانب السرير" loading="lazy"></div><div class="sl"><video src="../v3/tablets.mp4" poster="../v3/tablets.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/tablets-1.jpg" alt="CryptoMonadales، الصورة 3" loading="lazy"></div><div class="sl"><img src="../img/tablets-2.jpg" alt="CryptoMonadales، الصورة 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="الصورة السابقة">&larr;</button><button type="button" class="next" aria-label="الصورة التالية">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="عرض الصورة 1"><img src="../img/tablets-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 2"><img src="../v3/tablets.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 3"><img src="../img/tablets-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 4"><img src="../img/tablets-2.jpg" alt="" loading="lazy"></button></div>
+      <div class="head"><div><span class="eyebrow">المجموعة</span><h2 id="range-title">تعرّف على المنتجات الأربعة</h2></div><p>اضغط على منتج</p></div>
+      <div class="tabs" role="tablist" aria-label="المنتجات"><button type="button" role="tab" id="tab-cryptomonadales" aria-controls="panel-cryptomonadales"><img src="../img/studio-cryptomonadales-s.jpg" alt=""><span>CryptoMonadales</span></button><button type="button" role="tab" id="tab-crypto-coffee" aria-controls="panel-crypto-coffee"><img src="../img/studio-crypto-coffee-s.jpg" alt=""><span>Crypto Coffee</span></button><button type="button" role="tab" id="tab-cleanse" aria-controls="panel-cleanse"><img src="../img/studio-cleanse-s.jpg" alt=""><span>Noble Life Cleanse</span></button><button type="button" role="tab" id="tab-ppars-plus" aria-controls="panel-ppars-plus"><img src="../img/studio-ppars-plus-s.jpg" alt=""><span>Crypto PPARs Plus</span></button></div>
+      <div class="panel" role="tabpanel" id="panel-cryptomonadales" aria-labelledby="tab-cryptomonadales" data-name="CryptoMonadales" data-price="AED 188" data-cut="../img/studio-cryptomonadales-s.jpg" data-slug="cryptomonadales" style="--tint:#dde6d3" hidden>
+        <div class="gal" style="view-transition-name:p-cryptomonadales"><div class="sl on"><img src="../img/tablets-3.jpg" alt="CryptoMonadales، على طاولة بجانب السرير" loading="lazy"></div><div class="sl"><video src="../v3/tablets.mp4" poster="../v3/tablets.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales، صورة استوديو" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">CryptoMonadales</span>
@@ -93,16 +90,14 @@
           <p class="line">الكلوريلا من أكثر الأطعمة غنى بالعناصر الغذائية على وجه الأرض: نصفها تقريبًا بروتين نباتي، مع الحديد وفيتامينات ب والكلوروفيل. بضع أقراص يوميًا تعوّض الخضروات التي يفوتنا تناولها.</p>
           <h4>ماذا تقدّم لك</h4>
           <ul><li>بروتين نباتي وحديد وفيتامينات ب والكلوروفيل</li><li>يدعم طاقتك اليومية وعافيتك</li><li>بلا طعم وبلا خلط: ابتلعه مع الماء</li></ul>
-          <div class="buy"><span class="price">AED 188</span><button class="btn dark" type="button" data-add>أضف إلى السلة</button></div>
+          <div class="buy"><span class="price">AED 188</span><button class="btn dark" type="button" data-add="cryptomonadales">أضف إلى السلة</button></div>
           <div class="links"><a href="cryptomonadales.html">عرض التفاصيل</a><button class="link safe" type="button">ملاحظات السلامة</button></div>
           <div class="safety-src"><h4>CryptoMonadales: ملاحظات السلامة</h4><div><p>تحتوي الكلوريلا طبيعيًا على نسبة عالية من فيتامين K. إذا كنت تتناول الوارفارين أو أي مميّع آخر للدم، تحدّث إلى طبيبك قبل البدء في تناولها أو التوقف عنها.</p><p>سُجّلت حالات تفاعلات تحسسية. توخَّ الحذر إذا كانت لديك حساسية من العفن.</p><p>حامل أو مرضع، أو تشتري المنتج لطفل؟ يُرجى استشارة طبيبك أولًا.</p><p>يُرجى عرض العلبة على طبيبك أو الصيدلي قبل البدء. طبيبك أعلم بحالتك الصحية، لذا يُرجى استشارته قبل تغيير أي دواء.</p><p>هل لديك أسئلة؟ فريقنا في سنغافورة متاح عبر WhatsApp: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="AED 78" data-cut="../box-coffee.png" hidden>
-        <div class="gal" style="view-transition-name:p-crypto-coffee"><div class="sl on"><img src="../img/coffee-2.jpg" alt="Crypto Coffee، في المطبخ" loading="lazy"></div><div class="sl"><video src="../v3/coffee.mp4" poster="../v3/coffee.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/coffee-4.jpg" alt="Crypto Coffee، صورة 3" loading="lazy"></div><div class="sl"><img src="../img/coffee-1.jpg" alt="Crypto Coffee، الصورة 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="الصورة السابقة">&larr;</button><button type="button" class="next" aria-label="الصورة التالية">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="عرض الصورة 1"><img src="../img/coffee-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 2"><img src="../v3/coffee.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 3"><img src="../img/coffee-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 4"><img src="../img/coffee-1.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="AED 78" data-cut="../img/studio-crypto-coffee-s.jpg" data-slug="crypto-coffee" style="--tint:#ecdfd0" hidden>
+        <div class="gal" style="view-transition-name:p-crypto-coffee"><div class="sl on"><img src="../img/coffee-2.jpg" alt="Crypto Coffee، في المطبخ" loading="lazy"></div><div class="sl"><video src="../v3/coffee.mp4" poster="../v3/coffee.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee، صورة استوديو" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Crypto Coffee</span>
@@ -110,16 +105,14 @@
           <p class="line">بدّل قهوتك المعتادة 3 في 1 بفنجان يمنحك نشاط الصباح نفسه، مع مستخلص الكلوريلا وقرفة حقيقية. ناعمة، حلوة بخفة، وجاهزة في دقيقة.</p>
           <h4>ماذا تقدّم لك</h4>
           <ul><li>نشاط الصباح مع قهوة حقيقية</li><li>مستخلص الكلوريلا والقرفة في كل فنجان</li><li>20 كيسًا: للمنزل والمكتب والسفر</li></ul>
-          <div class="buy"><span class="price">AED 78</span><button class="btn dark" type="button" data-add>أضف إلى السلة</button></div>
+          <div class="buy"><span class="price">AED 78</span><button class="btn dark" type="button" data-add="crypto-coffee">أضف إلى السلة</button></div>
           <div class="links"><a href="crypto-coffee.html">عرض التفاصيل</a><button class="link safe" type="button">ملاحظات السلامة</button></div>
           <div class="safety-src"><h4>Crypto Coffee: ملاحظات السلامة</h4><div><p>يحتوي على الكافيين والسكر. قد يحتاج من يعانون من مشكلات في النوم أو الارتجاع أو ارتفاع ضغط الدم أو عدم انتظام ضربات القلب إلى الحد من الكافيين.</p><p>قد يتفاعل الكافيين مع بعض المضادات الحيوية وأدوية الربو. استشر الصيدلي.</p><p>يحتوي على مستخلص الكلوريلا. إذا كنت تتناول مميّعًا للدم مثل الوارفارين، اسأل طبيبك أولًا.</p><p>هل أنتِ حامل أو مرضعة؟ يُرجى استشارة طبيبك أولًا.</p><p>يُرجى عرض العلبة على طبيبك أو الصيدلي قبل البدء. طبيبك أعلم بحالتك الصحية، لذا يُرجى استشارته قبل تغيير أي دواء.</p><p>هل لديك أسئلة؟ فريقنا في سنغافورة متاح عبر WhatsApp: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="AED 188" data-cut="../box-cleanse.webp" hidden>
-        <div class="gal" style="view-transition-name:p-cleanse"><div class="sl on"><img src="../img/cleanse-3.jpg" alt="Noble Life Cleanse، على سطح المطبخ" loading="lazy"></div><div class="sl"><video src="../v3/cleanse.mp4" poster="../v3/cleanse.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/cleanse-1.jpg" alt="Noble Life Cleanse، صورة 3" loading="lazy"></div><div class="sl"><img src="../img/cleanse-2.jpg" alt="Noble Life Cleanse، الصورة 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="الصورة السابقة">&larr;</button><button type="button" class="next" aria-label="الصورة التالية">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="عرض الصورة 1"><img src="../img/cleanse-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 2"><img src="../v3/cleanse.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 3"><img src="../img/cleanse-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 4"><img src="../img/cleanse-2.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="AED 188" data-cut="../img/studio-cleanse-s.jpg" data-slug="cleanse" style="--tint:#f1e7c8" hidden>
+        <div class="gal" style="view-transition-name:p-cleanse"><div class="sl on"><img src="../img/cleanse-3.jpg" alt="Noble Life Cleanse، على سطح المطبخ" loading="lazy"></div><div class="sl"><video src="../v3/cleanse.mp4" poster="../v3/cleanse.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse، صورة استوديو" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Noble Life Cleanse</span>
@@ -127,16 +120,14 @@
           <p class="line">معظمنا يتناول ألياف أقل بكثير مما يحتاج. كيس واحد من ألياف السيليوم والشوفان والتفاح مع مساحيق الخضروات يساعد على انتظام الهضم والشعور بالخفة.</p>
           <h4>ماذا تقدّم لك</h4>
           <ul><li>يساعد على انتظام الهضم</li><li>يمنحك شعورًا بالشبع لفترة أطول</li><li>ألياف السيليوم والشوفان والتفاح، مع الخضروات</li></ul>
-          <div class="buy"><span class="price">AED 188</span><button class="btn dark" type="button" data-add>أضف إلى السلة</button></div>
+          <div class="buy"><span class="price">AED 188</span><button class="btn dark" type="button" data-add="cleanse">أضف إلى السلة</button></div>
           <div class="links"><a href="cleanse.html">عرض التفاصيل</a><button class="link safe" type="button">ملاحظات السلامة</button></div>
           <div class="safety-src"><h4>Noble Life Cleanse: ملاحظات السلامة</h4><div><p>امزجه دائمًا مع كوب ممتلئ من السائل. قلة السائل قد تسبب الاختناق.</p><p>قد تُبطئ الألياف امتصاص بعض الأدوية. تناول Noble Life Cleanse قبل أي دواء أو بعده بعدة ساعات، واسأل الصيدلي عن المدة المناسبة بين الاثنين.</p><p>لا تتناوله إذا كنت تعاني من حساسية تجاه السيليوم. استنشاق المسحوق قد يسبب تفاعلًا.</p><p>استشر الطبيب أولًا إذا كنت تعاني من صعوبة في البلع، أو أي مشكلة في الأمعاء أو حالة صحية أخرى، أو في حالة الحمل أو الرضاعة، أو إذا كنت تتبع نظامًا غذائيًا خاصًا.</p><p>يُرجى عرض العلبة على طبيبك أو الصيدلي قبل البدء. طبيبك أعلم بحالتك الصحية، لذا يُرجى استشارته قبل تغيير أي دواء.</p><p>هل لديك أسئلة؟ فريقنا في سنغافورة متاح عبر WhatsApp: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="Price to be confirmed" data-cut="../box-ppars.webp" hidden>
-        <div class="gal" style="view-transition-name:p-ppars-plus"><div class="sl on"><img src="../img/ppars-2.jpg" alt="Crypto PPARs Plus، صورة 1" loading="lazy"></div><div class="sl"><img src="../v3/ppars-still.jpg" alt="Crypto PPARs Plus، صورة 2" loading="lazy"></div><div class="sl"><img src="../img/ppars-4.jpg" alt="Crypto PPARs Plus، صورة 3" loading="lazy"></div><div class="sl"><img src="../img/ppars-1.jpg" alt="Crypto PPARs Plus، الصورة 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="الصورة السابقة">&larr;</button><button type="button" class="next" aria-label="الصورة التالية">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="عرض الصورة 1"><img src="../img/ppars-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 2"><img src="../v3/ppars-still.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 3"><img src="../img/ppars-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="عرض الصورة 4"><img src="../img/ppars-1.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="Price to be confirmed" data-cut="../img/studio-ppars-plus-s.jpg" data-slug="ppars-plus" style="--tint:#e7dce5" hidden>
+        <div class="gal" style="view-transition-name:p-ppars-plus"><div class="sl on"><img src="../img/ppars-2.jpg" alt="Crypto PPARs Plus، صورة 1" loading="lazy"></div><div class="sl"><img src="../v3/ppars-still.jpg" alt="Crypto PPARs Plus، صورة 2" loading="lazy"></div><div class="sl"><img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus، صورة استوديو" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Crypto PPARs Plus</span>
@@ -144,7 +135,7 @@
           <p class="line">الريسفيراترول مضاد أكسدة موجود في قشر العنب. يجمع Crypto PPARs Plus بينه وبين مستخلص الكلوريلا في كبسولة صغيرة واحدة يوميًا.</p>
           <h4>ماذا تقدّم لك</h4>
           <ul><li>ريسفيراترول، مضاد الأكسدة من قشر العنب</li><li>مستخلص كلوريلا مركّز</li><li>كبسولة واحدة، دون خلط</li></ul>
-          <div class="buy"><span class="price">Price to be confirmed</span><button class="btn dark" type="button" data-add>أضف إلى السلة</button></div>
+          <div class="buy"><span class="price">Price to be confirmed</span><button class="btn dark" type="button" data-add="ppars-plus">أضف إلى السلة</button></div>
           <div class="links"><a href="ppars-plus.html">عرض التفاصيل</a><button class="link safe" type="button">ملاحظات السلامة</button></div>
           <div class="safety-src"><h4>Crypto PPARs Plus: ملاحظات السلامة</h4><div><p>يحتوي على الكلوريلا، وفيها نسبة عالية من فيتامين K. إذا كنت تتناول الوارفارين أو أي مميّع آخر للدم، تحدّث إلى طبيبك أولًا.</p><p>قد يزيد الريسفيراترول خطر النزيف عند تناوله مع مميّعات الدم والأدوية المضادة للصفيحات، وخصوصًا الوارفارين (لوحظ ذلك في دراسات مخبرية ولم يتأكد لدى البشر).</p><p>إذا كانت لديك حالة صحية حساسة للهرمونات، استشر طبيبك أولًا.</p><p>الحمل والرضاعة والأطفال: لا توجد بيانات عن السلامة، لذا يُرجى سؤال الطبيب.</p><p>يُرجى عرض العلبة على طبيبك أو الصيدلي قبل البدء. طبيبك أعلم بحالتك الصحية، لذا يُرجى استشارته قبل تغيير أي دواء.</p><p>هل لديك أسئلة؟ فريقنا في سنغافورة متاح عبر WhatsApp: +65 6735 2204.</p></div></div>
         </div>
@@ -156,12 +147,14 @@
     <section id="start" class="band">
       <div class="card-quiz">
         <div><h2>لا تعرف من أين تبدأ؟</h2><p>أربعة أسئلة سريعة عن يومك. وسنقترح عليك منتجًا تبدأ به.</p></div>
-        <a class="btn dark" href="quiz.html">ابدأ الاختبار القصير</a>
+        <button class="btn dark" type="button" data-quiz>ابدأ الاختبار القصير</button>
       </div>
     </section>
 
-    <!-- 6. Twenty years -->
-    <section id="years" class="band">
+    <!-- 6. Twenty years: a large, faint 20 drifts behind; real photos from Noble Life below -->
+    <section id="years" class="band dark">
+      <span class="big20" aria-hidden="true">20</span>
+      <span class="eyebrow">منذ عام 2006</span>
       <h2>عشرون عامًا<span>في خدمة عملائنا</span></h2>
       <div id="facts">
         <div><b>2006</b><h3>تأسست</h3><p>مقر رئيسي مشترك في سنغافورة والفلبين.</p><a href="about.html">قصتنا</a></div>
@@ -169,9 +162,8 @@
         <div><b>1:1</b><h3>فريق يمكنك مراسلته</h3><p>فريقنا في سنغافورة متاح على WhatsApp، +65 6735 2204، ونردّ في أقرب وقت ممكن.</p><a href="contact.html">تحدّث إلينا</a></div>
         <div><b>[ ]</b><h3>مهلة بالأيام لتغيير رأيك</h3><p>لم تعجبك علبتك الأولى؟ أخبرنا خلال المدة المحددة. <span class="tbc">Period and terms to be approved by Noble Life</span>.</p></div>
       </div>
+      <div class="gallery-strip"><div class="track"><figure><img src="../img/gallery/nl-01.jpg" alt="متحدثة أمام الأعضاء في افتتاح مكتب Noble Life في مانيلا" loading="lazy"><figcaption>افتتاح مكتبنا في مانيلا، 2024</figcaption></figure><figure><img src="../img/gallery/nl-02.jpg" alt="أعضاء بقمصان Noble Life الزرقاء يبتسمون للكاميرا" loading="lazy"><figcaption>الأعضاء في افتتاح مانيلا، 2024</figcaption></figure><figure><img src="../img/gallery/nl-03.jpg" alt="فريق Noble Life بقمصان صفراء يحتفل عند مكتب الاستقبال" loading="lazy"><figcaption>افتتاح الطابق الثاني في مانيلا</figcaption></figure><figure><img src="../img/gallery/nl-04.jpg" alt="امرأة تقدّم عرضًا بجانب شاشة الجوائز أمام الأعضاء" loading="lazy"><figcaption>أمسية الجوائز في مكتب مانيلا</figcaption></figure><figure><img src="../img/gallery/nl-05.jpg" alt="ثلاث نساء جالسات أمام جدار Noble Life" loading="lazy"><figcaption>في مكتبنا في مانيلا</figcaption></figure><figure><img src="../img/gallery/nl-06.jpg" alt="أعضاء جالسون على الأرائك يستمعون إلى محاضرة" loading="lazy"><figcaption>أعضاء يستمعون إلى محاضرة</figcaption></figure><figure><img src="../img/gallery/nl-07.jpg" alt="واجهة مكتب Noble Life مع الزهور والبالونات" loading="lazy"><figcaption>واجهة مكتبنا في مانيلا</figcaption></figure><div class="copy" aria-hidden="true"><figure><img src="../img/gallery/nl-01.jpg" alt="" data-alt="متحدثة أمام الأعضاء في افتتاح مكتب Noble Life في مانيلا" loading="lazy"><figcaption>افتتاح مكتبنا في مانيلا، 2024</figcaption></figure><figure><img src="../img/gallery/nl-02.jpg" alt="" data-alt="أعضاء بقمصان Noble Life الزرقاء يبتسمون للكاميرا" loading="lazy"><figcaption>الأعضاء في افتتاح مانيلا، 2024</figcaption></figure><figure><img src="../img/gallery/nl-03.jpg" alt="" data-alt="فريق Noble Life بقمصان صفراء يحتفل عند مكتب الاستقبال" loading="lazy"><figcaption>افتتاح الطابق الثاني في مانيلا</figcaption></figure><figure><img src="../img/gallery/nl-04.jpg" alt="" data-alt="امرأة تقدّم عرضًا بجانب شاشة الجوائز أمام الأعضاء" loading="lazy"><figcaption>أمسية الجوائز في مكتب مانيلا</figcaption></figure><figure><img src="../img/gallery/nl-05.jpg" alt="" data-alt="ثلاث نساء جالسات أمام جدار Noble Life" loading="lazy"><figcaption>في مكتبنا في مانيلا</figcaption></figure><figure><img src="../img/gallery/nl-06.jpg" alt="" data-alt="أعضاء جالسون على الأرائك يستمعون إلى محاضرة" loading="lazy"><figcaption>أعضاء يستمعون إلى محاضرة</figcaption></figure><figure><img src="../img/gallery/nl-07.jpg" alt="" data-alt="واجهة مكتب Noble Life مع الزهور والبالونات" loading="lazy"><figcaption>واجهة مكتبنا في مانيلا</figcaption></figure></div></div></div><p class="gnote">صور من فعاليات Noble Life ومكاتبها.</p>
     </section>
-
-    <section id="asked" class="band"><h2>أسئلة يطرحها الناس</h2><div class="qs"><details><summary>ماذا تبيع Noble Life في سنغافورة؟</summary><p>تبيع Noble Life أربعة منتجات في سنغافورة: أقراص الكلوريلا CryptoMonadales (S$55)، وCrypto Coffee، وهو مزيج مشروب قهوة بمستخلص الكلوريلا والقرفة (S$25)، وNoble Life Cleanse، وهو مشروب ألياف بقشور السيليوم (S$55)، وCrypto PPARs Plus، وهي كبسولات بمستخلص الكلوريلا والريسفيراترول (S$55). ولكل منتج صفحته الخاصة التي توضح مكوّناته وطريقة تناوله والتخزين وملاحظات السلامة.</p></details><details><summary>ما هي CryptoMonadales؟</summary><p>CryptoMonadales هي أقراص الكلوريلا من Noble Life. الأقراص مصنوعة من Cryptomonadales، الموصوفة بأنها Chlorella sorokiniana، وهي طحلب أخضر أحادي الخلية يعيش في المياه العذبة. تحتوي كل علبة على 10 أكياس من الأقراص، 3 غرامات لكل كيس (30 غرامًا إجمالًا). عدد الأقراص في العلبة [سيتم تأكيده من قِبل Noble Life]. السعر في سنغافورة S$55.</p></details><details><summary>ما هو Crypto Coffee؟</summary><p>Crypto Coffee مزيج مشروب قهوة ممزوج بمستخلص كلوريلا Cryptomonadales والقرفة. تحتوي العلبة على 20 كيسًا، 17 غرامًا لكل كيس، ويكفي كيس واحد لكوب واحد. المكوّنات المذكورة هي القهوة ومستخلص كلوريلا Cryptomonadales والقرفة ومسحوق شجر البتولا والسكر الخام ومستخلص بذور العنب. يحتوي على الكافيين والسكر. سعره S$25 في سنغافورة.</p></details><details><summary>ما هو Noble Life Cleanse؟</summary><p>Noble Life Cleanse مسحوق مشروب ألياف مصنوع من قشور السيليوم. تحتوي العلبة على 15 كيسًا، 10 غرامات لكل كيس (150 غرامًا). تشمل المكوّنات المذكورة قشور السيليوم وألياف الشوفان وألياف التفاح ومسحوق خضروات مشكّلة (سبانخ، كرفس، بازلاء، عشب القمح)، وصمغ الغوار، وفركتو أوليغوساكاريد، والكلوروفيل وحمض الستريك، وغيرها. القائمة الكاملة مطبوعة على العلبة. سعره S$55 في سنغافورة.</p></details><details><summary>ما هو Crypto PPARs Plus؟</summary><p>Crypto PPARs Plus كبسولة بمستخلص كلوريلا Cryptomonadales والريسفيراترول من قشور العنب. تحتوي العلبة على 30 كبسولة. تركيز كل كبسولة [سيتم تأكيده من قِبل Noble Life]. سعرها S$55 في سنغافورة. إذا رغبت في مناقشة المنتج قبل الطلب، فإن فريقنا في سنغافورة متاح على WhatsApp على الرقم +65 6735 2204.</p></details></div><a class="all" href="faq.html">جميع الأسئلة</a></section>
 
     <!-- 7. Watch -->
     <section id="watch" class="band">
@@ -183,7 +175,7 @@
   </div>
 </main>
 
-<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add>أضف إلى السلة</button></div>
+<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add="">أضف إلى السلة</button></div>
 <dialog id="safety"><h3></h3><div></div><form method="dialog"><button class="btn dark">إغلاق</button></form></dialog>
 <script>window.HOME = {};</script>
 <footer class="site-foot">
@@ -193,14 +185,44 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>المنتجات</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="shop.html">تسوّق الكل</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">من نحن</a><a href="offices.html">أين نحن</a><a href="videos.html">الفيديوهات</a><a href="blog.html">المدونة</a><a href="faq.html">الأسئلة الشائعة</a><a href="quiz.html">اعثر على منتجك</a><a href="contact.html">اتصل بنا</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">من نحن</a><a href="offices.html">أين نحن</a><a href="videos.html">الفيديوهات</a><a href="blog.html">المدونة</a><a href="faq.html">الأسئلة الشائعة</a><a href="#quiz" data-quiz>اعثر على منتجك</a><a href="contact.html">اتصل بنا</a></div>
   <div><h4>تابعنا</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>نسخة تجريبية للمراجعة. غير مخصصة للاستخدام العام</span></div>
 </footer>
 
-<span id="w-cart" hidden>السلة</span><span id="w-added" hidden>تمت الإضافة</span>
-<script src="../site.js?v=1797918551"></script>
-<script src="../home.js?v=1797918551"></script>
+<dialog id="quizDlg" class="quiz" aria-labelledby="quizT">
+  <button class="x" type="button" aria-label="إغلاق">&times;</button>
+  <div class="qhead"><span class="a-kick">اعثر على منتجك</span><h2 id="quizT">أربعة أسئلة سريعة</h2><p>عن يومك، لا عن صحتك. لا توجد إجابات صحيحة أو خاطئة.</p></div>
+  <form id="quiz"><fieldset class="qz" data-step="0"><legend><span class="qn">1 من 4</span>متى يناسب يومك؟</legend><div class="opts"><label><input type="radio" name="q0" value="0" data-s='{"crypto-coffee": 2}'><span>مع قهوة الصباح</span></label><label><input type="radio" name="q0" value="1" data-s='{"cryptomonadales": 2, "ppars-plus": 1}'><span>في أي وقت، حين أكون خارج المنزل</span></label><label><input type="radio" name="q0" value="2" data-s='{"cleanse": 2}'><span>مع كوب ماء في المنزل</span></label><label><input type="radio" name="q0" value="3" data-s='{}'><span>لم أقرر بعد</span></label></div></fieldset><fieldset class="qz" data-step="1" hidden><legend><span class="qn">2 من 4</span>هل تشرب القهوة؟</legend><div class="opts"><label><input type="radio" name="q1" value="0" data-s='{"crypto-coffee": 2}'><span>نعم، كل يوم</span></label><label><input type="radio" name="q1" value="1" data-s='{"crypto-coffee": 1}'><span>أحيانًا</span></label><label><input type="radio" name="q1" value="2" data-s='{"crypto-coffee": -3, "cryptomonadales": 1, "cleanse": 1, "ppars-plus": 1}'><span>لا</span></label></div></fieldset><fieldset class="qz" data-step="2" hidden><legend><span class="qn">3 من 4</span>أقراص أم مشروب أم كبسولات؟</legend><div class="opts"><label><input type="radio" name="q2" value="0" data-s='{"cryptomonadales": 2}'><span>أقراص</span></label><label><input type="radio" name="q2" value="1" data-s='{"crypto-coffee": 1, "cleanse": 1}'><span>مشروب</span></label><label><input type="radio" name="q2" value="2" data-s='{"ppars-plus": 3}'><span>الكبسولات</span></label><label><input type="radio" name="q2" value="3" data-s='{}'><span>لا تفضيل</span></label></div></fieldset><fieldset class="qz" data-step="3" hidden><legend><span class="qn">4 من 4</span>لمن هو؟</legend><div class="opts"><label><input type="radio" name="q3" value="0" data-s='{}'><span>لي</span></label><label><input type="radio" name="q3" value="1" data-s='{"_care": 1}'><span>لأحد من أسرتي</span></label><label><input type="radio" name="q3" value="2" data-s='{"_care": 1}'><span>هدية</span></label></div></fieldset><div class="qnav"><button type="button" class="btn line" id="qBack" hidden>رجوع</button></div></form>
+  <section id="result" hidden><div class="res" data-p="cryptomonadales" hidden>
+      <img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales">
+      <div><span class="kind">نقترح عليك</span><h2>CryptoMonadales</h2><p>أقراص خضراء صغيرة مصنوعة من Cryptomonadales (Chlorella sorokiniana)، وهي طحلب أحادي الخلية يعيش في المياه العذبة.</p>
+        <ul><li>بروتين نباتي وحديد وفيتامينات ب والكلوروفيل</li><li>يدعم طاقتك اليومية وعافيتك</li><li>بلا طعم وبلا خلط: ابتلعه مع الماء</li></ul>
+        <div class="buy"><b>AED 188</b><button class="btn dark" type="button" data-add="cryptomonadales">أضف إلى السلة</button><a href="cryptomonadales.html">عرض التفاصيل</a></div></div>
+    </div><div class="res" data-p="crypto-coffee" hidden>
+      <img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee">
+      <div><span class="kind">نقترح عليك</span><h2>Crypto Coffee</h2><p>مزيج مشروب قهوة ممزوج بمستخلص كلوريلا Cryptomonadales والقرفة. كيس واحد يكفي لكوب واحد.</p>
+        <ul><li>نشاط الصباح مع قهوة حقيقية</li><li>مستخلص الكلوريلا والقرفة في كل فنجان</li><li>20 كيسًا: للمنزل والمكتب والسفر</li></ul>
+        <div class="buy"><b>AED 78</b><button class="btn dark" type="button" data-add="crypto-coffee">أضف إلى السلة</button><a href="crypto-coffee.html">عرض التفاصيل</a></div></div>
+    </div><div class="res" data-p="cleanse" hidden>
+      <img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse">
+      <div><span class="kind">نقترح عليك</span><h2>Noble Life Cleanse</h2><p>مشروب ألياف مصنوع من قشور السيليوم وألياف التفاح ومساحيق الخضروات. حرّك كيسًا واحدًا في كوب من الماء.</p>
+        <ul><li>يساعد على انتظام الهضم</li><li>يمنحك شعورًا بالشبع لفترة أطول</li><li>ألياف السيليوم والشوفان والتفاح، مع الخضروات</li></ul>
+        <div class="buy"><b>AED 188</b><button class="btn dark" type="button" data-add="cleanse">أضف إلى السلة</button><a href="cleanse.html">عرض التفاصيل</a></div></div>
+    </div><div class="res" data-p="ppars-plus" hidden>
+      <img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus">
+      <div><span class="kind">نقترح عليك</span><h2>Crypto PPARs Plus</h2><p>كبسولات بمستخلص كلوريلا Cryptomonadales والريسفيراترول المستخلص من قشور العنب.</p>
+        <ul><li>ريسفيراترول، مضاد الأكسدة من قشر العنب</li><li>مستخلص كلوريلا مركّز</li><li>كبسولة واحدة، دون خلط</li></ul>
+        <div class="buy"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">أضف إلى السلة</button><a href="ppars-plus.html">عرض التفاصيل</a></div></div>
+    </div>
+    <p class="care-note">هل تشتري لشخص حامل أو مرضع أو لطفل أو لمن يتناول أي دواء؟ يُرجى استشارة طبيبه أولًا.</p>
+    <p class="note">هذا دليل بسيط للمنتجات وليس نصيحة صحية. إذا كنت تتناول دواءً أو لديك حالة صحية، يُرجى استشارة طبيبك أو الصيدلي أولًا.</p>
+    <p class="again"><button type="button" class="btn line" id="qAgain">ابدأ من جديد</button> <a class="btn dark" href="https://wa.me/6567352204">اسأل فريقنا عبر WhatsApp</a></p>
+  </section>
+</dialog>
+<span id="w-cart" hidden>السلة</span><span id="w-added" hidden>تمت الإضافة</span><span id="w-soon" hidden>الدفع الإلكتروني متاح قريبًا. للطلب الآن، راسلنا على واتساب.</span>
+<script src="../site.js?v=1797920838"></script>
+<script src="../home.js?v=1797920838"></script>
 </body>
 </html>
 

@@ -13,8 +13,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797918551">
-<link rel="stylesheet" href="../about.css?v=1797918551">
+<link rel="stylesheet" href="../site.css?v=1797920838">
+<link rel="stylesheet" href="../about.css?v=1797920838">
 
 </head>
 <body>
@@ -23,7 +23,7 @@
   <nav><a href="shop.html">Shop</a><a href="about.html" aria-current=page>Tungkol sa amin</a><a href="offices.html">Nasaan kami</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Makipag-ugnayan</a></nav>
   <button id="menuBtn" type="button" aria-expanded="false">Menu</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="Bansa, Wika"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>PH / FIL</span></button><div class="loc-panel" hidden><div><p>Bansa</p><ul><li><a href="../about.html">Singapore<small>SGD</small></a></li><li><a href="../ph-fil/about.html" aria-current=true>Pilipinas<small>PHP</small></a></li><li><a href="../ae-ar/about.html">UAE<small>AED</small></a></li><li><a href="../hk-zh/about.html">Hong Kong<small>HKD</small></a></li><li><a href="../eu-en/about.html">Europe<small>EUR</small></a></li><li><a href="../nz-en/about.html">New Zealand<small>NZD</small></a></li></ul></div><div><p>Wika</p><ul><li><a href="../ph-fil/about.html" lang="fil" aria-current=true>Filipino</a></li><li><a href="../ph-en/about.html" lang="en">English</a></li></ul></div></div></div>
-  <a id="cart" href="shop.html">Cart (0)</a>
+  <a id="cart" href="cart.html">Cart (0)</a>
 </header>
 <main class="about">
   <section class="a-hero">
@@ -44,7 +44,7 @@
     </div>
   </section>
   <section class="a-block pres">
-    <div class="ph tall"><span class="tbc">Photo of Mdm Lila to come</span></div>
+    <img class="photo" src="../img/lila.jpg" alt="Mdm Lila Baylon-Macapinlac">
     <div>
       <span class="a-kick">Ang aming Presidente</span>
       <h2>Mdm Lila Baylon-Macapinlac</h2>
@@ -56,7 +56,7 @@
     <span class="a-kick">Ang aming libreng health talks</span>
     <h2>Ang mga doktor na nagho-host ng aming health talks</h2>
     <p class="lead">Sumasama sa amin ang mga doktor bilang guest host ng libreng Facebook live sessions tungkol sa pangkalahatang paksa sa kalusugan. Hindi nila ineendorso ang anumang produkto ng Noble Life, at hindi sila nagbibigay ng personal na payong medikal sa live. Para sa sarili ninyong kalusugan, mangyaring magpatingin sa sarili ninyong doktor.</p>
-    <div class="docs"><div class="doc"><div class="ph"><span class="tbc">Photo to come</span></div><h3><span class="tbc">Doctor&rsquo;s name to be confirmed</span></h3><p>Nagho-host ng aming libreng Facebook live health talks</p></div><div class="doc"><div class="ph"><span class="tbc">Photo to come</span></div><h3><span class="tbc">Doctor&rsquo;s name to be confirmed</span></h3><p>Nagho-host ng aming libreng Facebook live health talks</p></div><div class="doc"><div class="ph"><span class="tbc">Photo to come</span></div><h3><span class="tbc">Doctor&rsquo;s name to be confirmed</span></h3><p>Nagho-host ng aming libreng Facebook live health talks</p></div></div>
+    <div class="docs"><div class="doc"><img src="../img/doctor-orteza.jpg" alt="Dr. Romeo Orteza" loading="lazy"><h3>Dr. Romeo Orteza</h3><p>Host ng aming libreng health talks</p></div><div class="doc"><div class="ph"><span class="tbc">Photo to come</span></div><h3>Dr. Emperador</h3><p>Host ng Chat with Our Doctor <span class="tbc">Full name to be confirmed</span></p></div></div>
     <p class="note"><span class="tbc">Names and photos only with each doctor&rsquo;s written consent, after they have checked their own professional rules. Doctors are shown as hosts of our talks, not as endorsing our products.</span></p>
   </section>
   <section class="a-block">
@@ -83,7 +83,7 @@
   </section>
   <section class="a-block join">
     <h2>Magsimula ng sarili ninyong maliit na habit</h2>
-    <div class="acts"><a class="btn dark" href="shop.html">Tingnan ang apat</a><a class="btn line" href="quiz.html">Sagutan ang quiz</a></div>
+    <div class="acts"><a class="btn dark" href="shop.html">Tingnan ang apat</a><button class="btn line" type="button" data-quiz>Sagutan ang quiz</button></div>
   </section>
 </main>
 <footer class="site-foot">
@@ -93,13 +93,43 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>Mga produkto</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="shop.html">Tingnan lahat</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">Tungkol sa amin</a><a href="offices.html">Nasaan kami</a><a href="videos.html">Mga Video</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="quiz.html">Hanapin ang para sa iyo</a><a href="contact.html">Makipag-ugnayan</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">Tungkol sa amin</a><a href="offices.html">Nasaan kami</a><a href="videos.html">Mga Video</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="#quiz" data-quiz>Hanapin ang para sa iyo</a><a href="contact.html">Makipag-ugnayan</a></div>
   <div><h4>Sundan kami</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>Prototype para sa review. Hindi para sa publiko</span></div>
 </footer>
 <p class="ph-notice">MAHALAGANG PAALALA: ANG MGA PRODUKTONG ITO AY HINDI GAMOT AT HINDI DAPAT GAMITING PANGGAMOT SA ANUMANG URI NG SAKIT.</p>
-<span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Naidagdag na</span>
-<script src="../site.js?v=1797918551"></script>
+<dialog id="quizDlg" class="quiz" aria-labelledby="quizT">
+  <button class="x" type="button" aria-label="Isara">&times;</button>
+  <div class="qhead"><span class="a-kick">Hanapin ang para sa iyo</span><h2 id="quizT">Apat na mabilis na tanong</h2><p>Tungkol sa araw mo, hindi sa kalusugan mo. Walang tama o maling sagot.</p></div>
+  <form id="quiz"><fieldset class="qz" data-step="0"><legend><span class="qn">1 sa 4</span>Kailan ito babagay sa inyong araw?</legend><div class="opts"><label><input type="radio" name="q0" value="0" data-s='{"crypto-coffee": 2}'><span>Kasabay ng kape ko sa umaga</span></label><label><input type="radio" name="q0" value="1" data-s='{"cryptomonadales": 2, "ppars-plus": 1}'><span>Anumang oras, kapag nasa labas ako</span></label><label><input type="radio" name="q0" value="2" data-s='{"cleanse": 2}'><span>Kasabay ng isang basong tubig sa bahay</span></label><label><input type="radio" name="q0" value="3" data-s='{}'><span>Hindi pa sigurado</span></label></div></fieldset><fieldset class="qz" data-step="1" hidden><legend><span class="qn">2 sa 4</span>Umiinom ba kayo ng kape?</legend><div class="opts"><label><input type="radio" name="q1" value="0" data-s='{"crypto-coffee": 2}'><span>Oo, araw-araw</span></label><label><input type="radio" name="q1" value="1" data-s='{"crypto-coffee": 1}'><span>Paminsan-minsan</span></label><label><input type="radio" name="q1" value="2" data-s='{"crypto-coffee": -3, "cryptomonadales": 1, "cleanse": 1, "ppars-plus": 1}'><span>Hindi</span></label></div></fieldset><fieldset class="qz" data-step="2" hidden><legend><span class="qn">3 sa 4</span>Tableta, inumin o kapsula?</legend><div class="opts"><label><input type="radio" name="q2" value="0" data-s='{"cryptomonadales": 2}'><span>Tableta</span></label><label><input type="radio" name="q2" value="1" data-s='{"crypto-coffee": 1, "cleanse": 1}'><span>Inumin</span></label><label><input type="radio" name="q2" value="2" data-s='{"ppars-plus": 3}'><span>Mga kapsula</span></label><label><input type="radio" name="q2" value="3" data-s='{}'><span>Wala akong preference</span></label></div></fieldset><fieldset class="qz" data-step="3" hidden><legend><span class="qn">4 sa 4</span>Para kanino ito?</legend><div class="opts"><label><input type="radio" name="q3" value="0" data-s='{}'><span>Para sa akin</span></label><label><input type="radio" name="q3" value="1" data-s='{"_care": 1}'><span>Para sa isang kapamilya</span></label><label><input type="radio" name="q3" value="2" data-s='{"_care": 1}'><span>Regalo</span></label></div></fieldset><div class="qnav"><button type="button" class="btn line" id="qBack" hidden>Bumalik</button></div></form>
+  <section id="result" hidden><div class="res" data-p="cryptomonadales" hidden>
+      <img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales">
+      <div><span class="kind">Iminumungkahi namin</span><h2>CryptoMonadales</h2><p>Maliliit na berdeng tableta na gawa sa Cryptomonadales (Chlorella sorokiniana), isang single-cell na alga na nabubuhay sa tubig-tabang.</p>
+        <ul><li>Plant protein, iron, B vitamins at chlorophyll</li><li>Sumusuporta sa pang-araw-araw na lakas at kapakanan</li><li>Walang lasa, walang hahaluin: lunukin lang kasama ng tubig</li></ul>
+        <div class="buy"><b>₱2,188</b><button class="btn dark" type="button" data-add="cryptomonadales">Idagdag sa cart</button><a href="cryptomonadales.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="crypto-coffee" hidden>
+      <img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Crypto Coffee</h2><p>Isang coffee drink mix na hinaluan ng Cryptomonadales chlorella extract at cinnamon. Isang sachet para sa isang tasa.</p>
+        <ul><li>Ang morning lift ng totoong kape</li><li>May chlorella extract at cinnamon sa bawat tasa</li><li>20 sachet: para sa bahay, opisina, at biyahe</li></ul>
+        <div class="buy"><b>₱828</b><button class="btn dark" type="button" data-add="crypto-coffee">Idagdag sa cart</button><a href="crypto-coffee.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="cleanse" hidden>
+      <img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Noble Life Cleanse</h2><p>Isang fibre drink na gawa sa psyllium husk, apple fibre at vegetable powders. Haluin ang isang sachet sa isang basong tubig.</p>
+        <ul><li>Tumutulong panatilihing regular ang pagdumi</li><li>Nakakabusog nang mas matagal</li><li>Psyllium, oat at apple fibre, kasama ang mga gulay</li></ul>
+        <div class="buy"><b>₱2,188</b><button class="btn dark" type="button" data-add="cleanse">Idagdag sa cart</button><a href="cleanse.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="ppars-plus" hidden>
+      <img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Crypto PPARs Plus</h2><p>Mga kapsula na may Cryptomonadales chlorella extract at resveratrol mula sa balat ng ubas.</p>
+        <ul><li>Resveratrol, ang antioxidant mula sa balat ng ubas</li><li>Concentrated na chlorella extract</li><li>Isang capsule, walang hahaluin</li></ul>
+        <div class="buy"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">Idagdag sa cart</button><a href="ppars-plus.html">Tingnan ang detalye</a></div></div>
+    </div>
+    <p class="care-note">Bibili para sa buntis, nagpapasuso, bata, o umiinom ng anumang gamot? Mangyaring kumonsulta muna sa kanilang doktor.</p>
+    <p class="note">Isa lamang itong simpleng gabay sa mga produkto, hindi payong pangkalusugan. Kung umiinom kayo ng gamot o may kondisyong pangkalusugan, mangyaring kumonsulta muna sa inyong doktor o pharmacist.</p>
+    <p class="again"><button type="button" class="btn line" id="qAgain">Magsimulang muli</button> <a class="btn dark" href="https://wa.me/6567352204">Magtanong sa aming team sa WhatsApp</a></p>
+  </section>
+</dialog>
+<span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Naidagdag na</span><span id="w-soon" hidden>Malapit nang magbukas ang checkout. Sa ngayon, mag-WhatsApp sa amin para umorder.</span>
+<script src="../site.js?v=1797920838"></script>
 
 </body>
 </html>

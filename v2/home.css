@@ -206,3 +206,103 @@
 #chlorella .step p{font-size:19px;line-height:1.6}
 #chlorella .tint{background:linear-gradient(90deg,rgba(6,20,12,.82) 0%,rgba(6,20,12,.5) 50%,rgba(6,20,12,.15) 100%)}
 @media(max-width:700px){#mwords{max-width:none}#mwords p{font-size:15px}#chlorella .step>*{max-width:none}#chlorella .step p{font-size:16px}#montage .m::after{background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.2) 60%,transparent)}}
+
+/* ===== v5 (22 Dec): luxe dark accents, buy bar on the right, one-screen range, chlorella film, the big 20 ===== */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7a766d;margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:#02cff6;border-radius:2px}
+.dark .eyebrow,#chlorella .eyebrow{color:rgba(255,255,255,.7)}
+
+/* Buy bar: bottom right, out of the way of the words */
+#bar{left:auto;right:clamp(16px,3vw,44px);bottom:22px;transform:translateY(160%);padding:8px 8px 8px 10px;border:1px solid rgba(0,0,0,.06)}
+#bar.on{transform:none}
+#bar img{width:44px;height:44px;border-radius:999px;object-fit:cover}
+#bar .btn{background:var(--ink)}
+
+/* Montage: a quiet progress line, nothing to press */
+#bars span{display:block;width:36px;padding:7px 0}
+#bars span.on i{background:rgba(255,255,255,.5)}
+
+/* Chlorella: the film stays fixed while the story scrolls over it */
+#chlorella{height:auto;background:#07140c}
+#chlorella .bg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07140c}
+#chlorella .fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 9s linear}
+#chlorella .fv.on{opacity:1;transform:scale(1)}
+#chlorella .tint{background:linear-gradient(90deg,rgba(5,14,9,.86) 0%,rgba(5,14,9,.55) 45%,rgba(5,14,9,.12) 100%),linear-gradient(0deg,rgba(5,14,9,.5),transparent 30%)}
+#chlorella .steps{position:relative;margin:-100vh 0 0;margin-top:-100svh;display:block;width:auto;height:auto;transform:none}
+#chlorella .step{width:auto;height:auto;min-height:88vh;min-height:88svh;padding:120px var(--pad);max-width:calc(600px + var(--pad) * 2)}
+#chlorella .step:first-child{min-height:100svh}
+#chlorella .step:last-child{min-height:100svh}
+#chlorella .step>*{max-width:560px}
+#chlorella .step h2{font-size:clamp(60px,8vw,128px)}
+#chlorella .step b{font-size:clamp(64px,8vw,120px);color:#02cff6;opacity:.92}
+#chlorella .step p{font-size:19px;line-height:1.6}
+#chlorella .dots{position:absolute;left:var(--pad);bottom:34px;z-index:2}
+#chlorella .dots u{background:#02cff6}
+
+/* Meet the four: the whole range fits one screen, picture and words centred together */
+#range{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:40px}
+#range .head{margin-bottom:20px}
+#range h2{font-size:clamp(36px,3.6vw,56px)}
+#range .head .eyebrow{margin-bottom:10px}
+.tabs{margin-bottom:22px}
+.tabs button{padding:6px 20px 6px 6px;font-size:16px}
+.tabs button img{width:44px;height:44px;border-radius:999px;padding:0;object-fit:cover}
+.panel{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gal{aspect-ratio:auto;height:min(58vh,560px);height:min(58svh,560px);border-radius:14px;background:var(--tint,#d9d6cc);cursor:pointer}
+.gal .th{left:0;right:0;bottom:16px;justify-content:center;gap:6px}
+.gal .th i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);transition:width .4s,background .4s}
+.gal .th i.on{width:22px;background:#fff}
+.info h3{font-size:clamp(30px,2.8vw,46px)}
+.info .line{font-size:17px;margin-top:12px}
+.info ul{margin-top:18px}
+.info li{padding:10px 0;font-size:15px}
+.info .buy{margin-top:22px}
+.info li::before{background:#02cff6;border-radius:9px}
+#range .disc{margin-top:18px}
+@media (max-height:760px) and (min-width:1001px){.info .line{display:none}.gal{height:54svh}}
+
+/* Not sure where to start: dark card */
+.card-quiz{background:#151515;color:#fff;position:relative;overflow:hidden}
+.card-quiz p{color:rgba(255,255,255,.72)}
+.card-quiz .btn.dark{background:#fff;color:var(--ink)}
+.card-quiz::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(2,207,246,.35),transparent 70%)}
+
+/* Twenty years: dark, with a very large faint 20 that drifts slowly */
+#years.dark{background:#111;color:#f3f1ea;position:relative;overflow:hidden;padding-top:140px}
+#years h2{position:relative;z-index:1}
+#years h2 span{color:#7d7b75}
+.big20{position:absolute;right:-3vw;top:-7vw;font-size:clamp(280px,44vw,700px);font-weight:700;letter-spacing:-.07em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(2,207,246,.28);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 60%);-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:none;z-index:0;transform:translateY(calc(var(--y,0) * -60px));animation:float20 14s ease-in-out infinite alternate}
+@keyframes float20{from{letter-spacing:-.07em;opacity:.8}to{letter-spacing:-.055em;opacity:1}}
+#facts{grid-template-columns:repeat(4,1fr);position:relative;z-index:1}
+#facts div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:12px}
+#facts b{color:#02cff6;font-weight:500}
+#facts p{color:rgba(243,241,234,.66)}
+#facts .tbc{color:#f0b48c}
+.gallery-strip{position:relative;z-index:1;margin:72px calc(var(--pad) * -1) 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gallery-strip .track{display:flex;gap:16px;width:max-content;animation:strip 70s linear infinite}
+.gallery-strip:hover .track{animation-play-state:paused}
+.gallery-strip figure{flex:none;width:clamp(240px,26vw,380px);margin:0}
+.gallery-strip figure:nth-child(3n+2){margin-top:40px}
+.gallery-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;filter:saturate(.92)}
+.gallery-strip figcaption{font-size:13px;color:rgba(243,241,234,.6);margin-top:10px}
+@keyframes strip{to{transform:translateX(-50%)}}
+.gnote{position:relative;z-index:1;font-size:12px;color:rgba(243,241,234,.4);margin-top:28px}
+#watch{padding-top:120px}
+
+@media (max-width:1000px){.gal{height:auto;aspect-ratio:4/3}#range{min-height:0}#facts{grid-template-columns:1fr 1fr}}
+@media (max-aspect-ratio:1/1){#bar{left:12px;right:12px;transform:translateY(160%)}#bar.on{transform:none}}
+@media (max-width:760px){
+  #chlorella .step{padding:96px 20px;justify-content:flex-end}
+  #chlorella .tint{background:linear-gradient(0deg,rgba(5,14,9,.88) 0%,rgba(5,14,9,.45) 60%,rgba(5,14,9,.2) 100%)}
+  #chlorella .dots{left:20px}
+  .gal{aspect-ratio:4/5}
+  .big20{top:20px;right:-10vw;font-size:62vw}
+  #years.dark{padding-top:110px}
+  #facts{grid-template-columns:1fr}
+  .gallery-strip{margin-inline:-20px}
+}
+@media (prefers-reduced-motion:reduce){.gallery-strip{overflow-x:auto}.gallery-strip .track{animation:none}.big20{animation:none;transform:none}#chlorella .fv{transition:none}}
+.gallery-strip .copy{display:contents}
+#chlorella .credit{font-size:11px;color:rgba(255,255,255,.45);margin-top:40px}
+@media (max-width:1000px){.panel{grid-template-columns:1fr}}
+[dir=rtl] #chlorella .tint{background:linear-gradient(270deg,rgba(5,14,9,.86) 0%,rgba(5,14,9,.55) 45%,rgba(5,14,9,.12) 100%),linear-gradient(0deg,rgba(5,14,9,.5),transparent 30%)}

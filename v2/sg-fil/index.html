@@ -13,8 +13,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797918551">
-<link rel="stylesheet" href="../home.css?v=1797918551">
+<link rel="stylesheet" href="../site.css?v=1797920838">
+<link rel="stylesheet" href="../home.css?v=1797920838">
 
 </head>
 <body>
@@ -23,7 +23,7 @@
   <nav><a href="shop.html">Shop</a><a href="about.html">Tungkol sa amin</a><a href="offices.html">Nasaan kami</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Makipag-ugnayan</a></nav>
   <button id="menuBtn" type="button" aria-expanded="false">Menu</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="Bansa, Wika"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>SG / FIL</span></button><div class="loc-panel" hidden><div><p>Bansa</p><ul><li><a href="../index.html" aria-current=true>Singapore<small>SGD</small></a></li><li><a href="../ph-fil/index.html">Pilipinas<small>PHP</small></a></li><li><a href="../ae-ar/index.html">UAE<small>AED</small></a></li><li><a href="../hk-zh/index.html">Hong Kong<small>HKD</small></a></li><li><a href="../eu-en/index.html">Europe<small>EUR</small></a></li><li><a href="../nz-en/index.html">New Zealand<small>NZD</small></a></li></ul></div><div><p>Wika</p><ul><li><a href="../index.html" lang="en">English</a></li><li><a href="../sg-fil/index.html" lang="fil" aria-current=true>Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="shop.html">Cart (0)</a>
+  <a id="cart" href="cart.html">Cart (0)</a>
 </header>
 
 <main>
@@ -39,7 +39,7 @@
     <div id="hello">
       <h1>Isang maliit na gawi araw-araw</h1>
       <p>Chlorella tablets, kape, fibre at mga kapsula. Noble Life, mula pa noong 2006</p>
-      <div class="acts"><a class="btn" href="#range">Kilalanin ang apat</a><a class="btn ghost" href="quiz.html">Hanapin ang para sa iyo</a></div>
+      <div class="acts"><a class="btn" href="#range">Kilalanin ang apat</a><button class="btn ghost" type="button" data-quiz>Hanapin ang para sa iyo</button></div>
     </div>
   </section>
 
@@ -56,36 +56,33 @@
         <div class="m"><video data-src="../v4/cat.mp4" poster="../v4/cat.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>Antioxidants, araw-araw</h3><p>Ang resveratrol ay antioxidant na matatagpuan sa balat ng pulang ubas. Pinagsasama ito ng Crypto PPARs Plus at ng concentrated chlorella extract sa isang maliit na capsule. Walang paghahalo, walang pagsusukat, isang capsule lang na may tubig. Madaling paraan para magdagdag ng antioxidants sa araw mo, at para alagaan ang sarili habang inaalagaan mo ang lahat ng iba.</p></div></div><span id="playWord" hidden>Play</span>
         <div class="mshade"></div>
         <div id="mwords" aria-live="polite"><h2></h2><p></p></div>
-        <div id="bars" role="tablist" aria-label="Pumili ng eksena"></div>
-        <button id="pause" type="button">Pause</button>
+        <div id="bars" aria-hidden="true"></div>
       </section>
 
-      <!-- 3. Chlorella, told as a story while the water moves behind it -->
+      <!-- 3. Chlorella: the film stays put while the story scrolls over it; each part of the story has its own footage -->
       <section id="chlorella" aria-labelledby="chl-title">
-        <div class="bg"><video src="../v4/leaves.mp4" poster="../v4/leaves.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="tint"></div></div>
-        <div class="rail"><div class="steps">
-          <div class="step intro">
+        <div class="bg"><video class="fv on" data-src="../v5/chl-0.mp4" poster="../v5/chl-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-1.mp4" poster="../v5/chl-1.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-2.mp4" poster="../v5/chl-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-3.mp4" poster="../v5/chl-3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-4.mp4" poster="../v5/chl-4.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="tint"></div><div class="dots" aria-hidden="true"><span class="ct">1 / 5</span><i><u></u></i></div></div>
+        <div class="steps">
+          <div class="step intro" data-v="0">
+            <span class="eyebrow">Ang kuwento ng chlorella</span>
             <h2 id="chl-title">Chlorella</h2>
-            <p>Ang chlorella ay isang freshwater alga na gawa sa iisang berdeng selula, napakaliit para makita. Sa ilalim ng mikroskopyo, halos wala itong itsura. Gayunpaman, sa nakaraang isang siglo, tumulong ito sa mga siyentipiko na malaman kung paano ginagawang pagkain ng buhay ang sikat ng araw, pinag-aralan ito bilang paraan ng pagpapakain sa mga astronaut, at naging isa sa pinakapaboritong whole foods sa Asya. Ito ang kuwento ng isang napakaliit na selula na may napakalaking kasaysayan.</p>
+            <p>Isang freshwater alga na gawa sa iisang berdeng cell, napakaliit para makita. Sa nakaraang siglo, tinulungan nito ang mga siyentipiko na maunawaan kung paano ginagawang pagkain ng buhay ang sikat ng araw.</p>
           </div>
-          <div class="step"><b>1961</b><h3>Isang Nobel Prize</h3><p>Noong 1950s, binigyan ng chemist na si Melvin Calvin at ng kanyang team sa Berkeley ang mga selula ng chlorella ng carbon dioxide na masusubaybayan, at sinundan nila ito hakbang-hakbang habang ginagawa itong asukal ng mga selula. Ang landas na iyon, na tinatawag ngayong Calvin cycle, ang paraan kung paano gumagawa ng pagkain mula sa sikat ng araw ang bawat berdeng halaman sa mundo. Noong 1961, napanalunan ni Calvin ang Nobel Prize in Chemistry dahil sa gawaing ito, at nasa sentro nito ang chlorella.</p></div>
-          <div class="step"><b>1960s</b><h3>Pagkain para sa kalawakan</h3><p>Nang magsimula ang space race, kailangan ng mga siyentipiko ng paraan para mapanatiling buhay ang mga crew sa mahahabang misyon. Mabilis lumaki ang chlorella, ginagawa nitong sariwang oxygen ang carbon dioxide na ibinubuga ng tao, at mayaman din ito sa sustansya. Sa suporta ng NASA, pinag-aralan ito ng mga mananaliksik kabilang si Jack Myers sa University of Texas bilang buhay na life-support system: hangin at pagkain mula sa iisang maliit na selula.</p></div>
-          <div class="step"><b>50%</b><h3>Protina, ayon sa timbang</h3><p>Humigit-kumulang kalahati ng chlorella ay protina batay sa dry weight, at mayroon din itong iron, B vitamins at maraming chlorophyll, ang pigment na nagbibigay ng berdeng kulay nito. Nagsimulang magtanim nito nang komersyal ang Japan noong mga 1960, at ngayon ay kinakain ito sa buong Asya bilang pang-araw-araw na greens. Mula 2006, pinadali ng Noble Life ang pag-inom nito araw-araw: bilang tablets, sa kape mo, o sa capsule.</p><a class="more" href="blog/what-is-chlorella.html">Basahin ang buong kuwento</a></div>
-        </div>
-          <div class="dots" aria-hidden="true"><span class="ct">1 / 4</span><i><u></u></i></div>
+          <div class="step" data-v="1"><b>1950s</b><h3>Ang eksperimento</h3><p>Sa Berkeley, pinasinagan nina Melvin Calvin, Andrew Benson at James Bassham ng ilaw ang chlorella sa isang patag na glass flask, binigyan ito ng carbon na kaya nilang sundan, at pinahinto ito makalipas ang ilang segundo para makita kung ano ang naging carbon.</p></div>
+          <div class="step" data-v="2"><b>1961</b><h3>Isang Nobel Prize</h3><p>Hakbang-hakbang, natunton nila kung paano ginagawang asukal ng isang berdeng cell ang hangin at sikat ng araw. Ang daang iyon, ang Calvin cycle, ang paraan ng bawat halaman sa mundo para gumawa ng pagkain nito. Dito nanalo si Calvin ng 1961 Nobel Prize in Chemistry.</p></div>
+          <div class="step" data-v="3"><b>1960s</b><h3>Pagkain para sa kalawakan</h3><p>Mabilis lumaki ang chlorella, ginagawang oxygen ang carbon dioxide na inilalabas natin, at mayaman ito sa nutrients. Sa suporta ng NASA, pinag-aralan ito ng mga siyentipiko bilang hangin at pagkain para sa mahahabang misyon.</p></div>
+          <div class="step" data-v="4"><b>50%</b><h3>Protina, ayon sa timbang</h3><p>Halos kalahati ay protina, may iron, B vitamins at chlorophyll. Pinalalaki nang komersyal sa Japan mula bandang 1960, at mula 2006 pinadali ng Noble Life: bilang tablets, sa kape mo, o sa capsule.</p><a class="more" href="blog/what-is-chlorella.html">Basahin ang buong kuwento</a><small class="credit">Chlorella cells sa ilalim ng microscope: NEON, CC BY-SA 3.0. Mga larawan ng 1961: Lawrence Berkeley Laboratory. Iba pang footage: Pexels.</small></div>
         </div>
       </section>
     </div>
 
     <!-- 4. The range: tap a product, click through its pictures -->
     <section id="range" class="band" aria-labelledby="range-title">
-      <div class="head"><h2 id="range-title">Kilalanin ang apat</h2><p>Pumili ng produkto</p></div>
-      <div class="tabs" role="tablist" aria-label="Mga produkto"><button type="button" role="tab" id="tab-cryptomonadales" aria-controls="panel-cryptomonadales"><img src="../box-tablets.png" alt=""><span>CryptoMonadales</span></button><button type="button" role="tab" id="tab-crypto-coffee" aria-controls="panel-crypto-coffee"><img src="../box-coffee.png" alt=""><span>Crypto Coffee</span></button><button type="button" role="tab" id="tab-cleanse" aria-controls="panel-cleanse"><img src="../box-cleanse.webp" alt=""><span>Noble Life Cleanse</span></button><button type="button" role="tab" id="tab-ppars-plus" aria-controls="panel-ppars-plus"><img src="../box-ppars.webp" alt=""><span>Crypto PPARs Plus</span></button></div>
-      <div class="panel" role="tabpanel" id="panel-cryptomonadales" aria-labelledby="tab-cryptomonadales" data-name="CryptoMonadales" data-price="S$55" data-cut="../box-tablets.png" hidden>
-        <div class="gal" style="view-transition-name:p-cryptomonadales"><div class="sl on"><img src="../img/tablets-3.jpg" alt="CryptoMonadales, sa side table ng kama" loading="lazy"></div><div class="sl"><video src="../v3/tablets.mp4" poster="../v3/tablets.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/tablets-1.jpg" alt="CryptoMonadales, larawan 3" loading="lazy"></div><div class="sl"><img src="../img/tablets-2.jpg" alt="CryptoMonadales, larawan 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Nakaraang larawan">&larr;</button><button type="button" class="next" aria-label="Susunod na larawan">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Ipakita ang larawan 1"><img src="../img/tablets-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 2"><img src="../v3/tablets.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 3"><img src="../img/tablets-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 4"><img src="../img/tablets-2.jpg" alt="" loading="lazy"></button></div>
+      <div class="head"><div><span class="eyebrow">Ang aming mga produkto</span><h2 id="range-title">Kilalanin ang apat</h2></div><p>Pumili ng produkto</p></div>
+      <div class="tabs" role="tablist" aria-label="Mga produkto"><button type="button" role="tab" id="tab-cryptomonadales" aria-controls="panel-cryptomonadales"><img src="../img/studio-cryptomonadales-s.jpg" alt=""><span>CryptoMonadales</span></button><button type="button" role="tab" id="tab-crypto-coffee" aria-controls="panel-crypto-coffee"><img src="../img/studio-crypto-coffee-s.jpg" alt=""><span>Crypto Coffee</span></button><button type="button" role="tab" id="tab-cleanse" aria-controls="panel-cleanse"><img src="../img/studio-cleanse-s.jpg" alt=""><span>Noble Life Cleanse</span></button><button type="button" role="tab" id="tab-ppars-plus" aria-controls="panel-ppars-plus"><img src="../img/studio-ppars-plus-s.jpg" alt=""><span>Crypto PPARs Plus</span></button></div>
+      <div class="panel" role="tabpanel" id="panel-cryptomonadales" aria-labelledby="tab-cryptomonadales" data-name="CryptoMonadales" data-price="S$55" data-cut="../img/studio-cryptomonadales-s.jpg" data-slug="cryptomonadales" style="--tint:#dde6d3" hidden>
+        <div class="gal" style="view-transition-name:p-cryptomonadales"><div class="sl on"><img src="../img/tablets-3.jpg" alt="CryptoMonadales, sa side table ng kama" loading="lazy"></div><div class="sl"><video src="../v3/tablets.mp4" poster="../v3/tablets.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales, studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">CryptoMonadales</span>
@@ -93,16 +90,14 @@
           <p class="line">Ang chlorella ay isa sa pinakamasustansyang pagkain sa mundo: halos kalahati ay plant protein, may iron, B vitamins at chlorophyll. Ang ilang tablet sa isang araw ay bumabawi sa mga gulay na madalas nating makaligtaan.</p>
           <h4>Ano ang naidudulot nito sa iyo</h4>
           <ul><li>Plant protein, iron, B vitamins at chlorophyll</li><li>Sumusuporta sa pang-araw-araw na lakas at kapakanan</li><li>Walang lasa, walang hahaluin: lunukin lang kasama ng tubig</li></ul>
-          <div class="buy"><span class="price">S$55</span><button class="btn dark" type="button" data-add>Idagdag sa cart</button></div>
+          <div class="buy"><span class="price">S$55</span><button class="btn dark" type="button" data-add="cryptomonadales">Idagdag sa cart</button></div>
           <div class="links"><a href="cryptomonadales.html">Tingnan ang detalye</a><button class="link safe" type="button">Mga paalala sa kaligtasan</button></div>
           <div class="safety-src"><h4>CryptoMonadales: mga paalala sa kaligtasan</h4><div><p>Natural na mataas sa vitamin K ang chlorella. Kung umiinom ka ng warfarin o ibang blood thinner, kausapin muna ang iyong doktor bago ito simulan o ihinto.</p><p>May naiulat na allergic reaction. Mag-ingat kung allergic ka sa amag.</p><p>Buntis, nagpapasuso, o bibili para sa bata? Magtanong muna sa iyong doktor.</p><p>Pakipakita ang kahon sa iyong doktor o parmasyutiko bago magsimula. Mas kilala ng doktor mo ang iyong kalusugan, kaya magtanong muna sa kanila bago baguhin ang anumang gamot.</p><p>May tanong? Nasa WhatsApp ang aming team sa Singapore: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="S$25" data-cut="../box-coffee.png" hidden>
-        <div class="gal" style="view-transition-name:p-crypto-coffee"><div class="sl on"><img src="../img/coffee-2.jpg" alt="Crypto Coffee, sa kusina" loading="lazy"></div><div class="sl"><video src="../v3/coffee.mp4" poster="../v3/coffee.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/coffee-4.jpg" alt="Crypto Coffee, larawan 3" loading="lazy"></div><div class="sl"><img src="../img/coffee-1.jpg" alt="Crypto Coffee, larawan 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Nakaraang larawan">&larr;</button><button type="button" class="next" aria-label="Susunod na larawan">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Ipakita ang larawan 1"><img src="../img/coffee-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 2"><img src="../v3/coffee.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 3"><img src="../img/coffee-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 4"><img src="../img/coffee-1.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="S$25" data-cut="../img/studio-crypto-coffee-s.jpg" data-slug="crypto-coffee" style="--tint:#ecdfd0" hidden>
+        <div class="gal" style="view-transition-name:p-crypto-coffee"><div class="sl on"><img src="../img/coffee-2.jpg" alt="Crypto Coffee, sa kusina" loading="lazy"></div><div class="sl"><video src="../v3/coffee.mp4" poster="../v3/coffee.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee, studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Crypto Coffee</span>
@@ -110,16 +105,14 @@
           <p class="line">Palitan ang dati mong 3-in-1 ng tasang may parehong morning lift, dagdag pa ang chlorella extract at totoong cinnamon. Smooth, bahagyang matamis, handa sa isang minuto.</p>
           <h4>Ano ang naidudulot nito sa iyo</h4>
           <ul><li>Ang morning lift ng totoong kape</li><li>May chlorella extract at cinnamon sa bawat tasa</li><li>20 sachet: para sa bahay, opisina, at biyahe</li></ul>
-          <div class="buy"><span class="price">S$25</span><button class="btn dark" type="button" data-add>Idagdag sa cart</button></div>
+          <div class="buy"><span class="price">S$25</span><button class="btn dark" type="button" data-add="crypto-coffee">Idagdag sa cart</button></div>
           <div class="links"><a href="crypto-coffee.html">Tingnan ang detalye</a><button class="link safe" type="button">Mga paalala sa kaligtasan</button></div>
           <div class="safety-src"><h4>Crypto Coffee: mga paalala sa kaligtasan</h4><div><p>May caffeine at asukal. Ang mga may problema sa tulog, reflux, mataas na presyon ng dugo o hindi regular na tibok ng puso ay maaaring kailangang magbawas ng caffeine.</p><p>Maaaring makaapekto ang caffeine sa ilang antibiotic at gamot sa hika. Magtanong sa iyong parmasyutiko.</p><p>May chlorella extract ito. Kung umiinom ka ng blood thinner tulad ng warfarin, magtanong muna sa iyong doktor.</p><p>Buntis o nagpapasuso? Mangyaring kumonsulta muna sa inyong doktor.</p><p>Pakipakita ang kahon sa iyong doktor o parmasyutiko bago magsimula. Mas kilala ng doktor mo ang iyong kalusugan, kaya magtanong muna sa kanila bago baguhin ang anumang gamot.</p><p>May tanong? Nasa WhatsApp ang aming team sa Singapore: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="S$55" data-cut="../box-cleanse.webp" hidden>
-        <div class="gal" style="view-transition-name:p-cleanse"><div class="sl on"><img src="../img/cleanse-3.jpg" alt="Noble Life Cleanse, sa counter" loading="lazy"></div><div class="sl"><video src="../v3/cleanse.mp4" poster="../v3/cleanse.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/cleanse-1.jpg" alt="Noble Life Cleanse, larawan 3" loading="lazy"></div><div class="sl"><img src="../img/cleanse-2.jpg" alt="Noble Life Cleanse, larawan 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Nakaraang larawan">&larr;</button><button type="button" class="next" aria-label="Susunod na larawan">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Ipakita ang larawan 1"><img src="../img/cleanse-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 2"><img src="../v3/cleanse.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 3"><img src="../img/cleanse-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 4"><img src="../img/cleanse-2.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="S$55" data-cut="../img/studio-cleanse-s.jpg" data-slug="cleanse" style="--tint:#f1e7c8" hidden>
+        <div class="gal" style="view-transition-name:p-cleanse"><div class="sl on"><img src="../img/cleanse-3.jpg" alt="Noble Life Cleanse, sa counter" loading="lazy"></div><div class="sl"><video src="../v3/cleanse.mp4" poster="../v3/cleanse.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse, studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Noble Life Cleanse</span>
@@ -127,16 +120,14 @@
           <p class="line">Karamihan sa atin ay kulang sa fibre. Ang isang sachet ng psyllium, oat at apple fibre na may vegetable powder ay tumutulong panatilihing regular ang pagdumi at magaan ang pakiramdam.</p>
           <h4>Ano ang naidudulot nito sa iyo</h4>
           <ul><li>Tumutulong panatilihing regular ang pagdumi</li><li>Nakakabusog nang mas matagal</li><li>Psyllium, oat at apple fibre, kasama ang mga gulay</li></ul>
-          <div class="buy"><span class="price">S$55</span><button class="btn dark" type="button" data-add>Idagdag sa cart</button></div>
+          <div class="buy"><span class="price">S$55</span><button class="btn dark" type="button" data-add="cleanse">Idagdag sa cart</button></div>
           <div class="links"><a href="cleanse.html">Tingnan ang detalye</a><button class="link safe" type="button">Mga paalala sa kaligtasan</button></div>
           <div class="safety-src"><h4>Noble Life Cleanse: mga paalala sa kaligtasan</h4><div><p>Palaging haluin sa isang buong baso ng likido. Maaari kang mabilaukan kung kulang ang likido.</p><p>Maaaring bumagal ang pagsipsip ng ilang gamot dahil sa fibre. Inumin ang Noble Life Cleanse nang ilang oras ang pagitan sa anumang gamot, at itanong sa inyong pharmacist kung gaano kalayo ang pagitan.</p><p>Huwag itong inumin kung allergic kayo sa psyllium. Ang paglanghap ng powder ay maaaring magdulot ng reaksyon.</p><p>Magtanong muna sa doktor kung nahihirapan kang lumunok, may problema sa bituka o ibang kondisyon sa kalusugan, buntis o nagpapasuso, o may espesyal na diet.</p><p>Pakipakita ang kahon sa iyong doktor o parmasyutiko bago magsimula. Mas kilala ng doktor mo ang iyong kalusugan, kaya magtanong muna sa kanila bago baguhin ang anumang gamot.</p><p>May tanong? Nasa WhatsApp ang aming team sa Singapore: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="S$55" data-cut="../box-ppars.webp" hidden>
-        <div class="gal" style="view-transition-name:p-ppars-plus"><div class="sl on"><img src="../img/ppars-2.jpg" alt="Crypto PPARs Plus, larawan 1" loading="lazy"></div><div class="sl"><img src="../v3/ppars-still.jpg" alt="Crypto PPARs Plus, larawan 2" loading="lazy"></div><div class="sl"><img src="../img/ppars-4.jpg" alt="Crypto PPARs Plus, larawan 3" loading="lazy"></div><div class="sl"><img src="../img/ppars-1.jpg" alt="Crypto PPARs Plus, larawan 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Nakaraang larawan">&larr;</button><button type="button" class="next" aria-label="Susunod na larawan">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Ipakita ang larawan 1"><img src="../img/ppars-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 2"><img src="../v3/ppars-still.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 3"><img src="../img/ppars-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Ipakita ang larawan 4"><img src="../img/ppars-1.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="S$55" data-cut="../img/studio-ppars-plus-s.jpg" data-slug="ppars-plus" style="--tint:#e7dce5" hidden>
+        <div class="gal" style="view-transition-name:p-ppars-plus"><div class="sl on"><img src="../img/ppars-2.jpg" alt="Crypto PPARs Plus, larawan 1" loading="lazy"></div><div class="sl"><img src="../v3/ppars-still.jpg" alt="Crypto PPARs Plus, larawan 2" loading="lazy"></div><div class="sl"><img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus, studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Crypto PPARs Plus</span>
@@ -144,7 +135,7 @@
           <p class="line">Ang resveratrol ay antioxidant na matatagpuan sa balat ng ubas. Pinagsasama ito ng Crypto PPARs Plus at chlorella extract, sa isang maliit na capsule kada araw.</p>
           <h4>Ano ang naidudulot nito sa iyo</h4>
           <ul><li>Resveratrol, ang antioxidant mula sa balat ng ubas</li><li>Concentrated na chlorella extract</li><li>Isang capsule, walang hahaluin</li></ul>
-          <div class="buy"><span class="price">S$55</span><button class="btn dark" type="button" data-add>Idagdag sa cart</button></div>
+          <div class="buy"><span class="price">S$55</span><button class="btn dark" type="button" data-add="ppars-plus">Idagdag sa cart</button></div>
           <div class="links"><a href="ppars-plus.html">Tingnan ang detalye</a><button class="link safe" type="button">Mga paalala sa kaligtasan</button></div>
           <div class="safety-src"><h4>Crypto PPARs Plus: mga paalala sa kaligtasan</h4><div><p>May chlorella ito, na mataas sa vitamin K. Kung umiinom ka ng warfarin o ibang blood thinner, magtanong muna sa iyong doktor.</p><p>Maaaring dagdagan ng resveratrol ang panganib ng pagdurugo kapag kasabay ng mga blood thinner at antiplatelet na gamot, lalo na ng warfarin (nakita sa lab studies, hindi pa kumpirmado sa mga tao).</p><p>Kung may kondisyong sensitibo sa hormone, magtanong muna sa iyong doktor.</p><p>Pagbubuntis, pagpapasuso at mga bata: walang datos tungkol sa kaligtasan, kaya magtanong sa doktor.</p><p>Pakipakita ang kahon sa iyong doktor o parmasyutiko bago magsimula. Mas kilala ng doktor mo ang iyong kalusugan, kaya magtanong muna sa kanila bago baguhin ang anumang gamot.</p><p>May tanong? Nasa WhatsApp ang aming team sa Singapore: +65 6735 2204.</p></div></div>
         </div>
@@ -156,12 +147,14 @@
     <section id="start" class="band">
       <div class="card-quiz">
         <div><h2>Hindi sigurado kung saan magsisimula?</h2><p>Apat na mabilis na tanong tungkol sa inyong araw. Magmumungkahi kami ng isang unang subukan.</p></div>
-        <a class="btn dark" href="quiz.html">Sagutan ang quiz</a>
+        <button class="btn dark" type="button" data-quiz>Sagutan ang quiz</button>
       </div>
     </section>
 
-    <!-- 6. Twenty years -->
-    <section id="years" class="band">
+    <!-- 6. Twenty years: a large, faint 20 drifts behind; real photos from Noble Life below -->
+    <section id="years" class="band dark">
+      <span class="big20" aria-hidden="true">20</span>
+      <span class="eyebrow">Mula pa noong 2006</span>
       <h2>Dalawampung taon<span>ng paglilingkod sa aming mga customer</span></h2>
       <div id="facts">
         <div><b>2006</b><h3>Itinatag</h3><p>Pinagsamang punong tanggapan sa Singapore at sa Pilipinas.</p><a href="about.html">Ang aming kuwento</a></div>
@@ -169,9 +162,8 @@
         <div><b>1:1</b><h3>Isang team na maaari ninyong i-message</h3><p>Nasa WhatsApp ang aming team sa Singapore, +65 6735 2204, at sumasagot sa lalong madaling panahon.</p><a href="contact.html">Makipag-usap sa amin</a></div>
         <div><b>[ ]</b><h3>Araw para magbago ang isip</h3><p>Hindi kayo masaya sa unang kahon ninyo? Sabihin sa amin sa loob ng panahong nakasaad. <span class="tbc">Period and terms to be approved by Noble Life</span>.</p></div>
       </div>
+      <div class="gallery-strip"><div class="track"><figure><img src="../img/gallery/nl-01.jpg" alt="Isang tagapagsalita sa harap ng mga miyembro sa pagbubukas ng opisina ng Noble Life sa Manila" loading="lazy"><figcaption>Pagbubukas ng aming opisina sa Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-02.jpg" alt="Mga miyembrong naka-asul na Noble Life shirt na nakangiti sa camera" loading="lazy"><figcaption>Mga miyembro sa pagbubukas sa Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-03.jpg" alt="Ang Noble Life team na naka-dilaw na shirt na nagdiriwang sa reception ng opisina" loading="lazy"><figcaption>Pagbubukas ng ikalawang palapag sa Manila</figcaption></figure><figure><img src="../img/gallery/nl-04.jpg" alt="Isang babaeng nagpe-present sa tabi ng awards screen sa harap ng mga miyembro" loading="lazy"><figcaption>Gabi ng parangal sa opisina sa Manila</figcaption></figure><figure><img src="../img/gallery/nl-05.jpg" alt="Tatlong babaeng nakaupo sa harap ng Noble Life wall" loading="lazy"><figcaption>Sa aming opisina sa Manila</figcaption></figure><figure><img src="../img/gallery/nl-06.jpg" alt="Mga miyembrong nakaupo sa sofa at nakikinig sa isang talk" loading="lazy"><figcaption>Mga miyembrong nakikinig sa isang talk</figcaption></figure><figure><img src="../img/gallery/nl-07.jpg" alt="Harap ng opisina ng Noble Life na may mga bulaklak at lobo" loading="lazy"><figcaption>Harap ng aming opisina sa Manila</figcaption></figure><div class="copy" aria-hidden="true"><figure><img src="../img/gallery/nl-01.jpg" alt="" data-alt="Isang tagapagsalita sa harap ng mga miyembro sa pagbubukas ng opisina ng Noble Life sa Manila" loading="lazy"><figcaption>Pagbubukas ng aming opisina sa Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-02.jpg" alt="" data-alt="Mga miyembrong naka-asul na Noble Life shirt na nakangiti sa camera" loading="lazy"><figcaption>Mga miyembro sa pagbubukas sa Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-03.jpg" alt="" data-alt="Ang Noble Life team na naka-dilaw na shirt na nagdiriwang sa reception ng opisina" loading="lazy"><figcaption>Pagbubukas ng ikalawang palapag sa Manila</figcaption></figure><figure><img src="../img/gallery/nl-04.jpg" alt="" data-alt="Isang babaeng nagpe-present sa tabi ng awards screen sa harap ng mga miyembro" loading="lazy"><figcaption>Gabi ng parangal sa opisina sa Manila</figcaption></figure><figure><img src="../img/gallery/nl-05.jpg" alt="" data-alt="Tatlong babaeng nakaupo sa harap ng Noble Life wall" loading="lazy"><figcaption>Sa aming opisina sa Manila</figcaption></figure><figure><img src="../img/gallery/nl-06.jpg" alt="" data-alt="Mga miyembrong nakaupo sa sofa at nakikinig sa isang talk" loading="lazy"><figcaption>Mga miyembrong nakikinig sa isang talk</figcaption></figure><figure><img src="../img/gallery/nl-07.jpg" alt="" data-alt="Harap ng opisina ng Noble Life na may mga bulaklak at lobo" loading="lazy"><figcaption>Harap ng aming opisina sa Manila</figcaption></figure></div></div></div><p class="gnote">Mga larawan mula sa mga event at opisina ng Noble Life.</p>
     </section>
-
-    <section id="asked" class="band"><h2>Mga tanong ng mga tao</h2><div class="qs"><details><summary>Ano ang ibinebenta ng Noble Life sa Singapore?</summary><p>Apat na produkto ang ibinebenta ng Noble Life sa Singapore: CryptoMonadales chlorella tablets (S$55), Crypto Coffee, isang coffee drink mix na may chlorella extract at cinnamon (S$25), Noble Life Cleanse, isang psyllium husk at fibre drink (S$55), at Crypto PPARs Plus, mga kapsula na may chlorella extract at resveratrol (S$55). May sarili itong pahina bawat isa, kung saan nakasaad ang laman, kung paano inumin, pag-iimbak at mga paalala sa kaligtasan.</p></details><details><summary>Ano ang CryptoMonadales?</summary><p>Ang CryptoMonadales ay ang chlorella tablet ng Noble Life. Ang mga tableta ay gawa sa Cryptomonadales, na inilalarawan bilang Chlorella sorokiniana, isang single-cell na berdeng alga na nabubuhay sa tubig-tabang. Ang bawat kahon ay may 10 sachet ng 3 g na tableta (30 g sa kabuuan). Ang bilang ng tableta sa isang kahon ay [kukumpirmahin pa ng Noble Life]. Ang presyo sa Singapore ay S$55.</p></details><details><summary>Ano ang Crypto Coffee?</summary><p>Ang Crypto Coffee ay isang coffee drink mix na hinaluan ng Cryptomonadales chlorella extract at cinnamon. Ang isang kahon ay may 20 sachet ng 17 g, at isang sachet ang para sa isang tasa. Ang nakalistang sangkap ay kape, Cryptomonadales chlorella extract, cinnamon, birch tree powder, raw sugar at grape seed extract. May caffeine at asukal ito. Nagkakahalaga ito ng S$25 sa Singapore.</p></details><details><summary>Ano ang Noble Life Cleanse?</summary><p>Ang Noble Life Cleanse ay isang fibre drink powder na gawa sa psyllium husk. Ang isang kahon ay may 15 sachet ng 10 g (150 g). Kasama sa nakalistang sangkap ang psyllium husk, oats fibre, apple fibre, mixed vegetable powder (spinach, celery, gisantes, wheat grass), guar gum, fructo-oligosaccharides, chlorophyll at citric acid, at iba pa. Nakalimbag sa kahon ang buong listahan. Nagkakahalaga ito ng S$55 sa Singapore.</p></details><details><summary>Ano ang Crypto PPARs Plus?</summary><p>Ang Crypto PPARs Plus ay isang kapsula na may Cryptomonadales chlorella extract at resveratrol mula sa balat ng ubas. Ang isang kahon ay may 30 kapsula. Ang lakas ng bawat kapsula ay [kukumpirmahin pa ng Noble Life]. Nagkakahalaga ito ng S$55 sa Singapore. Kung gusto ninyo muna itong pag-usapan bago mag-order, nasa WhatsApp ang aming team sa Singapore sa +65 6735 2204.</p></details></div><a class="all" href="faq.html">Lahat ng tanong</a></section>
 
     <!-- 7. Watch -->
     <section id="watch" class="band">
@@ -183,7 +175,7 @@
   </div>
 </main>
 
-<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add>Idagdag sa cart</button></div>
+<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add="">Idagdag sa cart</button></div>
 <dialog id="safety"><h3></h3><div></div><form method="dialog"><button class="btn dark">Isara</button></form></dialog>
 <script>window.HOME = {};</script>
 <footer class="site-foot">
@@ -193,14 +185,44 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>Mga produkto</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="shop.html">Tingnan lahat</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">Tungkol sa amin</a><a href="offices.html">Nasaan kami</a><a href="videos.html">Mga Video</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="quiz.html">Hanapin ang para sa iyo</a><a href="contact.html">Makipag-ugnayan</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">Tungkol sa amin</a><a href="offices.html">Nasaan kami</a><a href="videos.html">Mga Video</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="#quiz" data-quiz>Hanapin ang para sa iyo</a><a href="contact.html">Makipag-ugnayan</a></div>
   <div><h4>Sundan kami</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>Prototype para sa review. Hindi para sa publiko</span></div>
 </footer>
 
-<span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Naidagdag na</span>
-<script src="../site.js?v=1797918551"></script>
-<script src="../home.js?v=1797918551"></script>
+<dialog id="quizDlg" class="quiz" aria-labelledby="quizT">
+  <button class="x" type="button" aria-label="Isara">&times;</button>
+  <div class="qhead"><span class="a-kick">Hanapin ang para sa iyo</span><h2 id="quizT">Apat na mabilis na tanong</h2><p>Tungkol sa araw mo, hindi sa kalusugan mo. Walang tama o maling sagot.</p></div>
+  <form id="quiz"><fieldset class="qz" data-step="0"><legend><span class="qn">1 sa 4</span>Kailan ito babagay sa inyong araw?</legend><div class="opts"><label><input type="radio" name="q0" value="0" data-s='{"crypto-coffee": 2}'><span>Kasabay ng kape ko sa umaga</span></label><label><input type="radio" name="q0" value="1" data-s='{"cryptomonadales": 2, "ppars-plus": 1}'><span>Anumang oras, kapag nasa labas ako</span></label><label><input type="radio" name="q0" value="2" data-s='{"cleanse": 2}'><span>Kasabay ng isang basong tubig sa bahay</span></label><label><input type="radio" name="q0" value="3" data-s='{}'><span>Hindi pa sigurado</span></label></div></fieldset><fieldset class="qz" data-step="1" hidden><legend><span class="qn">2 sa 4</span>Umiinom ba kayo ng kape?</legend><div class="opts"><label><input type="radio" name="q1" value="0" data-s='{"crypto-coffee": 2}'><span>Oo, araw-araw</span></label><label><input type="radio" name="q1" value="1" data-s='{"crypto-coffee": 1}'><span>Paminsan-minsan</span></label><label><input type="radio" name="q1" value="2" data-s='{"crypto-coffee": -3, "cryptomonadales": 1, "cleanse": 1, "ppars-plus": 1}'><span>Hindi</span></label></div></fieldset><fieldset class="qz" data-step="2" hidden><legend><span class="qn">3 sa 4</span>Tableta, inumin o kapsula?</legend><div class="opts"><label><input type="radio" name="q2" value="0" data-s='{"cryptomonadales": 2}'><span>Tableta</span></label><label><input type="radio" name="q2" value="1" data-s='{"crypto-coffee": 1, "cleanse": 1}'><span>Inumin</span></label><label><input type="radio" name="q2" value="2" data-s='{"ppars-plus": 3}'><span>Mga kapsula</span></label><label><input type="radio" name="q2" value="3" data-s='{}'><span>Wala akong preference</span></label></div></fieldset><fieldset class="qz" data-step="3" hidden><legend><span class="qn">4 sa 4</span>Para kanino ito?</legend><div class="opts"><label><input type="radio" name="q3" value="0" data-s='{}'><span>Para sa akin</span></label><label><input type="radio" name="q3" value="1" data-s='{"_care": 1}'><span>Para sa isang kapamilya</span></label><label><input type="radio" name="q3" value="2" data-s='{"_care": 1}'><span>Regalo</span></label></div></fieldset><div class="qnav"><button type="button" class="btn line" id="qBack" hidden>Bumalik</button></div></form>
+  <section id="result" hidden><div class="res" data-p="cryptomonadales" hidden>
+      <img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales">
+      <div><span class="kind">Iminumungkahi namin</span><h2>CryptoMonadales</h2><p>Maliliit na berdeng tableta na gawa sa Cryptomonadales (Chlorella sorokiniana), isang single-cell na alga na nabubuhay sa tubig-tabang.</p>
+        <ul><li>Plant protein, iron, B vitamins at chlorophyll</li><li>Sumusuporta sa pang-araw-araw na lakas at kapakanan</li><li>Walang lasa, walang hahaluin: lunukin lang kasama ng tubig</li></ul>
+        <div class="buy"><b>S$55</b><button class="btn dark" type="button" data-add="cryptomonadales">Idagdag sa cart</button><a href="cryptomonadales.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="crypto-coffee" hidden>
+      <img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Crypto Coffee</h2><p>Isang coffee drink mix na hinaluan ng Cryptomonadales chlorella extract at cinnamon. Isang sachet para sa isang tasa.</p>
+        <ul><li>Ang morning lift ng totoong kape</li><li>May chlorella extract at cinnamon sa bawat tasa</li><li>20 sachet: para sa bahay, opisina, at biyahe</li></ul>
+        <div class="buy"><b>S$25</b><button class="btn dark" type="button" data-add="crypto-coffee">Idagdag sa cart</button><a href="crypto-coffee.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="cleanse" hidden>
+      <img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Noble Life Cleanse</h2><p>Isang fibre drink na gawa sa psyllium husk, apple fibre at vegetable powders. Haluin ang isang sachet sa isang basong tubig.</p>
+        <ul><li>Tumutulong panatilihing regular ang pagdumi</li><li>Nakakabusog nang mas matagal</li><li>Psyllium, oat at apple fibre, kasama ang mga gulay</li></ul>
+        <div class="buy"><b>S$55</b><button class="btn dark" type="button" data-add="cleanse">Idagdag sa cart</button><a href="cleanse.html">Tingnan ang detalye</a></div></div>
+    </div><div class="res" data-p="ppars-plus" hidden>
+      <img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus">
+      <div><span class="kind">Iminumungkahi namin</span><h2>Crypto PPARs Plus</h2><p>Mga kapsula na may Cryptomonadales chlorella extract at resveratrol mula sa balat ng ubas.</p>
+        <ul><li>Resveratrol, ang antioxidant mula sa balat ng ubas</li><li>Concentrated na chlorella extract</li><li>Isang capsule, walang hahaluin</li></ul>
+        <div class="buy"><b>S$55</b><button class="btn dark" type="button" data-add="ppars-plus">Idagdag sa cart</button><a href="ppars-plus.html">Tingnan ang detalye</a></div></div>
+    </div>
+    <p class="care-note">Bibili para sa buntis, nagpapasuso, bata, o umiinom ng anumang gamot? Mangyaring kumonsulta muna sa kanilang doktor.</p>
+    <p class="note">Isa lamang itong simpleng gabay sa mga produkto, hindi payong pangkalusugan. Kung umiinom kayo ng gamot o may kondisyong pangkalusugan, mangyaring kumonsulta muna sa inyong doktor o pharmacist.</p>
+    <p class="again"><button type="button" class="btn line" id="qAgain">Magsimulang muli</button> <a class="btn dark" href="https://wa.me/6567352204">Magtanong sa aming team sa WhatsApp</a></p>
+  </section>
+</dialog>
+<span id="w-cart" hidden>Cart</span><span id="w-added" hidden>Naidagdag na</span><span id="w-soon" hidden>Malapit nang magbukas ang checkout. Sa ngayon, mag-WhatsApp sa amin para umorder.</span>
+<script src="../site.js?v=1797920838"></script>
+<script src="../home.js?v=1797920838"></script>
 </body>
 </html>
 

@@ -13,8 +13,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1797918551">
-<link rel="stylesheet" href="../home.css?v=1797918551">
+<link rel="stylesheet" href="../site.css?v=1797920838">
+<link rel="stylesheet" href="../home.css?v=1797920838">
 
 </head>
 <body>
@@ -23,7 +23,7 @@
   <nav><a href="shop.html">Shop</a><a href="about.html">Über uns</a><a href="offices.html">Wo wir sind</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Kontakt</a></nav>
   <button id="menuBtn" type="button" aria-expanded="false">Menü</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="Land, Sprache"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>EU / DE</span></button><div class="loc-panel" hidden><div><p>Land</p><ul><li><a href="../index.html">Singapur<small>SGD</small></a></li><li><a href="../ph-fil/index.html">Philippinen<small>PHP</small></a></li><li><a href="../ae-ar/index.html">VAE<small>AED</small></a></li><li><a href="../hk-zh/index.html">Hongkong<small>HKD</small></a></li><li><a href="../eu-en/index.html" aria-current=true>Europa<small>EUR</small></a></li><li><a href="../nz-en/index.html">Neuseeland<small>NZD</small></a></li></ul></div><div><p>Sprache</p><ul><li><a href="../eu-en/index.html" lang="en">English</a></li><li><a href="../eu-de/index.html" lang="de" aria-current=true>Deutsch</a></li><li><a href="../eu-fil/index.html" lang="fil">Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="shop.html">Warenkorb (0)</a>
+  <a id="cart" href="cart.html">Warenkorb (0)</a>
 </header>
 
 <main>
@@ -39,7 +39,7 @@
     <div id="hello">
       <h1>Eine kleine tägliche Gewohnheit</h1>
       <p>Chlorella-Tabletten, Kaffee, Ballaststoffe und Kapseln. Noble Life, seit 2006</p>
-      <div class="acts"><a class="btn" href="#range">Die vier kennenlernen</a><a class="btn ghost" href="quiz.html">Das Passende finden</a></div>
+      <div class="acts"><a class="btn" href="#range">Die vier kennenlernen</a><button class="btn ghost" type="button" data-quiz>Das Passende finden</button></div>
     </div>
   </section>
 
@@ -56,36 +56,33 @@
         <div class="m"><video data-src="../v4/cat.mp4" poster="../v4/cat.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>Antioxidantien, täglich</h3><p>Resveratrol ist das Antioxidans in der Schale roter Weintrauben. Crypto PPARs Plus kombiniert es mit konzentriertem Chlorella-Extrakt in einer kleinen Kapsel. Kein Mischen, kein Abmessen, einfach eine Kapsel mit Wasser. Eine leichte Möglichkeit, Antioxidantien in Ihren Tag zu bringen und für sich selbst zu sorgen, während Sie für alle anderen sorgen.</p></div></div><span id="playWord" hidden>Abspielen</span>
         <div class="mshade"></div>
         <div id="mwords" aria-live="polite"><h2></h2><p></p></div>
-        <div id="bars" role="tablist" aria-label="Wählen Sie eine Szene"></div>
-        <button id="pause" type="button">Pause</button>
+        <div id="bars" aria-hidden="true"></div>
       </section>
 
-      <!-- 3. Chlorella, told as a story while the water moves behind it -->
+      <!-- 3. Chlorella: the film stays put while the story scrolls over it; each part of the story has its own footage -->
       <section id="chlorella" aria-labelledby="chl-title">
-        <div class="bg"><video src="../v4/leaves.mp4" poster="../v4/leaves.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="tint"></div></div>
-        <div class="rail"><div class="steps">
-          <div class="step intro">
+        <div class="bg"><video class="fv on" data-src="../v5/chl-0.mp4" poster="../v5/chl-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-1.mp4" poster="../v5/chl-1.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-2.mp4" poster="../v5/chl-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-3.mp4" poster="../v5/chl-3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><video class="fv" data-src="../v5/chl-4.mp4" poster="../v5/chl-4.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="tint"></div><div class="dots" aria-hidden="true"><span class="ct">1 / 5</span><i><u></u></i></div></div>
+        <div class="steps">
+          <div class="step intro" data-v="0">
+            <span class="eyebrow">Die Geschichte der Chlorella</span>
             <h2 id="chl-title">Chlorella</h2>
-            <p>Chlorella ist eine Süßwasseralge aus einer einzigen grünen Zelle, viel zu klein, um sie zu sehen. Unter dem Mikroskop wirkt sie wie fast nichts. Und doch half sie im letzten Jahrhundert Wissenschaftlern zu verstehen, wie Leben Sonnenlicht in Nahrung verwandelt, wurde als Möglichkeit untersucht, Astronauten zu ernähren, und wurde zu einem der beliebtesten Vollwertlebensmittel Asiens. Dies ist die Geschichte einer sehr kleinen Zelle mit einer sehr großen Geschichte.</p>
+            <p>Eine Süßwasseralge aus einer einzigen grünen Zelle, viel zu klein, um sie zu sehen. Im letzten Jahrhundert half sie Forschenden zu verstehen, wie das Leben Sonnenlicht in Nahrung verwandelt.</p>
           </div>
-          <div class="step"><b>1961</b><h3>Ein Nobelpreis</h3><p>In den 1950er-Jahren gaben der Chemiker Melvin Calvin und sein Team in Berkeley Chlorella-Zellen Kohlendioxid, das sich verfolgen ließ, und folgten ihm Schritt für Schritt, während die Zellen es in Zucker umwandelten. Dieser Weg, heute Calvin-Zyklus genannt, ist die Art, wie jede grüne Pflanze auf der Erde aus Sonnenlicht ihre Nahrung herstellt. 1961 brachte die Arbeit Calvin den Nobelpreis für Chemie ein, und Chlorella stand im Mittelpunkt.</p></div>
-          <div class="step"><b>1960s</b><h3>Nahrung für das All</h3><p>Als der Wettlauf ins All begann, brauchten Wissenschaftler eine Möglichkeit, Besatzungen auf langen Missionen am Leben zu halten. Chlorella wächst schnell, wandelt das Kohlendioxid, das Menschen ausatmen, in frischen Sauerstoff um und ist selbst reich an Nährstoffen. Mit Unterstützung der NASA untersuchten Forscher, darunter Jack Myers an der University of Texas, sie als lebendes Lebenserhaltungssystem: Luft und Nahrung aus derselben winzigen Zelle.</p></div>
-          <div class="step"><b>50%</b><h3>Eiweiß, nach Gewicht</h3><p>Chlorella besteht zur Hälfte aus Protein (bezogen auf das Trockengewicht) und enthält außerdem Eisen, B-Vitamine und reichlich Chlorophyll, den Farbstoff, der sie grün macht. Japan begann um 1960 mit dem kommerziellen Anbau, und heute wird sie in ganz Asien als tägliches Grünes genossen. Seit 2006 macht Noble Life die tägliche Einnahme einfach: als Tabletten, in Ihrem Kaffee oder in einer Kapsel.</p><a class="more" href="blog/what-is-chlorella.html">Die ganze Geschichte lesen</a></div>
-        </div>
-          <div class="dots" aria-hidden="true"><span class="ct">1 / 4</span><i><u></u></i></div>
+          <div class="step" data-v="1"><b>1950s</b><h3>Das Experiment</h3><p>In Berkeley beleuchteten Melvin Calvin, Andrew Benson und James Bassham Chlorella in einem flachen Glaskolben, gaben ihr Kohlenstoff, den sie verfolgen konnten, und stoppten sie Sekunden später, um zu sehen, was aus dem Kohlenstoff geworden war.</p></div>
+          <div class="step" data-v="2"><b>1961</b><h3>Ein Nobelpreis</h3><p>Schritt für Schritt zeichneten sie nach, wie eine grüne Zelle Luft und Sonnenlicht in Zucker verwandelt. Dieser Weg, der Calvin-Zyklus, ist die Art, wie jede Pflanze der Erde ihre Nahrung herstellt. Calvin erhielt dafür 1961 den Nobelpreis für Chemie.</p></div>
+          <div class="step" data-v="3"><b>1960s</b><h3>Nahrung für das All</h3><p>Chlorella wächst schnell, verwandelt das Kohlendioxid, das wir ausatmen, in Sauerstoff und ist reich an Nährstoffen. Mit Unterstützung der NASA untersuchten Forschende sie als Luft und Nahrung für lange Missionen.</p></div>
+          <div class="step" data-v="4"><b>50%</b><h3>Eiweiß, nach Gewicht</h3><p>Etwa zur Hälfte Eiweiß, mit Eisen, B-Vitaminen und Chlorophyll. Seit etwa 1960 in Japan kommerziell angebaut, und seit 2006 von Noble Life einfach gemacht: als Tabletten, im Kaffee oder als Kapsel.</p><a class="more" href="blog/what-is-chlorella.html">Die ganze Geschichte lesen</a><small class="credit">Chlorella-Zellen unter dem Mikroskop: NEON, CC BY-SA 3.0. Fotos von 1961: Lawrence Berkeley Laboratory. Weitere Aufnahmen: Pexels.</small></div>
         </div>
       </section>
     </div>
 
     <!-- 4. The range: tap a product, click through its pictures -->
     <section id="range" class="band" aria-labelledby="range-title">
-      <div class="head"><h2 id="range-title">Die vier kennenlernen</h2><p>Produkt antippen</p></div>
-      <div class="tabs" role="tablist" aria-label="Produkte"><button type="button" role="tab" id="tab-cryptomonadales" aria-controls="panel-cryptomonadales"><img src="../box-tablets.png" alt=""><span>CryptoMonadales</span></button><button type="button" role="tab" id="tab-crypto-coffee" aria-controls="panel-crypto-coffee"><img src="../box-coffee.png" alt=""><span>Crypto Coffee</span></button><button type="button" role="tab" id="tab-cleanse" aria-controls="panel-cleanse"><img src="../box-cleanse.webp" alt=""><span>Noble Life Cleanse</span></button><button type="button" role="tab" id="tab-ppars-plus" aria-controls="panel-ppars-plus"><img src="../box-ppars.webp" alt=""><span>Crypto PPARs Plus</span></button></div>
-      <div class="panel" role="tabpanel" id="panel-cryptomonadales" aria-labelledby="tab-cryptomonadales" data-name="CryptoMonadales" data-price="39 €" data-cut="../box-tablets.png" hidden>
-        <div class="gal" style="view-transition-name:p-cryptomonadales"><div class="sl on"><img src="../img/tablets-3.jpg" alt="CryptoMonadales, auf einem Nachttisch" loading="lazy"></div><div class="sl"><video src="../v3/tablets.mp4" poster="../v3/tablets.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/tablets-1.jpg" alt="CryptoMonadales, Foto 3" loading="lazy"></div><div class="sl"><img src="../img/tablets-2.jpg" alt="CryptoMonadales, Foto 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Vorheriges Bild">&larr;</button><button type="button" class="next" aria-label="Nächstes Bild">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Bild 1 anzeigen"><img src="../img/tablets-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 2 anzeigen"><img src="../v3/tablets.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 3 anzeigen"><img src="../img/tablets-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 4 anzeigen"><img src="../img/tablets-2.jpg" alt="" loading="lazy"></button></div>
+      <div class="head"><div><span class="eyebrow">Das Sortiment</span><h2 id="range-title">Die vier kennenlernen</h2></div><p>Produkt antippen</p></div>
+      <div class="tabs" role="tablist" aria-label="Produkte"><button type="button" role="tab" id="tab-cryptomonadales" aria-controls="panel-cryptomonadales"><img src="../img/studio-cryptomonadales-s.jpg" alt=""><span>CryptoMonadales</span></button><button type="button" role="tab" id="tab-crypto-coffee" aria-controls="panel-crypto-coffee"><img src="../img/studio-crypto-coffee-s.jpg" alt=""><span>Crypto Coffee</span></button><button type="button" role="tab" id="tab-cleanse" aria-controls="panel-cleanse"><img src="../img/studio-cleanse-s.jpg" alt=""><span>Noble Life Cleanse</span></button><button type="button" role="tab" id="tab-ppars-plus" aria-controls="panel-ppars-plus"><img src="../img/studio-ppars-plus-s.jpg" alt=""><span>Crypto PPARs Plus</span></button></div>
+      <div class="panel" role="tabpanel" id="panel-cryptomonadales" aria-labelledby="tab-cryptomonadales" data-name="CryptoMonadales" data-price="39 €" data-cut="../img/studio-cryptomonadales-s.jpg" data-slug="cryptomonadales" style="--tint:#dde6d3" hidden>
+        <div class="gal" style="view-transition-name:p-cryptomonadales"><div class="sl on"><img src="../img/tablets-3.jpg" alt="CryptoMonadales, auf einem Nachttisch" loading="lazy"></div><div class="sl"><video src="../v3/tablets.mp4" poster="../v3/tablets.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales, Studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">CryptoMonadales</span>
@@ -93,16 +90,14 @@
           <p class="line">Chlorella gehört zu den nährstoffreichsten Lebensmitteln der Erde: etwa zur Hälfte pflanzliches Eiweiß, dazu Eisen, B-Vitamine und Chlorophyll. Ein paar Tabletten am Tag decken das Grün ab, das den meisten von uns fehlt.</p>
           <h4>Was es für Sie tut</h4>
           <ul><li>Pflanzliches Eiweiß, Eisen, B-Vitamine und Chlorophyll</li><li>Unterstützt Ihre tägliche Energie und Ihr Wohlbefinden</li><li>Ohne Geschmack, ohne Anrühren: einfach mit Wasser schlucken</li></ul>
-          <div class="buy"><span class="price">39 €</span><button class="btn dark" type="button" data-add>In den Warenkorb</button></div>
+          <div class="buy"><span class="price">39 €</span><button class="btn dark" type="button" data-add="cryptomonadales">In den Warenkorb</button></div>
           <div class="links"><a href="cryptomonadales.html">Details ansehen</a><button class="link safe" type="button">Sicherheitshinweise</button></div>
           <div class="safety-src"><h4>CryptoMonadales: Sicherheitshinweise</h4><div><p>Chlorella enthält von Natur aus viel Vitamin K. Wenn Sie Warfarin oder einen anderen Blutverdünner nehmen, sprechen Sie mit Ihrem Arzt oder Ihrer Ärztin, bevor Sie mit Chlorella beginnen oder aufhören.</p><p>Es wurden allergische Reaktionen gemeldet. Seien Sie vorsichtig, wenn Sie auf Schimmelpilze allergisch sind.</p><p>Sie sind schwanger, stillen oder kaufen für ein Kind? Bitte fragen Sie zuerst Ihren Arzt oder Ihre Ärztin.</p><p>Bitte zeigen Sie die Packung Ihrem Arzt, Ihrer Ärztin oder in der Apotheke, bevor Sie beginnen. Ihr Arzt oder Ihre Ärztin kennt Ihre Gesundheit am besten. Fragen Sie dort bitte nach, bevor Sie etwas an Ihren Medikamenten ändern.</p><p>Fragen? Unser Team in Singapur ist per WhatsApp erreichbar: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="13 €" data-cut="../box-coffee.png" hidden>
-        <div class="gal" style="view-transition-name:p-crypto-coffee"><div class="sl on"><img src="../img/coffee-2.jpg" alt="Crypto Coffee, in der Küche" loading="lazy"></div><div class="sl"><video src="../v3/coffee.mp4" poster="../v3/coffee.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/coffee-4.jpg" alt="Crypto Coffee, Foto 3" loading="lazy"></div><div class="sl"><img src="../img/coffee-1.jpg" alt="Crypto Coffee, Foto 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Vorheriges Bild">&larr;</button><button type="button" class="next" aria-label="Nächstes Bild">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Bild 1 anzeigen"><img src="../img/coffee-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 2 anzeigen"><img src="../v3/coffee.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 3 anzeigen"><img src="../img/coffee-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 4 anzeigen"><img src="../img/coffee-1.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="13 €" data-cut="../img/studio-crypto-coffee-s.jpg" data-slug="crypto-coffee" style="--tint:#ecdfd0" hidden>
+        <div class="gal" style="view-transition-name:p-crypto-coffee"><div class="sl on"><img src="../img/coffee-2.jpg" alt="Crypto Coffee, in der Küche" loading="lazy"></div><div class="sl"><video src="../v3/coffee.mp4" poster="../v3/coffee.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee, Studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Crypto Coffee</span>
@@ -110,16 +105,14 @@
           <p class="line">Tauschen Sie Ihren gewohnten 3-in-1 gegen eine Tasse mit demselben Morgenschub, plus Chlorella-Extrakt und echtem Zimt. Mild, leicht süß, in einer Minute fertig.</p>
           <h4>Was es für Sie tut</h4>
           <ul><li>Der Morgenschub echten Kaffees</li><li>Chlorella-Extrakt und Zimt in jeder Tasse</li><li>20 Sachets: für zu Hause, das Büro und unterwegs</li></ul>
-          <div class="buy"><span class="price">13 €</span><button class="btn dark" type="button" data-add>In den Warenkorb</button></div>
+          <div class="buy"><span class="price">13 €</span><button class="btn dark" type="button" data-add="crypto-coffee">In den Warenkorb</button></div>
           <div class="links"><a href="crypto-coffee.html">Details ansehen</a><button class="link safe" type="button">Sicherheitshinweise</button></div>
           <div class="safety-src"><h4>Crypto Coffee: Sicherheitshinweise</h4><div><p>Enthält Koffein und Zucker. Personen mit Schlafproblemen, Reflux, hohem Blutdruck oder Herzrhythmusstörungen sollten Koffein gegebenenfalls einschränken.</p><p>Koffein kann Wechselwirkungen mit manchen Antibiotika und Asthmamitteln haben. Fragen Sie in Ihrer Apotheke nach.</p><p>Enthält Chlorella-Extrakt. Wenn Sie einen Blutverdünner wie Warfarin nehmen, fragen Sie zuerst Ihren Arzt oder Ihre Ärztin.</p><p>Schwanger oder stillend? Bitte sprechen Sie zuerst mit Ihrer Ärztin oder Ihrem Arzt.</p><p>Bitte zeigen Sie die Packung Ihrem Arzt, Ihrer Ärztin oder in der Apotheke, bevor Sie beginnen. Ihr Arzt oder Ihre Ärztin kennt Ihre Gesundheit am besten. Fragen Sie dort bitte nach, bevor Sie etwas an Ihren Medikamenten ändern.</p><p>Fragen? Unser Team in Singapur ist per WhatsApp erreichbar: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="39 €" data-cut="../box-cleanse.webp" hidden>
-        <div class="gal" style="view-transition-name:p-cleanse"><div class="sl on"><img src="../img/cleanse-3.jpg" alt="Noble Life Cleanse, auf der Arbeitsplatte" loading="lazy"></div><div class="sl"><video src="../v3/cleanse.mp4" poster="../v3/cleanse.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/cleanse-1.jpg" alt="Noble Life Cleanse, Foto 3" loading="lazy"></div><div class="sl"><img src="../img/cleanse-2.jpg" alt="Noble Life Cleanse, Foto 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Vorheriges Bild">&larr;</button><button type="button" class="next" aria-label="Nächstes Bild">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Bild 1 anzeigen"><img src="../img/cleanse-3.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 2 anzeigen"><img src="../v3/cleanse.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 3 anzeigen"><img src="../img/cleanse-1.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 4 anzeigen"><img src="../img/cleanse-2.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="39 €" data-cut="../img/studio-cleanse-s.jpg" data-slug="cleanse" style="--tint:#f1e7c8" hidden>
+        <div class="gal" style="view-transition-name:p-cleanse"><div class="sl on"><img src="../img/cleanse-3.jpg" alt="Noble Life Cleanse, auf der Arbeitsplatte" loading="lazy"></div><div class="sl"><video src="../v3/cleanse.mp4" poster="../v3/cleanse.jpg" muted playsinline preload="none"></video></div><div class="sl"><img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse, Studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Noble Life Cleanse</span>
@@ -127,16 +120,14 @@
           <p class="line">Die meisten von uns essen viel weniger Ballaststoffe, als sie brauchen. Ein Sachet mit Flohsamen-, Hafer- und Apfelfasern samt Gemüsepulvern unterstützt eine regelmäßige Verdauung und ein leichtes Gefühl.</p>
           <h4>Was es für Sie tut</h4>
           <ul><li>Unterstützt eine regelmäßige Verdauung</li><li>Sorgt für ein längeres Sättigungsgefühl</li><li>Flohsamen-, Hafer- und Apfelfasern, dazu Gemüse</li></ul>
-          <div class="buy"><span class="price">39 €</span><button class="btn dark" type="button" data-add>In den Warenkorb</button></div>
+          <div class="buy"><span class="price">39 €</span><button class="btn dark" type="button" data-add="cleanse">In den Warenkorb</button></div>
           <div class="links"><a href="cleanse.html">Details ansehen</a><button class="link safe" type="button">Sicherheitshinweise</button></div>
           <div class="safety-src"><h4>Noble Life Cleanse: Sicherheitshinweise</h4><div><p>Immer mit einem vollen Glas Flüssigkeit anrühren. Bei zu wenig Flüssigkeit besteht Erstickungsgefahr.</p><p>Ballaststoffe können die Aufnahme mancher Medikamente verlangsamen. Nehmen Sie Noble Life Cleanse einige Stunden zeitversetzt zu Medikamenten ein, und fragen Sie Ihre Apothekerin oder Ihren Apotheker, wie groß der Abstand sein sollte.</p><p>Nicht einnehmen bei einer Allergie gegen Flohsamen. Das Einatmen des Pulvers kann eine Reaktion auslösen.</p><p>Fragen Sie zuerst einen Arzt oder eine Ärztin, wenn Sie Schluckbeschwerden, Darmprobleme oder eine andere Erkrankung haben, schwanger sind oder stillen oder eine besondere Diät einhalten.</p><p>Bitte zeigen Sie die Packung Ihrem Arzt, Ihrer Ärztin oder in der Apotheke, bevor Sie beginnen. Ihr Arzt oder Ihre Ärztin kennt Ihre Gesundheit am besten. Fragen Sie dort bitte nach, bevor Sie etwas an Ihren Medikamenten ändern.</p><p>Fragen? Unser Team in Singapur ist per WhatsApp erreichbar: +65 6735 2204.</p></div></div>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="Price to be confirmed" data-cut="../box-ppars.webp" hidden>
-        <div class="gal" style="view-transition-name:p-ppars-plus"><div class="sl on"><img src="../img/ppars-2.jpg" alt="Crypto PPARs Plus, Foto 1" loading="lazy"></div><div class="sl"><img src="../v3/ppars-still.jpg" alt="Crypto PPARs Plus, Foto 2" loading="lazy"></div><div class="sl"><img src="../img/ppars-4.jpg" alt="Crypto PPARs Plus, Foto 3" loading="lazy"></div><div class="sl"><img src="../img/ppars-1.jpg" alt="Crypto PPARs Plus, Foto 4" loading="lazy"></div>
-          <span class="count">1 / 4</span>
-          <div class="nav"><button type="button" class="prev" aria-label="Vorheriges Bild">&larr;</button><button type="button" class="next" aria-label="Nächstes Bild">&rarr;</button></div>
-          <div class="th"><button type="button" aria-pressed="true" aria-label="Bild 1 anzeigen"><img src="../img/ppars-2.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 2 anzeigen"><img src="../v3/ppars-still.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 3 anzeigen"><img src="../img/ppars-4.jpg" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Bild 4 anzeigen"><img src="../img/ppars-1.jpg" alt="" loading="lazy"></button></div>
+      <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="Price to be confirmed" data-cut="../img/studio-ppars-plus-s.jpg" data-slug="ppars-plus" style="--tint:#e7dce5" hidden>
+        <div class="gal" style="view-transition-name:p-ppars-plus"><div class="sl on"><img src="../img/ppars-2.jpg" alt="Crypto PPARs Plus, Foto 1" loading="lazy"></div><div class="sl"><img src="../v3/ppars-still.jpg" alt="Crypto PPARs Plus, Foto 2" loading="lazy"></div><div class="sl"><img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus, Studio" loading="lazy"></div>
+          <div class="th" aria-hidden="true"><i class=on></i><i></i><i></i></div>
         </div>
         <div class="info">
           <span class="kind">Crypto PPARs Plus</span>
@@ -144,7 +135,7 @@
           <p class="line">Resveratrol ist das Antioxidans in Traubenschalen. Crypto PPARs Plus kombiniert es mit Chlorella-Extrakt, in einer kleinen Kapsel pro Tag.</p>
           <h4>Was es für Sie tut</h4>
           <ul><li>Resveratrol, das Antioxidans aus der Traubenschale</li><li>Konzentrierter Chlorella-Extrakt</li><li>Eine Kapsel, nichts anzurühren</li></ul>
-          <div class="buy"><span class="price">Price to be confirmed</span><button class="btn dark" type="button" data-add>In den Warenkorb</button></div>
+          <div class="buy"><span class="price">Price to be confirmed</span><button class="btn dark" type="button" data-add="ppars-plus">In den Warenkorb</button></div>
           <div class="links"><a href="ppars-plus.html">Details ansehen</a><button class="link safe" type="button">Sicherheitshinweise</button></div>
           <div class="safety-src"><h4>Crypto PPARs Plus: Sicherheitshinweise</h4><div><p>Enthält Chlorella mit viel Vitamin K. Wenn Sie Warfarin oder einen anderen Blutverdünner nehmen, sprechen Sie zuerst mit Ihrem Arzt oder Ihrer Ärztin.</p><p>Resveratrol kann zusammen mit Blutverdünnern und Thrombozytenhemmern, vor allem Warfarin, das Blutungsrisiko erhöhen (in Laborstudien beobachtet, beim Menschen nicht bestätigt).</p><p>Wenn Sie eine hormonabhängige Erkrankung haben, fragen Sie zuerst Ihren Arzt oder Ihre Ärztin.</p><p>Schwangerschaft, Stillzeit und Kinder: Es gibt keine Daten zur Sicherheit. Bitte fragen Sie daher einen Arzt oder eine Ärztin.</p><p>Bitte zeigen Sie die Packung Ihrem Arzt, Ihrer Ärztin oder in der Apotheke, bevor Sie beginnen. Ihr Arzt oder Ihre Ärztin kennt Ihre Gesundheit am besten. Fragen Sie dort bitte nach, bevor Sie etwas an Ihren Medikamenten ändern.</p><p>Fragen? Unser Team in Singapur ist per WhatsApp erreichbar: +65 6735 2204.</p></div></div>
         </div>
@@ -156,12 +147,14 @@
     <section id="start" class="band">
       <div class="card-quiz">
         <div><h2>Nicht sicher, womit Sie beginnen?</h2><p>Vier kurze Fragen zu Ihrem Tag. Wir schlagen vor, was Sie zuerst probieren können.</p></div>
-        <a class="btn dark" href="quiz.html">Zum Quiz</a>
+        <button class="btn dark" type="button" data-quiz>Zum Quiz</button>
       </div>
     </section>
 
-    <!-- 6. Twenty years -->
-    <section id="years" class="band">
+    <!-- 6. Twenty years: a large, faint 20 drifts behind; real photos from Noble Life below -->
+    <section id="years" class="band dark">
+      <span class="big20" aria-hidden="true">20</span>
+      <span class="eyebrow">Seit 2006</span>
       <h2>Zwanzig Jahre<span>für unsere Kundinnen und Kunden</span></h2>
       <div id="facts">
         <div><b>2006</b><h3>Gegründet</h3><p>Gemeinsamer Hauptsitz in Singapur und auf den Philippinen.</p><a href="about.html">Unsere Geschichte</a></div>
@@ -169,9 +162,8 @@
         <div><b>1:1</b><h3>Ein Team, dem Sie schreiben können</h3><p>Unser Team in Singapur ist per WhatsApp unter +65 6735 2204 erreichbar und antwortet so schnell wie möglich.</p><a href="contact.html">Sprechen Sie uns an</a></div>
         <div><b>[ ]</b><h3>Tage, um es sich anders zu überlegen</h3><p>Nicht zufrieden mit Ihrer ersten Packung? Sagen Sie uns innerhalb der angegebenen Frist Bescheid. <span class="tbc">Period and terms to be approved by Noble Life</span>.</p></div>
       </div>
+      <div class="gallery-strip"><div class="track"><figure><img src="../img/gallery/nl-01.jpg" alt="Eine Rednerin vor Mitgliedern bei der Eröffnung des Noble Life Büros in Manila" loading="lazy"><figcaption>Eröffnung unseres Büros in Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-02.jpg" alt="Mitglieder in blauen Noble Life Shirts lächeln in die Kamera" loading="lazy"><figcaption>Mitglieder bei der Eröffnung in Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-03.jpg" alt="Das Noble Life Team in gelben Shirts feiert am Empfang" loading="lazy"><figcaption>Eröffnung der zweiten Etage in Manila</figcaption></figure><figure><img src="../img/gallery/nl-04.jpg" alt="Eine Frau präsentiert neben einem Bildschirm zur Preisverleihung" loading="lazy"><figcaption>Preisverleihung im Büro in Manila</figcaption></figure><figure><img src="../img/gallery/nl-05.jpg" alt="Drei Frauen sitzen vor der Noble Life Wand" loading="lazy"><figcaption>In unserem Büro in Manila</figcaption></figure><figure><img src="../img/gallery/nl-06.jpg" alt="Mitglieder sitzen auf Sofas und hören einem Vortrag zu" loading="lazy"><figcaption>Mitglieder hören einem Vortrag zu</figcaption></figure><figure><img src="../img/gallery/nl-07.jpg" alt="Der Eingang des Noble Life Büros mit Blumen und Ballons" loading="lazy"><figcaption>Der Eingang unseres Büros in Manila</figcaption></figure><div class="copy" aria-hidden="true"><figure><img src="../img/gallery/nl-01.jpg" alt="" data-alt="Eine Rednerin vor Mitgliedern bei der Eröffnung des Noble Life Büros in Manila" loading="lazy"><figcaption>Eröffnung unseres Büros in Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-02.jpg" alt="" data-alt="Mitglieder in blauen Noble Life Shirts lächeln in die Kamera" loading="lazy"><figcaption>Mitglieder bei der Eröffnung in Manila, 2024</figcaption></figure><figure><img src="../img/gallery/nl-03.jpg" alt="" data-alt="Das Noble Life Team in gelben Shirts feiert am Empfang" loading="lazy"><figcaption>Eröffnung der zweiten Etage in Manila</figcaption></figure><figure><img src="../img/gallery/nl-04.jpg" alt="" data-alt="Eine Frau präsentiert neben einem Bildschirm zur Preisverleihung" loading="lazy"><figcaption>Preisverleihung im Büro in Manila</figcaption></figure><figure><img src="../img/gallery/nl-05.jpg" alt="" data-alt="Drei Frauen sitzen vor der Noble Life Wand" loading="lazy"><figcaption>In unserem Büro in Manila</figcaption></figure><figure><img src="../img/gallery/nl-06.jpg" alt="" data-alt="Mitglieder sitzen auf Sofas und hören einem Vortrag zu" loading="lazy"><figcaption>Mitglieder hören einem Vortrag zu</figcaption></figure><figure><img src="../img/gallery/nl-07.jpg" alt="" data-alt="Der Eingang des Noble Life Büros mit Blumen und Ballons" loading="lazy"><figcaption>Der Eingang unseres Büros in Manila</figcaption></figure></div></div></div><p class="gnote">Fotos von Veranstaltungen und Büros von Noble Life.</p>
     </section>
-
-    <section id="asked" class="band"><h2>Fragen, die Menschen stellen</h2><div class="qs"><details><summary>Was verkauft Noble Life in Singapur?</summary><p>Noble Life verkauft in Singapur vier Produkte: CryptoMonadales Chlorella-Tabletten (S$55), Crypto Coffee, ein Kaffeegetränkepulver mit Chlorella-Extrakt und Zimt (S$25), Noble Life Cleanse, ein Getränk mit Flohsamenschalen und Ballaststoffen (S$55), und Crypto PPARs Plus, Kapseln mit Chlorella-Extrakt und Resveratrol (S$55). Jedes hat eine eigene Seite mit den Inhaltsstoffen, Hinweisen zur Einnahme, Lagerung und Sicherheit.</p></details><details><summary>Was ist CryptoMonadales?</summary><p>CryptoMonadales ist die Chlorella-Tablette von Noble Life. Die Tabletten werden aus Cryptomonadales hergestellt, beschrieben als Chlorella sorokiniana, eine einzellige grüne Süßwasseralge. Jede Packung enthält 10 Beutel mit je 3 g Tabletten (insgesamt 30 g). Die Anzahl der Tabletten pro Packung ist [von Noble Life noch zu bestätigen]. Der Preis in Singapur beträgt S$55.</p></details><details><summary>Was ist Crypto Coffee?</summary><p>Crypto Coffee ist ein Kaffeegetränkepulver, gemischt mit Cryptomonadales-Chlorella-Extrakt und Zimt. Eine Packung enthält 20 Beutel à 17 g, und ein Beutel ergibt eine Tasse. Die angegebenen Zutaten sind Kaffee, Cryptomonadales-Chlorella-Extrakt, Zimt, Birkenpulver, Rohzucker und Traubenkernextrakt. Es enthält Koffein und Zucker. In Singapur kostet es S$25.</p></details><details><summary>Was ist Noble Life Cleanse?</summary><p>Noble Life Cleanse ist ein Ballaststoff-Getränkepulver mit Flohsamenschalen. Eine Packung enthält 15 Beutel à 10 g (150 g). Zu den angegebenen Zutaten gehören unter anderem Flohsamenschalen, Haferfasern, Apfelfasern, gemischtes Gemüsepulver (Spinat, Sellerie, Erbsen, Weizengras), Guarkernmehl, Fructo-Oligosaccharide, Chlorophyll und Zitronensäure. Die vollständige Liste ist auf der Packung aufgedruckt. In Singapur kostet es S$55.</p></details><details><summary>Was ist Crypto PPARs Plus?</summary><p>Crypto PPARs Plus ist eine Kapsel mit Cryptomonadales-Chlorella-Extrakt und Resveratrol aus Traubenschalen. Eine Packung enthält 30 Kapseln. Die Menge pro Kapsel ist [von Noble Life noch zu bestätigen]. In Singapur kostet es S$55. Wenn Sie vor der Bestellung gern darüber sprechen möchten, erreichen Sie unser Team in Singapur per WhatsApp unter +65 6735 2204.</p></details></div><a class="all" href="faq.html">Alle Fragen</a></section>
 
     <!-- 7. Watch -->
     <section id="watch" class="band">
@@ -183,7 +175,7 @@
   </div>
 </main>
 
-<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add>In den Warenkorb</button></div>
+<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add="">In den Warenkorb</button></div>
 <dialog id="safety"><h3></h3><div></div><form method="dialog"><button class="btn dark">Schließen</button></form></dialog>
 <script>window.HOME = {};</script>
 <footer class="site-foot">
@@ -193,14 +185,44 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>Produkte</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="shop.html">Alle Produkte</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">Über uns</a><a href="offices.html">Wo wir sind</a><a href="videos.html">Videos</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="quiz.html">Das Passende finden</a><a href="contact.html">Kontakt</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">Über uns</a><a href="offices.html">Wo wir sind</a><a href="videos.html">Videos</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="#quiz" data-quiz>Das Passende finden</a><a href="contact.html">Kontakt</a></div>
   <div><h4>Folgen</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>Prototyp zur Prüfung. Nicht für die Öffentlichkeit</span></div>
 </footer>
 
-<span id="w-cart" hidden>Warenkorb</span><span id="w-added" hidden>Hinzugefügt</span>
-<script src="../site.js?v=1797918551"></script>
-<script src="../home.js?v=1797918551"></script>
+<dialog id="quizDlg" class="quiz" aria-labelledby="quizT">
+  <button class="x" type="button" aria-label="Schließen">&times;</button>
+  <div class="qhead"><span class="a-kick">Das Passende finden</span><h2 id="quizT">Vier kurze Fragen</h2><p>Zu Ihrem Tag, nicht zu Ihrer Gesundheit. Es gibt keine falschen Antworten.</p></div>
+  <form id="quiz"><fieldset class="qz" data-step="0"><legend><span class="qn">1 von 4</span>Wann würde es in Ihren Tag passen?</legend><div class="opts"><label><input type="radio" name="q0" value="0" data-s='{"crypto-coffee": 2}'><span>Zu meinem Morgenkaffee</span></label><label><input type="radio" name="q0" value="1" data-s='{"cryptomonadales": 2, "ppars-plus": 1}'><span>Jederzeit, wenn ich unterwegs bin</span></label><label><input type="radio" name="q0" value="2" data-s='{"cleanse": 2}'><span>Mit einem Glas Wasser zu Hause</span></label><label><input type="radio" name="q0" value="3" data-s='{}'><span>Noch nicht sicher</span></label></div></fieldset><fieldset class="qz" data-step="1" hidden><legend><span class="qn">2 von 4</span>Trinken Sie Kaffee?</legend><div class="opts"><label><input type="radio" name="q1" value="0" data-s='{"crypto-coffee": 2}'><span>Ja, jeden Tag</span></label><label><input type="radio" name="q1" value="1" data-s='{"crypto-coffee": 1}'><span>Manchmal</span></label><label><input type="radio" name="q1" value="2" data-s='{"crypto-coffee": -3, "cryptomonadales": 1, "cleanse": 1, "ppars-plus": 1}'><span>Nein</span></label></div></fieldset><fieldset class="qz" data-step="2" hidden><legend><span class="qn">3 von 4</span>Tabletten, ein Getränk oder Kapseln?</legend><div class="opts"><label><input type="radio" name="q2" value="0" data-s='{"cryptomonadales": 2}'><span>Tabletten</span></label><label><input type="radio" name="q2" value="1" data-s='{"crypto-coffee": 1, "cleanse": 1}'><span>Ein Getränk</span></label><label><input type="radio" name="q2" value="2" data-s='{"ppars-plus": 3}'><span>Kapseln</span></label><label><input type="radio" name="q2" value="3" data-s='{}'><span>Keine Vorliebe</span></label></div></fieldset><fieldset class="qz" data-step="3" hidden><legend><span class="qn">4 von 4</span>Für wen ist es?</legend><div class="opts"><label><input type="radio" name="q3" value="0" data-s='{}'><span>Für mich</span></label><label><input type="radio" name="q3" value="1" data-s='{"_care": 1}'><span>Für jemanden in meiner Familie</span></label><label><input type="radio" name="q3" value="2" data-s='{"_care": 1}'><span>Ein Geschenk</span></label></div></fieldset><div class="qnav"><button type="button" class="btn line" id="qBack" hidden>Zurück</button></div></form>
+  <section id="result" hidden><div class="res" data-p="cryptomonadales" hidden>
+      <img src="../img/studio-cryptomonadales.jpg" alt="CryptoMonadales">
+      <div><span class="kind">Unser Vorschlag</span><h2>CryptoMonadales</h2><p>Kleine grüne Tabletten aus Cryptomonadales (Chlorella sorokiniana), einer einzelligen Süßwasseralge.</p>
+        <ul><li>Pflanzliches Eiweiß, Eisen, B-Vitamine und Chlorophyll</li><li>Unterstützt Ihre tägliche Energie und Ihr Wohlbefinden</li><li>Ohne Geschmack, ohne Anrühren: einfach mit Wasser schlucken</li></ul>
+        <div class="buy"><b>39 €</b><button class="btn dark" type="button" data-add="cryptomonadales">In den Warenkorb</button><a href="cryptomonadales.html">Details ansehen</a></div></div>
+    </div><div class="res" data-p="crypto-coffee" hidden>
+      <img src="../img/studio-crypto-coffee.jpg" alt="Crypto Coffee">
+      <div><span class="kind">Unser Vorschlag</span><h2>Crypto Coffee</h2><p>Ein Kaffeegetränkepulver, gemischt mit Cryptomonadales-Chlorella-Extrakt und Zimt. Ein Beutel ergibt eine Tasse.</p>
+        <ul><li>Der Morgenschub echten Kaffees</li><li>Chlorella-Extrakt und Zimt in jeder Tasse</li><li>20 Sachets: für zu Hause, das Büro und unterwegs</li></ul>
+        <div class="buy"><b>13 €</b><button class="btn dark" type="button" data-add="crypto-coffee">In den Warenkorb</button><a href="crypto-coffee.html">Details ansehen</a></div></div>
+    </div><div class="res" data-p="cleanse" hidden>
+      <img src="../img/studio-cleanse.jpg" alt="Noble Life Cleanse">
+      <div><span class="kind">Unser Vorschlag</span><h2>Noble Life Cleanse</h2><p>Ein Ballaststoffgetränk mit Flohsamenschalen, Apfelfasern und Gemüsepulvern. Einen Beutel in ein Glas Wasser einrühren.</p>
+        <ul><li>Unterstützt eine regelmäßige Verdauung</li><li>Sorgt für ein längeres Sättigungsgefühl</li><li>Flohsamen-, Hafer- und Apfelfasern, dazu Gemüse</li></ul>
+        <div class="buy"><b>39 €</b><button class="btn dark" type="button" data-add="cleanse">In den Warenkorb</button><a href="cleanse.html">Details ansehen</a></div></div>
+    </div><div class="res" data-p="ppars-plus" hidden>
+      <img src="../img/studio-ppars-plus.jpg" alt="Crypto PPARs Plus">
+      <div><span class="kind">Unser Vorschlag</span><h2>Crypto PPARs Plus</h2><p>Kapseln mit Cryptomonadales-Chlorella-Extrakt und Resveratrol aus Traubenschalen.</p>
+        <ul><li>Resveratrol, das Antioxidans aus der Traubenschale</li><li>Konzentrierter Chlorella-Extrakt</li><li>Eine Kapsel, nichts anzurühren</li></ul>
+        <div class="buy"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">In den Warenkorb</button><a href="ppars-plus.html">Details ansehen</a></div></div>
+    </div>
+    <p class="care-note">Sie kaufen für jemanden, der schwanger ist, stillt, ein Kind ist oder Medikamente einnimmt? Bitte sprechen Sie zuerst mit der Ärztin oder dem Arzt der Person.</p>
+    <p class="note">Dies ist eine einfache Orientierung zu den Produkten, keine Gesundheitsberatung. Wenn Sie Medikamente einnehmen oder eine Erkrankung haben, sprechen Sie bitte zuerst mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.</p>
+    <p class="again"><button type="button" class="btn line" id="qAgain">Von vorn beginnen</button> <a class="btn dark" href="https://wa.me/6567352204">Fragen Sie unser Team per WhatsApp</a></p>
+  </section>
+</dialog>
+<span id="w-cart" hidden>Warenkorb</span><span id="w-added" hidden>Hinzugefügt</span><span id="w-soon" hidden>Die Kasse öffnet bald. Bitte bestellen Sie bis dahin per WhatsApp.</span>
+<script src="../site.js?v=1797920838"></script>
+<script src="../home.js?v=1797920838"></script>
 </body>
 </html>
 

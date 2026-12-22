@@ -53,3 +53,11 @@
   .tl{height:400vh}
 }
 @media (prefers-reduced-motion:reduce){.tl{height:auto}.tl-sticky{position:static;height:auto}.tl-track{flex-direction:column;transform:none}}
+
+/* v5: President picture shorter and higher; real photos */
+.pres{align-items:start;padding-top:72px}
+.pres .ph.tall{aspect-ratio:1/1;max-height:440px}
+.pres h2{margin-top:4px}
+.pres img.photo,.doc img{width:100%;border-radius:12px;object-fit:cover;display:block}
+.pres img.photo{aspect-ratio:1/1;max-height:440px;object-position:50% 20%}
+.doc img{aspect-ratio:4/5;object-position:50% 20%;filter:saturate(.92)}
