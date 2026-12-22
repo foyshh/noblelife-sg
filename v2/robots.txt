@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Prototype. Swap for the open version (LIVE = True in make_site.py) at launch.
