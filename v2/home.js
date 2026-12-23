@@ -183,7 +183,7 @@
   draw();
 })();
 
-// Music from the chlorella story to the end of the page. Browsers only allow sound after the visitor has
+// Music during the chlorella story only. Browsers only allow sound after the visitor has
 // tapped or clicked something, so until then the small button pulses; one tap turns it on. Off stays off.
 (() => {
   const a = document.getElementById('music'), b = document.getElementById('snd'), chl = document.getElementById('chlorella');
@@ -202,7 +202,8 @@
   };
   const stop = () => { b.setAttribute('aria-pressed', 'false'); fade(0, () => a.pause()); };
   const check = () => {
-    const r = chl.getBoundingClientRect(), now = r.top < innerHeight * .5;
+    // only while the chlorella story is on screen: stops as soon as Meet the four (the range) arrives
+    const r = chl.getBoundingClientRect(), now = r.top < innerHeight * .5 && r.bottom > innerHeight * .5;
     if (now === zone) return; zone = now;
     b.classList.toggle('show', zone);
     if (zone && want) play(); else if (!zone && !a.paused) stop();

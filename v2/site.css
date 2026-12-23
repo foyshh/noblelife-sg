@@ -444,3 +444,21 @@ header nav a{color:#3a3833}
 .sumbox .ship-other{font-size:14px;line-height:1.5;color:#55524b;margin:14px 0}
 @media(max-width:480px){.sumbox .opt{grid-template-columns:auto 1fr}.sumbox .opt .fee{grid-column:2}}
 .sumbox .opt{grid-template-columns:auto 1fr}.sumbox .opt .fee{grid-column:2;margin-top:-4px}
+
+/* Shop, compact (23 Dec): two products side by side, picture beside the words */
+.tiles{grid-template-columns:1fr 1fr;gap:22px}
+.tile,.tile:nth-child(even){grid-template-columns:.9fr 1fr;min-height:0;border-radius:20px}
+.tile:nth-child(even) .pic{order:0}
+.tile .pic{min-height:0;height:auto;aspect-ratio:auto}
+.tile .pic img{object-fit:cover}
+.tile .txt{padding:clamp(22px,2.4vw,34px);justify-content:center}
+.tile .no{font-size:12px;top:16px;left:18px}
+.tile h2{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.025em}
+.tile .txt>p{font-size:15.5px}
+.tile .txt>p.fit{display:none}
+.tile ul{margin-top:14px;font-size:13.5px}
+.tile .row{margin-top:18px}
+.tile .row b{font-size:22px}
+@media(max-width:1100px){.tiles{grid-template-columns:1fr}.tile,.tile:nth-child(even){grid-template-columns:.8fr 1fr}}
+@media(max-width:620px){.tile,.tile:nth-child(even){grid-template-columns:1fr}.tile .pic{aspect-ratio:4/3}}
+.tile .row .btn{white-space:nowrap}
