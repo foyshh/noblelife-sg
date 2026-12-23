@@ -335,3 +335,15 @@ body.hide-head #snd{top:14px}
 .collage .col,.collage .run,.collage img{flex:none}
 .collage img{max-width:none}
 #chlorella .intro .sp{font-size:.92em;opacity:.85;margin-top:10px}
+
+/* 23 Dec: quiz card. The glow sat on top of the button (clicks never reached it) and made the card scrollable sideways */
+.card-quiz{overflow:clip}
+.card-quiz::after{pointer-events:none}
+.card-quiz>*{position:relative;z-index:1}
+
+/* 23 Dec: product names easier to see; no dash before the small labels; the CryptoMonadales line in bold */
+.panel .info .kind{display:block;font-size:clamp(26px,2.4vw,36px);font-weight:700;letter-spacing:-.02em;text-transform:none;color:var(--ink);margin-bottom:6px;line-height:1.1}
+.panel .info .kind::before{display:none}
+.tabs button span{font-weight:600}
+.eyebrow::before{display:none}
+#chlorella .intro .sp{font-weight:700;opacity:1;font-size:1em}
