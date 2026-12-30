@@ -13,17 +13,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1798036043">
-<link rel="stylesheet" href="../home.css?v=1798036043">
+<link rel="stylesheet" href="../site.css?v=1798645757">
+<link rel="stylesheet" href="../home.css?v=1798645757">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
   <a class="logo" href="index.html"><img src="../logo-clear.png" alt="NobleLife 首頁"></a>
   <nav><a href="shop.html">選購</a><a href="about.html">關於我們</a><a href="offices.html">我們在哪裡</a><a href="faq.html">常見問題</a><a href="contact.html">聯絡我們</a></nav>
-  <button id="menuBtn" type="button" aria-expanded="false">選單</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="地區, 語言"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>HK / 中</span></button><div class="loc-panel" hidden><div><p>地區</p><ul><li><a href="../index.html">新加坡<small>SGD</small></a></li><li><a href="../ph-fil/index.html">菲律賓<small>PHP</small></a></li><li><a href="../ae-ar/index.html">阿聯酋<small>AED</small></a></li><li><a href="../hk-zh/index.html" aria-current=true>香港<small>HKD</small></a></li><li><a href="../eu-en/index.html">歐洲<small>EUR</small></a></li><li><a href="../nz-en/index.html">紐西蘭<small>NZD</small></a></li></ul></div><div><p>語言</p><ul><li><a href="../hk-zh/index.html" lang="zh-Hant" aria-current=true>繁體中文</a></li><li><a href="../hk-en/index.html" lang="en">English</a></li><li><a href="../hk-fil/index.html" lang="fil">Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="cart.html">購物車 (0)</a>
+  <a id="cart" href="cart.html" aria-label="購物車"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span class="n">0</span></a>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-label="選單"><i></i><i></i></button>
 </header>
 
 <main>
@@ -47,12 +47,10 @@
     <!-- 2. The montage stays put while the chlorella story rises over it -->
     <div class="stack">
       <section id="montage" aria-label="與 Noble Life 共度的一天">
-        <div class="m"><video data-src="../v4/table.mp4" poster="../v4/table.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>植物蛋白與鐵質</h3><p>以乾重計，小球藻約有一半是蛋白質，同時含有鐵、維他命 B 和葉綠素。無論你平日吃什麼，這都是為每天加入真正植物營養的簡單方法。亞洲各地的家庭每天服用已有數十年，而自 2006 年起，Noble Life 讓你更容易持之以恆。</p></div></div>
-        <div class="m"><video data-src="../v4/tea.mp4" poster="../v4/tea.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>每餐過後輕盈自在</h3><p>現今大多數餐點的纖維都偏低。Noble Life Cleanse 把纖維補回來：車前子殼、燕麥和蘋果纖維加上蔬菜粉，全都在一小包內。加入一整杯水攪勻，隨即飲用。纖維有助維持消化規律，並讓你在兩餐之間感覺飽足而輕盈。</p></div></div>
-        <div class="m"><video data-src="../v4/grandkids.mp4" poster="../v4/grandkids.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>活力十足,跟得上節奏</h3><p>你所愛的人讓你忙個不停，而你想跟上他們的步伐。良好的日常營養正是其中一部分。小球藻的蛋白質、鐵和維他命 B，加上 Noble Life Cleanse 的纖維，幫助你感覺處於最佳狀態，讓你在家中、工作時和與孫兒相處時有更多精力付出。</p></div></div>
-        <div class="m"><video data-src="../v4/dog.mp4" poster="../v4/dog.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>他們準備好,你也準備好</h3><p>散步、辦事、清晨早起：一天不會等人。鐵和維他命 B 對正常的能量有一定作用，而小球藻兩者兼備。配合均衡飲食每天服用，Noble Life 的小球藻幫助你準備好迎接一天的任何事，到了晚上還有餘力。</p></div></div>
-        <div class="m"><video data-src="../v4/cat.mp4" poster="../v4/cat.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>每日抗氧化物</h3><p>白藜蘆醇是在紅葡萄皮中發現的抗氧化物。Crypto PPARs Plus 把它與濃縮小球藻提取物結合在一粒小膠囊裡。無需混合，無需量度，只要一粒膠囊加水服用。這是為每天加入抗氧化物的簡單方法，讓你在照顧所有人的同時也照顧自己。</p></div></div>
-        <div class="m"><video data-src="../v4/morning.mp4" poster="../v4/morning.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>回饋你的咖啡</h3><p>保留你一直喜愛的咖啡，讓它多帶來一點好處。Crypto Coffee 是真正的即溶咖啡，加入小球藻提取物和少許肉桂，並以原蔗糖輕微調甜。你仍然得到同樣溫暖的早晨提神感覺，而且每杯都多了綠色營養。一包沖劑，加熱水，一分鐘就準備好。</p></div></div><span id="playWord" hidden>播放</span>
+        <div class="m" style="--fx:40%"><video data-src="../v4/table.mp4" poster="../v4/table.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>植物蛋白與鐵質</h3><p>小球藻約一半是植物蛋白，含鐵和維他命 B。無論您吃甚麼，都是真正的植物營養。</p></div></div>
+        <div class="m" style="--fx:30%"><video data-src="../v4/water.mp4" poster="../v4/water.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>每餐過後輕盈自在</h3><p>大多數餐食纖維不足。一包 Noble Life Cleanse 加入一杯水，就能補回來。</p></div></div>
+        <div class="m" style="--fx:56%"><video data-src="../v4/grandkids.mp4" poster="../v4/grandkids.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>活力十足,跟得上節奏</h3><p>蛋白質、鐵和維他命 B 幫助您保持最佳狀態，讓您有更多精力照顧所愛的人。</p></div></div>
+        <div class="m" style="--fx:78%"><video data-src="../v4/morning.mp4" poster="../v4/morning.jpg" muted playsinline preload="auto"></video><div class="cap"><h3>回饋你的咖啡</h3><p>真正的即溶咖啡，加入小球藻萃取和肉桂。同樣的早晨提神，每杯都有綠色營養。</p></div></div><span id="playWord" hidden>播放</span>
         <div class="mshade"></div>
         <div id="mwords" aria-live="polite"><h2></h2><p></p></div>
         <div id="bars" aria-hidden="true"></div>
@@ -65,13 +63,13 @@
           <div class="step intro" data-v="0">
             <span class="eyebrow">小球藻的故事</span>
             <h2 id="chl-title">小球藻</h2>
-            <p>一種由單一綠色細胞構成的淡水藻，小得肉眼看不見。在過去一個世紀裡，它幫助科學家弄清生命如何把陽光變成食物。</p>
+            <p>一個綠色細胞，小得肉眼看不見。它幫助科學家了解生命如何把陽光變成食物。</p>
             <p class="sp">我們的 CryptoMonadales 是 <i>Chlorella sorokiniana</i>，這種綠藻的其中一種。</p>
           </div>
-          <div class="step" data-v="1"><b>1950s</b><h3>實驗</h3><p>在柏克萊，Melvin Calvin、Andrew Benson 和 James Bassham 用光照射扁平玻璃瓶中的小球藻，給它可追蹤的碳，幾秒後讓反應停止，觀察碳變成了甚麼。</p></div>
-          <div class="step" data-v="2"><b>1961</b><h3>諾貝爾獎</h3><p>他們一步步描繪出綠色細胞如何把空氣和陽光變成糖。這條路徑就是卡爾文循環，地球上每一株植物都靠它製造食物。Calvin 因此獲得 1961 年諾貝爾化學獎。</p></div>
-          <div class="step" data-v="3"><b>1960s</b><h3>太空食物</h3><p>小球藻生長迅速，能把我們呼出的二氧化碳變成氧氣，本身也富含營養。在 NASA 支持下，科學家研究以它作為長途太空任務的空氣和食物來源。</p></div>
-          <div class="step" data-v="4"><b>50%</b><h3>以重量計的蛋白質</h3><p>約一半是蛋白質，含鐵、維他命 B 和葉綠素。日本約自 1960 年開始商業種植；自 2006 年起，Noble Life 讓它變得簡單：錠劑、咖啡或膠囊。</p><a class="more" href="blog/what-is-chlorella.html">閱讀完整故事</a><small class="credit">1961 年照片：Lawrence Berkeley Laboratory。其他影片：Pexels。</small></div>
+          <div class="step" data-v="1"><b>1950s</b><h3>實驗</h3><p>在 Berkeley，科學家用光照射玻璃燒瓶中的小球藻，追蹤它如何處理碳。</p></div>
+          <div class="step" data-v="2"><b>1961</b><h3>諾貝爾獎</h3><p>他們繪製出綠色細胞如何把空氣和陽光變成糖。Melvin Calvin 因此獲得 1961 年諾貝爾化學獎。</p></div>
+          <div class="step" data-v="3"><b>1960s</b><h3>太空食物</h3><p>它生長迅速，能把二氧化碳轉化為氧氣，而且營養豐富。在 NASA 的支持下，它曾被研究作為長途任務的空氣和食物來源。</p></div>
+          <div class="step" data-v="4"><b>50%</b><h3>以重量計的蛋白質</h3><p>約一半是蛋白質，含鐵、維他命 B 和葉綠素。自 2006 年起，Noble Life 讓您每天輕鬆服用。</p><a class="more" href="blog/what-is-chlorella.html">閱讀完整故事</a><small class="credit">1961 年照片：Lawrence Berkeley Laboratory。其他影片：Pexels。</small></div>
         </div>
       </section>
     </div>
@@ -87,12 +85,13 @@
         <div class="info">
           <span class="kind">CryptoMonadales</span>
           <h3>幾粒片劑,補上每日蔬菜</h3>
-          <p class="line">小球藻是地球上營養密度最高的食物之一:約一半是植物蛋白,並含鐵質、維他命B及葉綠素。每日幾粒片劑,補上我們多數人缺少的蔬菜。</p>
+          <p class="line">約一半是植物蛋白，含鐵和維他命 B。每天幾粒即可。</p>
           <h4>它為你帶來甚麼</h4>
           <ul><li>植物蛋白、鐵質、維他命B及葉綠素</li><li>支援日常活力與整體健康</li><li>無味、毋須沖調:配水吞服即可</li></ul>
           <div class="buy"><span class="price">HK$350</span><button class="btn dark" type="button" data-add="cryptomonadales">加入購物車</button></div>
-          <div class="links"><a href="cryptomonadales.html">查看詳情</a><button class="link safe" type="button">安全提示</button></div>
+          <div class="links"><button class="link pinfo" type="button">產品資料</button><button class="link safe" type="button">安全提示</button><a href="cryptomonadales.html">查看詳情</a></div>
           <div class="safety-src"><h4>CryptoMonadales：安全提示</h4><div><p>小球藻天然含有豐富的維他命K。如你正在服用華法林（warfarin）或其他薄血藥，開始或停止服用本產品前，請先諮詢醫生。</p><p>曾有過敏反應的報告。如你對霉菌過敏，請特別小心。</p><p>正在懷孕、餵哺母乳，或是為小朋友購買？請先諮詢醫生。</p><p>開始服用前，請把包裝盒給你的醫生或藥劑師看看。醫生最了解你的健康狀況，所以在更改任何藥物之前，請先向醫生查詢。</p><p>有疑問？我們新加坡的團隊在 WhatsApp 上：+65 6735 2204。</p></div></div>
+          <div class="info-src"><h4>CryptoMonadales：產品資料</h4><div><h5>盒內包含</h5><p>10 包，每包 3 克錠劑（共 30 克）。每盒錠數： <span class='tbc'>待確認</span></p><h5>成分</h5><p>CryptoMonadales（<i>Chlorella sorokiniana</i>）。</p><p>完整成分表印在產品盒上。 <span class='tbc'>內容將按產品盒補上。</span></p><h5>服用方法</h5><p>請按產品盒上的說明使用。 <span class='tbc'>新加坡的使用說明待 Noble Life 確認。</span></p><h5>存放</h5><p>存放於陰涼乾爽處，溫度不超過 25&deg;C，避免陽光直射。</p></div></div>
         </div>
       </div>
       <div class="panel" role="tabpanel" id="panel-cleanse" aria-labelledby="tab-cleanse" data-name="Noble Life Cleanse" data-price="HK$350" data-cut="../img/studio-cleanse-s.jpg" data-slug="cleanse" style="--tint:#f1e7c8" hidden>
@@ -102,12 +101,13 @@
         <div class="info">
           <span class="kind">Noble Life Cleanse</span>
           <h3>你的餐單所缺少的纖維</h3>
-          <p class="line">我們大多數人攝取的纖維遠低於所需。一包洋車前子、燕麥及蘋果纖維連蔬菜粉,有助維持腸胃規律,令你感覺輕盈。</p>
+          <p class="line">洋車前子、燕麥和蘋果纖維，幫助您保持規律，感覺輕盈。</p>
           <h4>它為你帶來甚麼</h4>
           <ul><li>有助維持腸胃規律</li><li>讓你更持久有飽足感</li><li>洋車前子、燕麥及蘋果纖維,另含蔬菜</li></ul>
           <div class="buy"><span class="price">HK$350</span><button class="btn dark" type="button" data-add="cleanse">加入購物車</button></div>
-          <div class="links"><a href="cleanse.html">查看詳情</a><button class="link safe" type="button">安全提示</button></div>
+          <div class="links"><button class="link pinfo" type="button">產品資料</button><button class="link safe" type="button">安全提示</button><a href="cleanse.html">查看詳情</a></div>
           <div class="safety-src"><h4>Noble Life Cleanse：安全提示</h4><div><p>每次必須用一整杯液體沖調。液體太少可能導致哽塞。</p><p>纖維可能會減慢某些藥物的吸收。請將 Noble Life Cleanse 與任何藥物相隔數小時服用，並向藥劑師查詢應相隔多久。</p><p>如對洋車前子過敏，請勿服用。吸入粉末可能引起反應。</p><p>如你有吞嚥困難、任何腸道問題或其他健康狀況，正在懷孕或餵哺母乳，或正遵從特別飲食安排，請先諮詢醫生。</p><p>開始服用前，請把包裝盒給你的醫生或藥劑師看看。醫生最了解你的健康狀況，所以在更改任何藥物之前，請先向醫生查詢。</p><p>有疑問？我們新加坡的團隊在 WhatsApp 上：+65 6735 2204。</p></div></div>
+          <div class="info-src"><h4>Noble Life Cleanse：產品資料</h4><div><h5>盒內包含</h5><p>15 包，每包 10 克（共 150 克）</p><h5>成分</h5><p>洋車前子殼、燕麥纖維、蘋果纖維、混合蔬菜粉（菠菜、西芹、青豆、小麥草）、瓜爾膠、果寡糖、葉綠素及檸檬酸等。</p><p>含燕麥及小麥草。 <span class='tbc'>完整成分表及是否含麩質，待按產品盒上的資料確認。</span></p><h5>服用方法</h5><p>將一包放入一滿杯室溫清水中，攪勻後立即飲用，然後再多喝一至兩杯水。</p><p><span class='tbc'>服用次數：待 Noble Life 確認。</span></p><h5>存放</h5><p>存放於陰涼乾爽處，溫度不超過 25&deg;C，避免陽光直射。</p></div></div>
         </div>
       </div>
       <div class="panel" role="tabpanel" id="panel-ppars-plus" aria-labelledby="tab-ppars-plus" data-name="Crypto PPARs Plus" data-price="Price to be confirmed" data-cut="../img/studio-ppars-plus-s.jpg" data-slug="ppars-plus" style="--tint:#e7dce5" hidden>
@@ -117,12 +117,13 @@
         <div class="info">
           <span class="kind">Crypto PPARs Plus</span>
           <h3>來自葡萄皮的抗氧化物,一粒膠囊</h3>
-          <p class="line">白藜蘆醇是葡萄皮中的抗氧化物。Crypto PPARs Plus 將它與小球藻提取物結合,每日只需一粒小膠囊。</p>
+          <p class="line">葡萄皮白藜蘆醇和小球藻萃取，盡在一粒小膠囊。</p>
           <h4>它為你帶來甚麼</h4>
           <ul><li>白藜蘆醇,來自葡萄皮的抗氧化物</li><li>濃縮小球藻提取物</li><li>一粒膠囊,毋須沖調</li></ul>
           <div class="buy"><span class="price">Price to be confirmed</span><button class="btn dark" type="button" data-add="ppars-plus">加入購物車</button></div>
-          <div class="links"><a href="ppars-plus.html">查看詳情</a><button class="link safe" type="button">安全提示</button></div>
+          <div class="links"><button class="link pinfo" type="button">產品資料</button><button class="link safe" type="button">安全提示</button><a href="ppars-plus.html">查看詳情</a></div>
           <div class="safety-src"><h4>Crypto PPARs Plus：安全提示</h4><div><p>含小球藻，其維他命K含量高。如你正在服用華法林（warfarin）或其他薄血藥，請先諮詢醫生。</p><p>白藜蘆醇與薄血藥及抗血小板藥物（尤其是華法林 warfarin）同時服用，可能增加出血風險（見於實驗室研究，尚未在人體證實）。</p><p>如你有對荷爾蒙敏感的健康狀況，請先諮詢醫生。</p><p>懷孕、餵哺母乳人士及兒童：目前沒有安全數據，請向醫生查詢。</p><p>開始服用前，請把包裝盒給你的醫生或藥劑師看看。醫生最了解你的健康狀況，所以在更改任何藥物之前，請先向醫生查詢。</p><p>有疑問？我們新加坡的團隊在 WhatsApp 上：+65 6735 2204。</p></div></div>
+          <div class="info-src"><h4>Crypto PPARs Plus：產品資料</h4><div><h5>盒內包含</h5><p>30 粒膠囊。 <span class='tbc'>每粒膠囊的含量待確認（產品盒相片顯示 120、200 及 500 毫克）</span></p><h5>成分</h5><p>CryptoMonadales 小球藻萃取及葡萄皮白藜蘆醇。</p><p><span class='tbc'>完整成分表及膠囊殼待按產品盒上的資料確認。</span></p><h5>服用方法</h5><p>請按產品盒上的說明使用。 <span class='tbc'>服用方法待 Noble Life 確認。</span></p><h5>存放</h5><p>存放於陰涼乾爽處，溫度不超過 25&deg;C，避免陽光直射。</p></div></div>
         </div>
       </div>
       <div class="panel" role="tabpanel" id="panel-crypto-coffee" aria-labelledby="tab-crypto-coffee" data-name="Crypto Coffee" data-price="HK$178" data-cut="../img/studio-crypto-coffee-s.jpg" data-slug="crypto-coffee" style="--tint:#ecdfd0" hidden>
@@ -132,37 +133,57 @@
         <div class="info">
           <span class="kind">Crypto Coffee</span>
           <h3>你愛的咖啡,加入綠色養分</h3>
-          <p class="line">把平日的三合一咖啡換成這一杯:同樣的晨間提神,再加小球藻提取物和真正的肉桂。順滑、微甜,一分鐘即可沖好。</p>
+          <p class="line">您的早晨咖啡，加入小球藻萃取和真正的肉桂。</p>
           <h4>它為你帶來甚麼</h4>
           <ul><li>真正咖啡的晨間提神</li><li>每杯都有小球藻提取物和肉桂</li><li>20包獨立包裝:家中、辦公室、旅途皆宜</li></ul>
           <div class="buy"><span class="price">HK$178</span><button class="btn dark" type="button" data-add="crypto-coffee">加入購物車</button></div>
-          <div class="links"><a href="crypto-coffee.html">查看詳情</a><button class="link safe" type="button">安全提示</button></div>
+          <div class="links"><button class="link pinfo" type="button">產品資料</button><button class="link safe" type="button">安全提示</button><a href="crypto-coffee.html">查看詳情</a></div>
           <div class="safety-src"><h4>Crypto Coffee：安全提示</h4><div><p>含咖啡因及糖。有睡眠問題、胃酸倒流、高血壓或心律不正的人士，可能需要限制咖啡因攝取。</p><p>咖啡因可能與部分抗生素及哮喘藥物產生相互作用。請向藥劑師查詢。</p><p>含小球藻提取物。如你正在服用華法林（warfarin）等薄血藥，請先諮詢醫生。</p><p>懷孕或哺乳中？請先諮詢你的醫生。</p><p>開始服用前，請把包裝盒給你的醫生或藥劑師看看。醫生最了解你的健康狀況，所以在更改任何藥物之前，請先向醫生查詢。</p><p>有疑問？我們新加坡的團隊在 WhatsApp 上：+65 6735 2204。</p></div></div>
+          <div class="info-src"><h4>Crypto Coffee：產品資料</h4><div><h5>盒內包含</h5><p>20 包，每包 17 克</p><h5>成分</h5><p>咖啡、CryptoMonadales 小球藻萃取、肉桂、樺樹粉、原蔗糖、葡萄籽萃取。</p><p>含咖啡因及糖。 <span class='tbc'>每杯的咖啡因及糖含量待確認。</span></p><h5>服用方法</h5><p>將一包倒入杯中，加入熱水。 <span class='tbc'>水量待 Noble Life 確認。</span></p><h5>存放</h5><p>存放於陰涼乾爽處，避免陽光直射。</p></div></div>
         </div>
       </div>
-      <p class="disc">以上說明僅屬一般資料,並非醫療建議。我們的產品不用於診斷、治療、治癒或預防任何疾病。如你正在服用藥物、懷孕或有健康狀況,請先諮詢醫生。</p>
     </section>
 
     <!-- 5. Not sure where to start -->
     <section id="start" class="band">
       <div class="card-quiz">
-        <div><h2>不知從何開始？</h2><p>四條簡單的問題，關於你的一天。我們會建議你先試哪一款。</p></div>
+        <div><h2>不知從何開始？</h2><p>四個簡單問題，一個建議。</p></div>
         <button class="btn dark" type="button" data-quiz>做個小測驗</button>
       </div>
     </section>
 
     <!-- 6. Twenty years: a large, faint 20 drifts behind; real photos from Noble Life below -->
     <section id="years" class="band dark">
-      <span class="big20" aria-hidden="true">20</span>
+      <svg class="big20 hud" viewBox="0 0 1000 760" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="c20"><text x="500" y="660" text-anchor="middle" class="t20">20</text></clipPath>
+          <pattern id="hx" width="24" height="41.6" patternUnits="userSpaceOnUse"><path d="M12 0l12 6.9v13.9L12 27.7 0 20.8V6.9zM12 27.7v13.9" class="hxp"/></pattern>
+          <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02cff6" stop-opacity="0"/><stop offset=".5" stop-color="#02cff6" stop-opacity=".55"/><stop offset=".52" stop-color="#e8fdff" stop-opacity=".9"/><stop offset=".56" stop-color="#02cff6" stop-opacity=".25"/><stop offset="1" stop-color="#02cff6" stop-opacity="0"/></linearGradient>
+          <radialGradient id="cg"><stop offset="0" stop-color="#02cff6" stop-opacity=".35"/><stop offset="1" stop-color="#02cff6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#c20)">
+          <rect width="1000" height="760" fill="#06151a"/>
+          <rect width="1000" height="760" fill="url(#hx)" class="hxr"/>
+          <circle cx="300" cy="420" r="260" fill="url(#cg)" class="pulse"/><circle cx="720" cy="420" r="260" fill="url(#cg)" class="pulse b"/>
+          <circle class="rg r1" cx="300" cy="420" r="190" style="transform-origin:300px 420px"/><circle class="rg r2" cx="300" cy="420" r="140" style="transform-origin:300px 420px"/><circle class="rg r3" cx="300" cy="420" r="88" style="transform-origin:300px 420px"/>
+          <circle class="rg r1 rv" cx="720" cy="420" r="190" style="transform-origin:720px 420px"/><circle class="rg r2 rv" cx="720" cy="420" r="140" style="transform-origin:720px 420px"/><circle class="rg r3 rv" cx="720" cy="420" r="88" style="transform-origin:720px 420px"/>
+          <rect class="beam" x="0" y="-180" width="1000" height="180" fill="url(#bm)"/>
+        </g>
+        <text x="500" y="660" text-anchor="middle" class="t20 edge0">20</text>
+        <text x="500" y="660" text-anchor="middle" class="t20 trace">20</text>
+        <g class="hudtxt"><path d="M40 60h60M40 60v60M960 60h-60M960 60v60M40 720h60M40 720v-60M960 720h-60M960 720v-60" class="brk"/>
+          <text x="112" y="88">NL&#8209;2006</text><text x="888" y="88" text-anchor="end" class="blink">20 YRS</text>
+          <text x="112" y="704">01&#176;18&#8242;N 103&#176;49&#8242;E</text><text x="888" y="704" text-anchor="end">SG &#183; PH &#183; AE &#183; HK &#183; EU &#183; NZ &#183; US</text></g>
+      </svg>
       <span class="eyebrow">始於2006年</span>
       <h2>二十年<span>服務客戶至今</span></h2>
-      <div id="facts">
-        <div><b>2006</b><h3>創立於</h3><p>總部合併設於新加坡及菲律賓。</p><a href="about.html">我們的故事</a></div>
-        <div><b>7</b><h3>設有 Noble Life 聯絡點的地區</h3><p>從新加坡的烏節路，到奎松市、杜拜、香港、歐洲、奧克蘭和美國。</p><a href="offices.html">我們在哪裡</a></div>
-        <div><b>1:1</b><h3>可以隨時傳訊的團隊</h3><p>我們新加坡的團隊在 WhatsApp 上，+65 6735 2204，會盡快回覆。</p><a href="contact.html">聯絡我們</a></div>
-        <div><b>[ ]</b><h3>天內可改變主意</h3><p>對第一盒不滿意？請在所示期限內告訴我們。 <span class="tbc">Period and terms to be approved by Noble Life</span>.</p></div>
+      <div id="facts" class="facts-row" tabindex="0" aria-label="Noble Life 簡介">
+        <a href="about.html"><b>2006</b><h3>創立於</h3><p>創立於新加坡和菲律賓。</p><span class="go">我們的故事</span></a>
+        <a href="offices.html"><b>7</b><h3>地區</h3><p>新加坡、菲律賓、杜拜、香港、歐洲、新西蘭和美國。</p><span class="go">我們在哪裡</span></a>
+        <a href="contact.html"><b>1:1</b><h3>可以隨時傳訊的團隊</h3><p>WhatsApp +65 6735 2204.</p><span class="go">聯絡我們</span></a>
+        <div><b>[ ]</b><h3>天內可改變主意</h3><p><span class="tbc">Period and terms to be approved by Noble Life</span>.</p></div>
       </div>
-      <div class="collage" aria-label="Noble Life 的照片"><div class="view"><div class="plane"><div class="col"><div class="run"><img src="../img/gallery/nl-01.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-03.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-04.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-06.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" alt="" loading="lazy"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-01.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-03.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-04.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-06.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" data-alt="" loading="lazy"></div></div><div class="col up"><div class="run"><img src="../img/gallery/nl-04.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-06.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-01.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-03.jpg" alt="" loading="lazy"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-04.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-06.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-01.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-03.jpg" data-alt="" loading="lazy"></div></div><div class="col"><div class="run"><img src="../img/gallery/nl-07.jpg" alt="掛滿鮮花和氣球的 Noble Life 辦事處門面" loading="lazy"><img src="../img/gallery/nl-01.jpg" alt="Noble Life 馬尼拉辦事處開幕時，講者面向會員發言" loading="lazy"><img src="../img/gallery/nl-02.jpg" alt="身穿藍色 Noble Life 上衣的會員對着鏡頭微笑" loading="lazy"><img src="../img/gallery/nl-03.jpg" alt="身穿黃色上衣的 Noble Life 團隊在辦事處接待處慶祝" loading="lazy"><img src="../img/gallery/nl-04.jpg" alt="一位女士在頒獎螢幕旁向會員介紹" loading="lazy"><img src="../img/gallery/nl-05.jpg" alt="三位女士坐在 Noble Life 牆前" loading="lazy"><img src="../img/gallery/nl-06.jpg" alt="會員坐在沙發上聆聽講座" loading="lazy"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-07.jpg" data-alt="掛滿鮮花和氣球的 Noble Life 辦事處門面" loading="lazy"><img src="../img/gallery/nl-01.jpg" data-alt="Noble Life 馬尼拉辦事處開幕時，講者面向會員發言" loading="lazy"><img src="../img/gallery/nl-02.jpg" data-alt="身穿藍色 Noble Life 上衣的會員對着鏡頭微笑" loading="lazy"><img src="../img/gallery/nl-03.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在辦事處接待處慶祝" loading="lazy"><img src="../img/gallery/nl-04.jpg" data-alt="一位女士在頒獎螢幕旁向會員介紹" loading="lazy"><img src="../img/gallery/nl-05.jpg" data-alt="三位女士坐在 Noble Life 牆前" loading="lazy"><img src="../img/gallery/nl-06.jpg" data-alt="會員坐在沙發上聆聽講座" loading="lazy"></div></div><div class="col up"><div class="run"><img src="../img/gallery/nl-03.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-04.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-06.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-01.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" alt="" loading="lazy"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-03.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-04.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-06.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-01.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" data-alt="" loading="lazy"></div></div><div class="col"><div class="run"><img src="../img/gallery/nl-06.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-01.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-03.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-04.jpg" alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" alt="" loading="lazy"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-06.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-07.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-01.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-02.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-03.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-04.jpg" data-alt="" loading="lazy"><img src="../img/gallery/nl-05.jpg" data-alt="" loading="lazy"></div></div></div></div></div><p class="gnote">Noble Life 活動和辦事處的照片。</p>
+      <div class="collage" aria-label="Noble Life 的照片"><div class="view"><div class="plane"><div class="col" style="--t:70s"><div class="run"><img src="../img/gallery/fb-01.jpg" alt="身穿黃色上衣的 Noble Life 團隊在馬尼拉辦公室外，旁邊有氣球和鮮花" decoding="async"><img src="../img/gallery/fb-04.jpg" alt="員工和來賓在研討室比出愛心手勢" decoding="async"><img src="../img/gallery/nl-05.jpg" alt="三位女士坐在 Noble Life 牆前" decoding="async"><img src="../img/gallery/fb-11.jpg" alt="馬尼拉辦公室健康講座座無虛席" decoding="async"><img src="../img/gallery/fb-15.jpg" alt="研討會進行期間的會議廳全景" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-01.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在馬尼拉辦公室外，旁邊有氣球和鮮花" decoding="async"><img src="../img/gallery/fb-04.jpg" data-alt="員工和來賓在研討室比出愛心手勢" decoding="async"><img src="../img/gallery/nl-05.jpg" data-alt="三位女士坐在 Noble Life 牆前" decoding="async"><img src="../img/gallery/fb-11.jpg" data-alt="馬尼拉辦公室健康講座座無虛席" decoding="async"><img src="../img/gallery/fb-15.jpg" data-alt="研討會進行期間的會議廳全景" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-01.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在馬尼拉辦公室外，旁邊有氣球和鮮花" decoding="async"><img src="../img/gallery/fb-04.jpg" data-alt="員工和來賓在研討室比出愛心手勢" decoding="async"><img src="../img/gallery/nl-05.jpg" data-alt="三位女士坐在 Noble Life 牆前" decoding="async"><img src="../img/gallery/fb-11.jpg" data-alt="馬尼拉辦公室健康講座座無虛席" decoding="async"><img src="../img/gallery/fb-15.jpg" data-alt="研討會進行期間的會議廳全景" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-01.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在馬尼拉辦公室外，旁邊有氣球和鮮花" decoding="async"><img src="../img/gallery/fb-04.jpg" data-alt="員工和來賓在研討室比出愛心手勢" decoding="async"><img src="../img/gallery/nl-05.jpg" data-alt="三位女士坐在 Noble Life 牆前" decoding="async"><img src="../img/gallery/fb-11.jpg" data-alt="馬尼拉辦公室健康講座座無虛席" decoding="async"><img src="../img/gallery/fb-15.jpg" data-alt="研討會進行期間的會議廳全景" decoding="async"></div></div><div class="col up" style="--t:77s"><div class="run"><img src="../img/gallery/nl-01.jpg" alt="Noble Life 馬尼拉辦事處開幕時，講者面向會員發言" decoding="async"><img src="../img/gallery/fb-05.jpg" alt="來賓在新辦公室的桌旁聊天" decoding="async"><img src="../img/gallery/fb-08.jpg" alt="員工和來賓微笑著比出勝利手勢" decoding="async"><img src="../img/gallery/nl-07.jpg" alt="掛滿鮮花和氣球的 Noble Life 辦事處門面" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-01.jpg" data-alt="Noble Life 馬尼拉辦事處開幕時，講者面向會員發言" decoding="async"><img src="../img/gallery/fb-05.jpg" data-alt="來賓在新辦公室的桌旁聊天" decoding="async"><img src="../img/gallery/fb-08.jpg" data-alt="員工和來賓微笑著比出勝利手勢" decoding="async"><img src="../img/gallery/nl-07.jpg" data-alt="掛滿鮮花和氣球的 Noble Life 辦事處門面" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-01.jpg" data-alt="Noble Life 馬尼拉辦事處開幕時，講者面向會員發言" decoding="async"><img src="../img/gallery/fb-05.jpg" data-alt="來賓在新辦公室的桌旁聊天" decoding="async"><img src="../img/gallery/fb-08.jpg" data-alt="員工和來賓微笑著比出勝利手勢" decoding="async"><img src="../img/gallery/nl-07.jpg" data-alt="掛滿鮮花和氣球的 Noble Life 辦事處門面" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-01.jpg" data-alt="Noble Life 馬尼拉辦事處開幕時，講者面向會員發言" decoding="async"><img src="../img/gallery/fb-05.jpg" data-alt="來賓在新辦公室的桌旁聊天" decoding="async"><img src="../img/gallery/fb-08.jpg" data-alt="員工和來賓微笑著比出勝利手勢" decoding="async"><img src="../img/gallery/nl-07.jpg" data-alt="掛滿鮮花和氣球的 Noble Life 辦事處門面" decoding="async"></div></div><div class="col" style="--t:84s"><div class="run"><img src="../img/gallery/fb-02.jpg" alt="來賓坐在馬尼拉的新辦公室" decoding="async"><img src="../img/gallery/nl-03.jpg" alt="身穿黃色上衣的 Noble Life 團隊在辦事處接待處慶祝" decoding="async"><img src="../img/gallery/fb-09.jpg" alt="健康講座的聽眾正在聆聽講者分享" decoding="async"><img src="../img/gallery/fb-12.jpg" alt="一位醫生在健康講座上向聽眾講話" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-02.jpg" data-alt="來賓坐在馬尼拉的新辦公室" decoding="async"><img src="../img/gallery/nl-03.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在辦事處接待處慶祝" decoding="async"><img src="../img/gallery/fb-09.jpg" data-alt="健康講座的聽眾正在聆聽講者分享" decoding="async"><img src="../img/gallery/fb-12.jpg" data-alt="一位醫生在健康講座上向聽眾講話" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-02.jpg" data-alt="來賓坐在馬尼拉的新辦公室" decoding="async"><img src="../img/gallery/nl-03.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在辦事處接待處慶祝" decoding="async"><img src="../img/gallery/fb-09.jpg" data-alt="健康講座的聽眾正在聆聽講者分享" decoding="async"><img src="../img/gallery/fb-12.jpg" data-alt="一位醫生在健康講座上向聽眾講話" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-02.jpg" data-alt="來賓坐在馬尼拉的新辦公室" decoding="async"><img src="../img/gallery/nl-03.jpg" data-alt="身穿黃色上衣的 Noble Life 團隊在辦事處接待處慶祝" decoding="async"><img src="../img/gallery/fb-09.jpg" data-alt="健康講座的聽眾正在聆聽講者分享" decoding="async"><img src="../img/gallery/fb-12.jpg" data-alt="一位醫生在健康講座上向聽眾講話" decoding="async"></div></div><div class="col up" style="--t:91s"><div class="run"><img src="../img/gallery/fb-03.jpg" alt="來賓和員工齊聚慶祝馬尼拉辦公室開幕" decoding="async"><img src="../img/gallery/fb-06.jpg" alt="兩位女士在開幕活動上親切交談" decoding="async"><img src="../img/gallery/nl-06.jpg" alt="會員坐在沙發上聆聽講座" decoding="async"><img src="../img/gallery/fb-13.jpg" alt="一位員工協助來賓填寫表格" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-03.jpg" data-alt="來賓和員工齊聚慶祝馬尼拉辦公室開幕" decoding="async"><img src="../img/gallery/fb-06.jpg" data-alt="兩位女士在開幕活動上親切交談" decoding="async"><img src="../img/gallery/nl-06.jpg" data-alt="會員坐在沙發上聆聽講座" decoding="async"><img src="../img/gallery/fb-13.jpg" data-alt="一位員工協助來賓填寫表格" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-03.jpg" data-alt="來賓和員工齊聚慶祝馬尼拉辦公室開幕" decoding="async"><img src="../img/gallery/fb-06.jpg" data-alt="兩位女士在開幕活動上親切交談" decoding="async"><img src="../img/gallery/nl-06.jpg" data-alt="會員坐在沙發上聆聽講座" decoding="async"><img src="../img/gallery/fb-13.jpg" data-alt="一位員工協助來賓填寫表格" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/fb-03.jpg" data-alt="來賓和員工齊聚慶祝馬尼拉辦公室開幕" decoding="async"><img src="../img/gallery/fb-06.jpg" data-alt="兩位女士在開幕活動上親切交談" decoding="async"><img src="../img/gallery/nl-06.jpg" data-alt="會員坐在沙發上聆聽講座" decoding="async"><img src="../img/gallery/fb-13.jpg" data-alt="一位員工協助來賓填寫表格" decoding="async"></div></div><div class="col" style="--t:98s"><div class="run"><img src="../img/gallery/nl-02.jpg" alt="身穿藍色 Noble Life 上衣的會員對着鏡頭微笑" decoding="async"><img src="../img/gallery/fb-07.jpg" alt="來賓在開幕活動上一起就座" decoding="async"><img src="../img/gallery/fb-10.jpg" alt="團隊和來賓在辦公室櫃檯前豎起大拇指" decoding="async"><img src="../img/gallery/fb-14.jpg" alt="五位來賓在研討會上合照" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-02.jpg" data-alt="身穿藍色 Noble Life 上衣的會員對着鏡頭微笑" decoding="async"><img src="../img/gallery/fb-07.jpg" data-alt="來賓在開幕活動上一起就座" decoding="async"><img src="../img/gallery/fb-10.jpg" data-alt="團隊和來賓在辦公室櫃檯前豎起大拇指" decoding="async"><img src="../img/gallery/fb-14.jpg" data-alt="五位來賓在研討會上合照" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-02.jpg" data-alt="身穿藍色 Noble Life 上衣的會員對着鏡頭微笑" decoding="async"><img src="../img/gallery/fb-07.jpg" data-alt="來賓在開幕活動上一起就座" decoding="async"><img src="../img/gallery/fb-10.jpg" data-alt="團隊和來賓在辦公室櫃檯前豎起大拇指" decoding="async"><img src="../img/gallery/fb-14.jpg" data-alt="五位來賓在研討會上合照" decoding="async"></div><div class="run" aria-hidden="true"><img src="../img/gallery/nl-02.jpg" data-alt="身穿藍色 Noble Life 上衣的會員對着鏡頭微笑" decoding="async"><img src="../img/gallery/fb-07.jpg" data-alt="來賓在開幕活動上一起就座" decoding="async"><img src="../img/gallery/fb-10.jpg" data-alt="團隊和來賓在辦公室櫃檯前豎起大拇指" decoding="async"><img src="../img/gallery/fb-14.jpg" data-alt="五位來賓在研討會上合照" decoding="async"></div></div></div></div></div><p class="gnote">Noble Life 活動和辦事處的照片。</p>
     </section>
 
     <!-- 7. Watch -->
@@ -175,7 +196,7 @@
   </div>
 </main>
 
-<div id="bar" aria-live="polite"><img alt=""><span></span><button class="btn dark" type="button" data-add="">加入購物車</button></div>
+<div id="bar"><div class="it"><img alt=""><span></span><button class="btn dark" type="button" data-add="">加入購物車</button></div></div>
 <audio id="music" src="v5/music.mp3" loop preload="none"></audio>
 <button id="snd" type="button" aria-pressed="false" aria-label="音樂"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <dialog id="safety"><h3></h3><div></div><form method="dialog"><button class="btn dark">關閉</button></form></dialog>
@@ -187,7 +208,7 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>產品</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="shop.html">選購全部</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">關於我們</a><a href="offices.html">我們在哪裡</a><a href="videos.html">影片</a><a href="blog.html">部落格</a><a href="faq.html">常見問題</a><a href="#quiz" data-quiz>找到適合你的</a><a href="contact.html">聯絡我們</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">關於我們</a><a href="offices.html">我們在哪裡</a><a href="videos.html">影片</a><a href="blog.html">部落格</a><a href="faq.html">常見問題</a><a href="#quiz" data-quiz>找到適合你的</a><a href="contact.html">聯絡我們</a><a href="terms.html">條款及細則</a></div>
   <div><h4>關注我們</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>原型版本，僅供審閱，不對外使用</span></div>
 </footer>
@@ -223,8 +244,9 @@
   </section>
 </dialog>
 <span id="w-cart" hidden>購物車</span><span id="w-added" hidden>已加入</span><span id="w-soon" hidden>結帳功能即將開放。現在請透過 WhatsApp 向我們訂購。</span>
-<script src="../site.js?v=1798036043"></script>
-<script src="../home.js?v=1798036043"></script>
+<script src="../vendor/lenis.min.js?v=1.3.32"></script>
+<script src="../site.js?v=1798645757"></script>
+<script src="../home.js?v=1798645757"></script>
 </body>
 </html>
 

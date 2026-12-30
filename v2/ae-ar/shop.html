@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=1798036043">
+<link rel="stylesheet" href="../site.css?v=1798645757">
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -21,9 +21,9 @@
 <header>
   <a class="logo" href="index.html"><img src="../logo-clear.png" alt="الصفحة الرئيسية لـ NobleLife"></a>
   <nav><a href="shop.html" aria-current=page>المتجر</a><a href="about.html">من نحن</a><a href="offices.html">أين نحن</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">اتصل بنا</a></nav>
-  <button id="menuBtn" type="button" aria-expanded="false">القائمة</button>
   <div class="loc"><button class="loc-btn" type="button" aria-expanded="false" aria-label="الدولة, اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>AE / AR</span></button><div class="loc-panel" hidden><div><p>الدولة</p><ul><li><a href="../shop.html">سنغافورة<small>SGD</small></a></li><li><a href="../ph-fil/shop.html">الفلبين<small>PHP</small></a></li><li><a href="../ae-ar/shop.html" aria-current=true>الإمارات<small>AED</small></a></li><li><a href="../hk-zh/shop.html">هونغ كونغ<small>HKD</small></a></li><li><a href="../eu-en/shop.html">أوروبا<small>EUR</small></a></li><li><a href="../nz-en/shop.html">نيوزيلندا<small>NZD</small></a></li></ul></div><div><p>اللغة</p><ul><li><a href="../ae-ar/shop.html" lang="ar" aria-current=true>العربية</a></li><li><a href="../ae-en/shop.html" lang="en">English</a></li><li><a href="../ae-fil/shop.html" lang="fil">Filipino</a></li></ul></div></div></div>
-  <a id="cart" href="cart.html">السلة (0)</a>
+  <a id="cart" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span class="n">0</span></a>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-label="القائمة"><i></i><i></i></button>
 </header>
 <main class="page shop">
   <div class="shead"><div><span class="a-kick">المجموعة</span><h1>أربع طرق لعادة يومية صغيرة</h1></div>
@@ -34,7 +34,7 @@
     <span class="kind">أقراص الكلوريلا</span>
     <h2><a href="cryptomonadales.html">CryptoMonadales</a></h2>
     <p>خضرواتك اليومية في بضع أقراص</p>
-    <p class="fit">الكلوريلا من أكثر الأطعمة غنى بالعناصر الغذائية على وجه الأرض: نصفها تقريبًا بروتين نباتي، مع الحديد وفيتامينات ب والكلوروفيل. بضع أقراص يوميًا تعوّض الخضروات التي يفوتنا تناولها.</p>
+    <p class="fit">نحو نصفها بروتين نباتي، مع الحديد وفيتامينات B. بضعة أقراص في اليوم.</p>
     <ul><li>بروتين نباتي وحديد وفيتامينات ب والكلوروفيل</li><li>يدعم طاقتك اليومية وعافيتك</li><li>بلا طعم وبلا خلط: ابتلعه مع الماء</li></ul>
     <div class="row"><b>AED 188</b><button class="btn dark" type="button" data-add="cryptomonadales">أضف إلى السلة</button><a class="more" href="cryptomonadales.html">التفاصيل</a></div>
   </div>
@@ -44,7 +44,7 @@
     <span class="kind">مشروب الألياف</span>
     <h2><a href="cleanse.html">Noble Life Cleanse</a></h2>
     <p>الألياف التي تفتقر إليها وجباتك</p>
-    <p class="fit">معظمنا يتناول ألياف أقل بكثير مما يحتاج. كيس واحد من ألياف السيليوم والشوفان والتفاح مع مساحيق الخضروات يساعد على انتظام الهضم والشعور بالخفة.</p>
+    <p class="fit">ألياف السيليوم والشوفان والتفاح لتساعدك على الانتظام والشعور بالخفة.</p>
     <ul><li>يساعد على انتظام الهضم</li><li>يمنحك شعورًا بالشبع لفترة أطول</li><li>ألياف السيليوم والشوفان والتفاح، مع الخضروات</li></ul>
     <div class="row"><b>AED 188</b><button class="btn dark" type="button" data-add="cleanse">أضف إلى السلة</button><a class="more" href="cleanse.html">التفاصيل</a></div>
   </div>
@@ -54,7 +54,7 @@
     <span class="kind">الكبسولات</span>
     <h2><a href="ppars-plus.html">Crypto PPARs Plus</a></h2>
     <p>مضادات أكسدة من قشر العنب في كبسولة واحدة</p>
-    <p class="fit">الريسفيراترول مضاد أكسدة موجود في قشر العنب. يجمع Crypto PPARs Plus بينه وبين مستخلص الكلوريلا في كبسولة صغيرة واحدة يوميًا.</p>
+    <p class="fit">ريسفيراترول من قشر العنب ومستخلص الكلوريلا، في كبسولة صغيرة واحدة.</p>
     <ul><li>ريسفيراترول، مضاد الأكسدة من قشر العنب</li><li>مستخلص كلوريلا مركّز</li><li>كبسولة واحدة، دون خلط</li></ul>
     <div class="row"><b>Price to be confirmed</b><button class="btn dark" type="button" data-add="ppars-plus">أضف إلى السلة</button><a class="more" href="ppars-plus.html">التفاصيل</a></div>
   </div>
@@ -64,7 +64,7 @@
     <span class="kind">مزيج مشروب القهوة</span>
     <h2><a href="crypto-coffee.html">Crypto Coffee</a></h2>
     <p>القهوة التي تحبها، وفيها خضروات</p>
-    <p class="fit">بدّل قهوتك المعتادة 3 في 1 بفنجان يمنحك نشاط الصباح نفسه، مع مستخلص الكلوريلا وقرفة حقيقية. ناعمة، حلوة بخفة، وجاهزة في دقيقة.</p>
+    <p class="fit">قهوتك الصباحية، مع مستخلص الكلوريلا والقرفة الحقيقية.</p>
     <ul><li>نشاط الصباح مع قهوة حقيقية</li><li>مستخلص الكلوريلا والقرفة في كل فنجان</li><li>20 كيسًا: للمنزل والمكتب والسفر</li></ul>
     <div class="row"><b>AED 78</b><button class="btn dark" type="button" data-add="crypto-coffee">أضف إلى السلة</button><a class="more" href="crypto-coffee.html">التفاصيل</a></div>
   </div>
@@ -97,7 +97,7 @@
     <p style="margin-top:12px">wecare@ournoblelife.com<br>WhatsApp +65 6735 2204</p>
   </div>
   <div><h4>المنتجات</h4><a href="cryptomonadales.html">CryptoMonadales</a><a href="cleanse.html">Noble Life Cleanse</a><a href="ppars-plus.html">Crypto PPARs Plus</a><a href="crypto-coffee.html">Crypto Coffee</a><a href="shop.html">تسوّق الكل</a></div>
-  <div><h4>Noble Life</h4><a href="about.html">من نحن</a><a href="offices.html">أين نحن</a><a href="videos.html">الفيديوهات</a><a href="blog.html">المدونة</a><a href="faq.html">الأسئلة الشائعة</a><a href="#quiz" data-quiz>اعثر على منتجك</a><a href="contact.html">اتصل بنا</a></div>
+  <div><h4>Noble Life</h4><a href="about.html">من نحن</a><a href="offices.html">أين نحن</a><a href="videos.html">الفيديوهات</a><a href="blog.html">المدونة</a><a href="faq.html">الأسئلة الشائعة</a><a href="#quiz" data-quiz>اعثر على منتجك</a><a href="contact.html">اتصل بنا</a><a href="terms.html">الشروط والأحكام</a></div>
   <div><h4>تابعنا</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
   <div class="base"><span>&copy; 2026 Noble Life International</span><span>نسخة تجريبية للمراجعة. غير مخصصة للاستخدام العام</span></div>
 </footer>
@@ -133,7 +133,8 @@
   </section>
 </dialog>
 <span id="w-cart" hidden>السلة</span><span id="w-added" hidden>تمت الإضافة</span><span id="w-soon" hidden>الدفع الإلكتروني متاح قريبًا. للطلب الآن، راسلنا على واتساب.</span>
-<script src="../site.js?v=1798036043"></script>
+<script src="../vendor/lenis.min.js?v=1.3.32"></script>
+<script src="../site.js?v=1798645757"></script>
 
 </body>
 </html>

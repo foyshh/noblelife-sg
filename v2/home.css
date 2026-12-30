@@ -347,3 +347,155 @@ body.hide-head #snd{top:14px}
 .tabs button span{font-weight:600}
 .eyebrow::before{display:none}
 #chlorella .intro .sp{font-weight:700;opacity:1;font-size:1em}
+
+/* 30 Dec: the bottom-right product card cycles through the four. The current one slides up and tucks behind; the next rises in */
+#bar{display:grid;overflow:hidden;padding:8px;perspective:600px}
+#bar .it{grid-area:1/1;display:flex;align-items:center;gap:14px;transform:translateY(110%);opacity:0;transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .5s;pointer-events:none}
+#bar .it.on{transform:none;opacity:1;pointer-events:auto;transition-delay:.08s}
+#bar .it.out{transform:translateY(-70%) scale(.86);opacity:0;transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .45s}
+#bar .it .btn{margin-left:auto}
+@media (prefers-reduced-motion:reduce){#bar .it,#bar .it.out{transition:opacity .3s;transform:none}}
+.info-src{display:none}
+#safety{width:min(640px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto}
+#safety h5{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a766d;margin:18px 0 6px}
+#safety h5:first-child{margin-top:4px}
+.panel .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* 30 Dec: Take the quiz glows and floats gently up and down */
+.card-quiz .btn.dark{animation:qglow 2.8s ease-in-out infinite;will-change:transform}
+@keyframes qglow{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(2,207,246,.0),0 6px 18px rgba(2,207,246,.18)}
+  50%{transform:translateY(-5px);box-shadow:0 0 0 6px rgba(2,207,246,.16),0 14px 34px rgba(2,207,246,.45)}}
+.card-quiz .btn.dark:hover{animation-play-state:paused}
+
+/* 30 Dec: inside the outline of the 20, small green-blue cells drift slowly upward and a soft light passes through */
+.big20{
+  background:
+    radial-gradient(circle,rgba(2,207,246,.55) 0 2.5px,transparent 3.5px) 0 0/70px 90px,
+    radial-gradient(circle,rgba(120,220,150,.45) 0 4px,transparent 5px) 30px 40px/120px 140px,
+    radial-gradient(circle,rgba(255,255,255,.28) 0 1.5px,transparent 2.5px) 10px 20px/44px 60px,
+    radial-gradient(60% 40% at 50% 50%,rgba(2,207,246,.22),transparent 70%) 0 0/100% 260%,
+    linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 60%);
+  -webkit-background-clip:text;background-clip:text;
+  animation:float20 14s ease-in-out infinite alternate,cells20 26s linear infinite}
+@keyframes cells20{
+  from{background-position:0 0,30px 40px,10px 20px,0 0,0 0}
+  to{background-position:0 -900px,30px -1360px,10px -540px,0 -520px,0 0}}
+@media (prefers-reduced-motion:reduce){.card-quiz .btn.dark{animation:none}.big20{animation:none}}
+
+/* 30 Dec, smoother: darken the montage with a layer instead of a brightness filter (no repaint of the video while scrolling) */
+#montage{filter:none!important;will-change:transform}
+#montage::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--k,0) * .55);pointer-events:none;z-index:3}
+#facts div{backdrop-filter:none;background:rgba(255,255,255,.05)}
+/* 30 Dec gallery: per-column speed; columns taller than the frame so there are no blank corners */
+.collage .col{animation-duration:var(--t,70s)!important;will-change:transform}
+.collage .plane{--w:clamp(200px,17vw,300px)}
+
+/* ===== 30 Dec: facts as a compact row. Four small cards on wide screens; on phones a row you swipe, with the next card peeking ===== */
+#facts.facts-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+#facts>*{display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:inherit;text-decoration:none;
+  opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.22,.61,.36,1),background .3s,border-color .3s}
+#facts.in>*{opacity:1;transform:none}
+#facts>*:nth-child(2){transition-delay:.08s}#facts>*:nth-child(3){transition-delay:.16s}#facts>*:nth-child(4){transition-delay:.24s}
+#facts>a:hover{background:rgba(2,207,246,.08);border-color:rgba(2,207,246,.35)}
+#facts b{font-size:30px;line-height:1.05;margin:0 0 6px;color:#02cff6;font-weight:500;letter-spacing:-.02em}
+#facts h3{font-size:15px;margin:0}
+#facts p{font-size:13px;line-height:1.45;color:rgba(243,241,234,.6);margin:0}
+#facts .go{margin-top:auto;padding-top:10px;font-size:12.5px;color:#f3f1ea;opacity:.8}
+#facts .go::after{content:" \2192"}
+@media (max-width:860px){
+  #facts.facts-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:28px calc(var(--pad,20px) * -1) 0;padding:0 var(--pad,20px) 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+  #facts.facts-row::-webkit-scrollbar{display:none}
+  #facts>*{flex:0 0 62%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){#facts>*{opacity:1;transform:none}}
+
+/* ===== 30 Dec: the 20 as a hologram. Glowing outline with a light tracing it, hex grid, scanning beam, turning rings, HUD readouts ===== */
+.big20.hud{background:none;-webkit-text-stroke:0;color:inherit;font-size:16px;letter-spacing:0;animation:none;
+  width:clamp(340px,58vw,980px);height:auto;right:-4vw;top:-3vw;overflow:visible;opacity:.95}
+.hud .t20{font:700 860px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-60px}
+.hud .edge0{fill:none;stroke:#02cff6;stroke-width:2;opacity:.35;filter:drop-shadow(0 0 6px rgba(2,207,246,.6))}
+.hud .trace{fill:none;stroke:#e9fdff;stroke-width:3;stroke-linecap:round;stroke-dasharray:140 1800;filter:drop-shadow(0 0 8px #02cff6) drop-shadow(0 0 18px #02cff6);animation:trace20 7s linear infinite}
+.hud .hxp{fill:none;stroke:#02cff6;stroke-width:1;opacity:.22}
+.hud .hxr{animation:hxdrift 30s linear infinite}
+.hud .rg{fill:none;stroke:#02cff6;stroke-width:2}
+.hud .r1{stroke-dasharray:2 14;opacity:.55;animation:spin20 26s linear infinite}
+.hud .r2{stroke-dasharray:90 30 8 30;stroke-width:3;opacity:.45;animation:spin20 14s linear infinite reverse}
+.hud .r3{stroke-dasharray:1 6;stroke-width:10;opacity:.25;animation:spin20 40s linear infinite}
+.hud .rv{animation-direction:reverse}
+.hud .r2.rv{animation-direction:normal}
+.hud .pulse{animation:pulse20 5s ease-in-out infinite}
+.hud .pulse.b{animation-delay:-2.5s}
+.hud .beam{animation:beam20 5.5s cubic-bezier(.45,.05,.55,.95) infinite}
+.hud .hudtxt text{font:500 20px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;fill:#02cff6;opacity:.55;letter-spacing:3px}
+.hud .brk{fill:none;stroke:#02cff6;stroke-width:2;opacity:.45}
+.hud .blink{animation:blink20 2.4s steps(2,end) infinite}
+@keyframes trace20{to{stroke-dashoffset:-1940}}
+@keyframes spin20{to{transform:rotate(360deg)}}
+@keyframes beam20{0%{transform:translateY(0)}100%{transform:translateY(1120px)}}
+@keyframes pulse20{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes hxdrift{to{transform:translateY(-41.6px)}}
+@keyframes blink20{50%{opacity:.15}}
+@media (max-width:860px){.big20.hud{width:118vw;right:-22vw;top:6px;opacity:.8}.hud .hudtxt{display:none}}
+@media (prefers-reduced-motion:reduce){.hud *{animation:none!important}}
+.big20.hud{top:-8vw}
+
+/* ===================== 30 Dec: PHONES ===================== */
+@media (max-width:760px){
+  /* one swipe, one screen: the page settles on each part of the story */
+  html{scroll-snap-type:y mandatory}
+  #open,.stack,#chlorella .step,#range,#years,#watch{scroll-snap-align:start;scroll-snap-stop:always}
+  #start,.collage{scroll-snap-align:center;scroll-snap-stop:always}
+  .site-foot{scroll-snap-align:end}
+
+  /* videos after the opening: the film sits in the top part, framed on the people; the words sit below on black */
+  #montage{background:#0b0b0b}
+  #montage .m video,#montage .m img{position:absolute;inset:0 0 auto 0;height:64%;object-position:var(--fx,50%) 50%}
+  #montage .m::after{background:linear-gradient(180deg,transparent 40%,rgba(11,11,11,.2) 52%,#0b0b0b 64%)}
+  .mshade{display:none}
+  #mwords{left:22px;right:22px;bottom:96px;max-width:none}
+  #mwords h2{font-size:31px;line-height:1.08;letter-spacing:-.02em}
+  #mwords p{font-size:15.5px;line-height:1.5;margin-top:10px;color:rgba(255,255,255,.82);text-shadow:none}
+  #bars{left:22px;bottom:68px}
+  #montage .mintro{display:none}
+
+  /* the chlorella story: each step fills the screen, words in the lower half */
+  #chlorella .step{min-height:100svh;padding:0 22px 96px;display:flex;flex-direction:column;justify-content:flex-end}
+  #chlorella .step:first-child,#chlorella .step:last-child{min-height:100svh}
+  #chlorella .step h2{font-size:54px}
+  #chlorella .step b{font-size:72px;line-height:1}
+  #chlorella .step h3{font-size:26px;margin:6px 0 8px}
+  #chlorella .step p{font-size:16px;line-height:1.55}
+  #chlorella .step .credit{display:none}
+
+  /* Meet the four: one product fits about one screen */
+  #range{padding-top:84px;padding-bottom:40px}
+  #range .head p{display:none}
+  #range h2{font-size:40px}
+  .gal{aspect-ratio:4/3;border-radius:16px}
+  .panel .info{padding-top:16px}
+  .panel .info h3{font-size:22px;margin:2px 0 6px}
+  .panel .info .kind{font-size:28px}
+  .panel .info .line{font-size:15px;margin-bottom:10px}
+  .panel .info h4{display:none}
+  .panel .info ul li{font-size:14.5px;padding:7px 0}
+  .panel .buy{margin-top:14px}
+  .panel .links{margin-top:10px;font-size:14px}
+
+  /* quiz card and twenty years, tighter */
+  #start{padding:24px 20px}
+  .card-quiz{padding:26px 22px}
+  .card-quiz h2{font-size:28px}
+  .card-quiz p{font-size:15px}
+  #years.dark{padding:96px 20px 40px}
+  #years h2{font-size:38px}
+  .collage{height:62svh;margin-top:28px}
+  #bar{bottom:12px}
+}
+/* gallery: five columns, each with its own four or five photos; the frame is shorter than one run, so no photo shows twice at once */
+.collage{height:min(72vh,700px)}
+.collage .plane{--w:clamp(200px,19vw,300px)}
+@media (max-width:760px){.collage{height:56svh}.collage .plane{--w:44vw}}
+/* each column is four copies of its photos, centred, and drifts by exactly one copy: the frame is always full */
+.collage .plane{align-items:center}
+@keyframes colDown{from{transform:translateY(-12.5%)}to{transform:translateY(12.5%)}}
+@keyframes colUp{from{transform:translateY(12.5%)}to{transform:translateY(-12.5%)}}

@@ -61,3 +61,7 @@
 .pres img.photo,.doc img{width:100%;border-radius:12px;object-fit:cover;display:block}
 .pres img.photo{aspect-ratio:1/1;max-height:440px;object-position:50% 20%}
 .doc img{aspect-ratio:4/5;object-position:50% 20%;filter:saturate(.92)}
+/* eight doctors: four across on wide screens, two across on phones, square photos */
+.docs{grid-template-columns:repeat(4,1fr)}
+.doc img{aspect-ratio:1;object-position:50% 25%}
+@media (max-width:900px){.docs{grid-template-columns:repeat(2,1fr);gap:14px}.doc h3{font-size:15px;margin-top:10px}.doc p{font-size:13px;margin-top:4px;line-height:1.4}}

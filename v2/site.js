@@ -1,3 +1,14 @@
+// Smooth scrolling with Lenis (MIT, darkroom.engineering, vendor/). Off for people who ask for less motion;
+// touch scrolling stays native. Pop-ups, map cards and the cart keep their own scrolling.
+(() => {
+  if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 860px), (pointer: coarse)').matches) return;   // phones: native scrolling with snap points
+  const l = new Lenis({ autoRaf: true, lerp: 0.11, wheelMultiplier: 0.95, anchors: { offset: -70 },
+    prevent: n => !!(n.closest && n.closest('dialog, .pin .card, .cart, [data-lenis-prevent]')) });
+  window.lenis = l;
+  // stop the page moving behind an open pop-up
+  new MutationObserver(() => document.querySelector('dialog[open]') ? l.stop() : l.start())
+    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+})();
 // Noble Life prototype: shared behaviour for every page
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -9,7 +20,7 @@
   const save = c => { localStorage.setItem(KEY, JSON.stringify(c)); show(); document.dispatchEvent(new Event('cart')); };
   const count = () => Object.values(read()).reduce((a, b) => a + b, 0);
   const word = id => ($('#' + id) || {}).textContent;
-  const show = () => { const c = $('#cart'); if (c) c.textContent = `${word('w-cart') || 'Cart'} (${count()})`; };
+  const show = () => { const c = $('#cart'); if (!c) return; const n = count(); $('.n', c).textContent = n; c.classList.toggle('has', n > 0); c.setAttribute('aria-label', `${word('w-cart') || 'Cart'} (${n})`); };
   window.NLCart = { read, save, set(slug, n) { const c = read(); if (n > 0) c[slug] = n; else delete c[slug]; save(c); } };
 
   // The product picture flies up into the Cart button
@@ -35,7 +46,7 @@
   const picFor = btn => {
     const box = btn.closest('.panel, .prod, .tile, .res, .pp, #bar, .all4');
     if (!box) return null;
-    if (box.id === 'bar') { const pn = $('.panel:not([hidden])'); return $('.sl.on img', pn) || $('.sl:last-child img', pn) || $('img', box); }
+    if (box.id === 'bar') return $('.it.on img', box) || $('img', box);
     return $('.sl.on img', box) || $('.sl:last-child img', box) || $('.main img', box) || $('img', box);
   };
   window.addToCart = (slugs, n = 1, btn) => {
@@ -55,7 +66,12 @@
   const onScroll = () => head && head.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const menu = $('#menuBtn'), nav = $('header nav');
-  if (menu) menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; });
+  if (menu) {
+    const setMenu = open => { nav.classList.toggle('open', open); head.classList.toggle('menu-open', open); menu.setAttribute('aria-expanded', open); document.documentElement.classList.toggle('no-scroll', open); if (window.lenis) open ? lenis.stop() : lenis.start(); };
+    menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  }
 
   // Product page: gallery and quantity
   const main = $('.gallery .main');
@@ -88,7 +104,7 @@
     const max = Math.max(0, track.scrollWidth - track.parentElement.clientWidth + 40);
     track.style.setProperty('--tx', (p * max).toFixed(1));
   };
-  addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); addEventListener('resize', draw); draw();
+  let dq = 0; addEventListener('scroll', () => { if (!dq) dq = requestAnimationFrame(() => { dq = 0; draw(); }); }, { passive: true }); addEventListener('resize', draw); draw();
 })();
 
 // Country and language picker

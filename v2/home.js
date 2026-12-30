@@ -82,7 +82,7 @@
     panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('in', k === i); });
     if (focus) tabs[i].focus();
     const p = panels[i];
-    $('#bar img').src = p.dataset.cut; $('#bar button').dataset.add = p.dataset.slug; $('#bar span').innerHTML = `<b>${p.dataset.name}</b>${p.dataset.price}`;
+    barTo(i);
     draw();
   }
   tabs.forEach((t, i) => {
@@ -116,6 +116,12 @@
     let x0 = null;
     $('.gal', p).addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
     $('.gal', p).addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) to(at + (dx < 0 ? 1 : -1)); x0 = null; });
+    $('.pinfo', p).addEventListener('click', () => {
+      const d = $('#safety');
+      $('h3', d).textContent = $('.info-src h4', p).textContent;
+      $('div', d).innerHTML = $('.info-src div', p).innerHTML;
+      d.showModal();
+    });
     $('.safe', p).addEventListener('click', () => {
       const d = $('#safety');
       $('h3', d).textContent = $('.safety-src h4', p).textContent;
@@ -158,9 +164,28 @@
     if (!calm && yr.top < h && yr.bottom > 0) $('#years').style.setProperty('--y', ((h - yr.top) / (h + yr.height)).toFixed(3));
     const r = $('#range').getBoundingClientRect();
     panels.forEach((p, i) => { const v = $('.sl.on video', p); if (v) playIf(v, i === prod && r.top < h && r.bottom > 0); });
-    $('#bar').classList.toggle('on', scrollY > h * .9 && !(r.top < h * .5 && r.bottom > h * .5) && $('.site-foot').getBoundingClientRect().top > h);
+    const phoneStory = innerWidth <= 760 && $('.stack').getBoundingClientRect().bottom > h * .5;   // on phones the card would cover the story
+    $('#bar').classList.toggle('on', !phoneStory && scrollY > h * .9 && !(r.top < h * .5 && r.bottom > h * .5) && $('.site-foot').getBoundingClientRect().top > h);
   }
   showProduct(0);
+  // The little product card at the bottom right: cycles through the four, each one slides up and
+  // tucks behind as the next rises into place. Pauses while the pointer is on it.
+  function barTo(i){
+    const bar = $('#bar'); if (!bar) return;
+    if (!bar.dataset.built) {
+      const tpl = $('.it', bar), its = panels.map(p => { const it = tpl.cloneNode(true);
+        $('img', it).src = p.dataset.cut; $('button', it).dataset.add = p.dataset.slug;
+        $('span', it).innerHTML = `<b>${p.dataset.name}</b>${p.dataset.price}`; return it; });
+      tpl.remove(); its.forEach(it => bar.appendChild(it)); bar.dataset.built = 1;
+      its.forEach(it => $('button', it).addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); addToCart(e.currentTarget.dataset.add, 1, e.currentTarget); }));
+      bar.addEventListener('pointerenter', () => bar.dataset.hold = 1); bar.addEventListener('pointerleave', () => delete bar.dataset.hold);
+      setInterval(() => { if (!bar.dataset.hold && bar.classList.contains('on') && !document.hidden) barTo((+bar.dataset.at + 1) % panels.length); }, 3800);
+    }
+    const its = $$('.it', bar), was = +(bar.dataset.at ?? -1);
+    if (was === i) return;
+    its.forEach((it, k) => { it.classList.toggle('on', k === i); it.classList.toggle('out', k === was); it.setAttribute('aria-hidden', k !== i); $('button', it).tabIndex = k === i ? 0 : -1; });
+    bar.dataset.at = i;
+  }
 
   // 6. Twenty years: boxes come in one after another and the numbers count up
   const facts = $('#facts');
@@ -178,7 +203,7 @@
     })(t0);
   }), { threshold: .35 }).observe(facts);
 
-  addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+  let drawQ = 0; addEventListener('scroll', () => { if (!drawQ) drawQ = requestAnimationFrame(() => { drawQ = 0; draw(); }); }, { passive: true });
   addEventListener('resize', draw);
   draw();
 })();
@@ -197,7 +222,7 @@
   const play = () => {
     if (a.preload === 'none') { a.preload = 'auto'; }
     a.volume = a.paused ? 0 : a.volume;
-    a.play().then(() => { b.setAttribute('aria-pressed', 'true'); b.classList.remove('hint'); fade(.45); })
+    a.play().then(() => { b.setAttribute('aria-pressed', 'true'); b.classList.remove('hint'); fade(.25); })
       .catch(() => { b.setAttribute('aria-pressed', 'false'); b.classList.add('hint'); });
   };
   const stop = () => { b.setAttribute('aria-pressed', 'false'); fade(0, () => a.pause()); };
@@ -211,6 +236,6 @@
   b.addEventListener('click', () => { want = a.paused; sessionStorage.setItem(KEY, want ? 'on' : 'off'); want ? play() : stop(); });
   // the first tap anywhere in the zone counts as permission
   addEventListener('pointerdown', e => { if (zone && want && a.paused && e.target !== b && !e.target.closest('#snd')) play(); }, { passive: true });
-  addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
+  let chkQ = 0; addEventListener('scroll', () => { if (!chkQ) chkQ = requestAnimationFrame(() => { chkQ = 0; check(); }); }, { passive: true });
   check();
 })();
