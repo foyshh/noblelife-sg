@@ -194,7 +194,7 @@
   counts.forEach(c => { if (!calm) c.b.textContent = c.from; });
   new IntersectionObserver((es, ob) => es.forEach(e => {
     if (!e.isIntersecting) return;
-    ob.disconnect(); facts.classList.add('in');
+    ob.disconnect(); facts.classList.add('in'); $('#years').classList.add('in20');
     if (calm) { counts.forEach(c => c.b.textContent = c.to); return; }
     const t0 = performance.now(), D = 1800;
     (function step(now){

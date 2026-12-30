@@ -499,3 +499,13 @@ body.hide-head #snd{top:14px}
 .collage .plane{align-items:center}
 @keyframes colDown{from{transform:translateY(-12.5%)}to{transform:translateY(12.5%)}}
 @keyframes colUp{from{transform:translateY(12.5%)}to{transform:translateY(-12.5%)}}
+/* 31 Dec: the 20 sits behind the cards and keeps still. Only the outline draws in once, briefly, when the section arrives. */
+.big20.hud{z-index:0;pointer-events:none}
+#years h2,#years .kick,#facts{position:relative;z-index:2}
+#facts>*,#facts>div{background:#1a1b1c}
+#facts>a:hover{background:#16282c}
+.hud .rg,.hud .beam,.hud .trace{display:none}
+.hud *{animation:none!important}
+.hud .edge0{opacity:.55;stroke-dasharray:6000;stroke-dashoffset:6000;transition:stroke-dashoffset 1.4s cubic-bezier(.22,.61,.36,1)}
+#years.in20 .hud .edge0{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.hud .edge0{stroke-dashoffset:0;transition:none}}

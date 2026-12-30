@@ -570,3 +570,73 @@ html.no-scroll{overflow:hidden}
 body.hide-head header.menu-open{transform:none}
 @media (max-width:860px){#menuBtn{margin:0}}
 header.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none;transform:none!important;background:var(--paper);will-change:auto}
+
+/* ===================== 31 Dec: Where we are, the dotted globe (from Slate's Straits MedTech globe, Noble Life colours) ===================== */
+.where2{max-width:none;padding:0}
+.where2 .world{position:relative;display:grid;grid-template-columns:minmax(330px,34vw) minmax(0,1fr);gap:clamp(16px,3vw,56px);align-items:center;
+  min-height:100svh;padding:calc(76px + 2vh) var(--pad,40px) 4vh;background:radial-gradient(60% 70% at 72% 50%,rgba(2,207,246,.09),transparent 70%),#121314;color:#f3f1ea;overflow:clip}
+.where2 .a-kick{color:#02cff6}
+.where2 .world h1{font-size:clamp(38px,4.2vw,68px);line-height:1.02;letter-spacing:-.03em;margin:10px 0 12px;font-weight:500}
+.where2 .world .lead{color:rgba(243,241,234,.66);font-size:17px;max-width:24em;margin:0}
+.where2 .regions{margin:clamp(16px,3vh,28px) 0 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.where2 .regions button{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:16px;align-items:baseline;width:100%;padding:clamp(6px,1.1vh,10px) 0;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
+.where2 .regions button::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:#02cff6;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.where2 .regions [aria-pressed=true]::before{transform:none}
+.where2 .regions button:focus-visible{outline:2px solid #02cff6;outline-offset:3px}
+.where2 .regions b{font-weight:500;font-size:clamp(15px,1.25vw,19px);text-transform:uppercase;white-space:nowrap;letter-spacing:.06em}
+.where2 .regions span{color:rgba(243,241,234,.5);font-size:13px;line-height:1.3;text-align:end;opacity:0;transition:opacity .4s}
+.where2 .regions button:hover span,.where2 .regions [aria-pressed=true] span{opacity:1}
+/* airport board letters */
+.where2 .regions b i{position:relative;display:inline-block;width:.86em;height:1.42em;margin-right:2px;overflow:hidden;border-radius:2px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);text-align:center;font-style:normal;vertical-align:middle;letter-spacing:0;transition:background .5s,color .5s}
+.where2 .regions b i.gap{width:.34em;background:none;box-shadow:none}
+.where2 .regions b i:not(.gap)::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)}
+.where2 .regions em{display:block;font-style:normal;line-height:1.42;backface-visibility:hidden}
+.where2 .regions [aria-pressed=true] b i:not(.gap){background:#02cff6;color:#121314;box-shadow:none}
+.where2 .regions [aria-pressed=true] b i::after{background:rgba(0,0,0,.18)}
+/* the picked region's addresses */
+.where2 .wcard{min-height:120px}
+.where2 .wcard h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#02cff6;margin:0 0 8px;font-weight:600}
+.where2 .wcard ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 18px}
+.where2 .wcard li{display:grid;gap:2px;font-size:13px;line-height:1.45;color:rgba(243,241,234,.7)}
+.where2 .wcard li b{color:#f3f1ea;font-size:14px;font-weight:600}
+.where2 .wcard li a{color:#02cff6;text-decoration:none;font-weight:500}
+.where2 .wcard.flip{animation:wflip .55s cubic-bezier(.22,.61,.36,1)}
+@keyframes wflip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.where2 .globe{justify-self:center;width:min(100%,calc((100svh - 76px) * 1.08));margin:-4% 0}
+.where2 .globe canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
+.where2 .globe canvas:active{cursor:grabbing}
+.where2>.note{padding:14px var(--pad,40px) 0;margin:0}
+/* talk to our team, with the form beside it */
+.where2 .reach2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);padding:clamp(56px,8vw,110px) var(--pad,40px) clamp(64px,8vw,120px);align-items:start}
+.where2 .reach2 h2{font-size:clamp(30px,3.2vw,48px);line-height:1.05;letter-spacing:-.025em;margin:8px 0 10px}
+.where2 .reach2 .r-head>p{color:#55524b;margin:0 0 22px}
+.where2 .reach2 .ways{display:grid;gap:10px}
+.where2 .reach2 .way{background:#fff;border-radius:14px;padding:16px 18px;color:inherit;text-decoration:none;display:grid;grid-template-columns:110px 1fr;gap:2px 14px;align-items:baseline;transition:transform .2s,box-shadow .2s}
+.where2 .reach2 .way:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.where2 .reach2 .way small{color:#6b6b6b;font-size:13px;grid-row:span 2}
+.where2 .reach2 .way b{font-size:17px;word-break:break-word}.where2 .reach2 .way span{font-size:13px;color:#6b6b6b}
+.where2 .write{background:#121314;color:#f3f1ea;border-radius:20px;padding:clamp(22px,3vw,36px)}
+.where2 .write h3{font-size:22px;margin:0 0 18px;font-weight:500}
+.where2 .write .ask-form{grid-template-columns:1fr 1fr;gap:12px}
+.where2 .write .ask-form .wide{grid-column:1/-1}
+.where2 .write .ask-form label{color:rgba(243,241,234,.75);font-weight:500}
+.where2 .write .ask-form input,.where2 .write .ask-form select,.where2 .write .ask-form textarea{background:#1c1d1f;border:1px solid rgba(255,255,255,.12);color:#f3f1ea;border-radius:10px}
+.where2 .write .ask-form input:focus,.where2 .write .ask-form select:focus,.where2 .write .ask-form textarea:focus{outline:none;border-color:#02cff6;box-shadow:0 0 0 3px rgba(2,207,246,.18)}
+.where2 .write .ask-form .btn{justify-self:start;background:#02cff6;color:#121314;border:0;font-weight:600}
+.where2 .write .note{color:rgba(243,241,234,.5);font-size:13px;margin-top:14px}
+@media (max-width:900px){
+  .where2 .world{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:84px 20px 32px;gap:0}
+  .where2 .w-side{display:contents}
+  .where2 .a-kick,.where2 .world h1,.where2 .world .lead{order:-2;position:relative;z-index:1}
+  .where2 .world h1{font-size:36px}
+  .where2 .globe{order:-1;width:112vw;margin:-10px 0 -14px -6vw}
+  .where2 .regions b{font-size:14px}.where2 .regions b i{width:.8em;margin-right:1px}
+  .where2 .regions span{display:none}
+  .where2>.note{padding:14px 20px 0}
+  .where2 .reach2{grid-template-columns:1fr;padding:56px 20px 64px}
+  .where2 .reach2 .way{grid-template-columns:1fr}
+  .where2 .reach2 .way small{grid-row:auto}
+  .where2 .write .ask-form{grid-template-columns:1fr}
+}
+@media (max-width:900px){.where2 .globe{margin:-10px 0 -14px calc(-6vw - 20px)}}
+.where2 .write .ask-form>*{min-width:0}.where2 .write .ask-form input,.where2 .write .ask-form select,.where2 .write .ask-form textarea{width:100%;box-sizing:border-box;min-width:0}
