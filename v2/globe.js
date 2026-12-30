@@ -49,10 +49,10 @@ bs.forEach((b, i) => b.onclick = () => { auto = false; pick(i); });
 const worldTo = () => { const r = world.getBoundingClientRect(), h = innerHeight; Z = calm ? 1 : 1 + 2.2 * (1 - smooth(cl((h * .95 - r.top) / (h * .95 - 70)))); };
 addEventListener('scroll', worldTo, { passive: true }); worldTo();
 
-/* Noble Life colours on dark: ink is cyan at full strength, softer cyan, and two greys for land and sea */
-const INK = ['#02cff6', '#1e1e1e', '#6f7773', '#cfd2cb'], pile = Array.from({ length: 48 }, () => []);
+/* Colours reversed (Foyshal): blue land, dark highlights. SHOW maps each ink to the colour drawn. Noble Life colours on dark: ink is cyan at full strength, softer cyan, and two greys for land and sea */
+const INK = ['#02cff6', '#1e1e1e', '#6f7773', '#cfd2cb'], SHOW = { '#02cff6': '#1e1e1e', '#1e1e1e': '#0b8aa3', '#6f7773': '#02cff6', '#cfd2cb': '#bfe6ee' }, pile = Array.from({ length: 48 }, () => []);
 const put = (X, Y, s, col, al) => { pile[INK.indexOf(col) * 12 + Math.min(11, al * 10 | 0)].push(X, Y, s); };
-const flush = () => { for (let k = 0; k < 48; k++) { const l = pile[k]; if (!l.length) continue; x.fillStyle = INK[k / 12 | 0]; x.globalAlpha = Math.min(1, (k % 12 + .5) / 10); for (let i = 0; i < l.length; i += 3) { const s = l[i + 2]; x.fillRect(l[i] - s / 2, l[i + 1] - s / 2, s, s); } l.length = 0; } x.globalAlpha = 1; };
+const flush = () => { for (let k = 0; k < 48; k++) { const l = pile[k]; if (!l.length) continue; x.fillStyle = SHOW[INK[k / 12 | 0]]; x.globalAlpha = Math.min(1, (k % 12 + .5) / 10); for (let i = 0; i < l.length; i += 3) { const s = l[i + 2]; x.fillRect(l[i] - s / 2, l[i + 1] - s / 2, s, s); } l.length = 0; } x.globalAlpha = 1; };
 function draw(T) {
   const S = W / 2, r = W * .375 * Z, a = lo * R, b = la * R, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), k = W / 760, sec = T / 1000, A = calm ? 99 : (T - born) / 1000;
   const f = v => { const X = v[0] * ca - v[2] * sa, Q = v[0] * sa + v[2] * ca; return [S + X * r, S - (v[1] * cb - Q * sb) * r, v[1] * sb + Q * cb]; };
@@ -116,11 +116,11 @@ function draw(T) {
   };
   /* Singapore breathes: two rings widen and fade */
   const sg = f(SG);
-  if (sg[2] > 0) { x.strokeStyle = '#02cff6'; [0, .5].forEach(o => { const u = calm ? .3 : (T / 2600 + o) % 1; x.globalAlpha = (1 - u) * .8; x.lineWidth = 1; x.beginPath(); x.arc(sg[0], sg[1], 4 + u * 34 * k, 0, 7); x.stroke(); }); x.globalAlpha = 1; }
+  if (sg[2] > 0) { x.strokeStyle = '#1e1e1e'; [0, .5].forEach(o => { const u = calm ? .3 : (T / 2600 + o) % 1; x.globalAlpha = (1 - u) * .8; x.lineWidth = 1; x.beginPath(); x.arc(sg[0], sg[1], 4 + u * 34 * k, 0, 7); x.stroke(); }); x.globalAlpha = 1; }
   /* a target closes in on each office, and the distance counts up */
   show.forEach(([p, q, u]) => { const s = 7 + (1 - u) * 22, t = calm ? 0 : sec * .7 + (1 - u) * 2; x.save(); x.translate(p[0], p[1]); x.rotate(t); x.globalAlpha = u; x.strokeStyle = '#1e1e1e'; x.lineWidth = 1.5; for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(0, 0, s, i * 1.5708 + .3, i * 1.5708 + 1.2); x.stroke(); } x.fillStyle = '#1e1e1e'; x.beginPath(); x.arc(0, 0, 2.6, 0, 7); x.fill(); x.restore(); });
   x.globalAlpha = 1;
-  if (sg[2] > -.05 && Z < 1.6) { x.fillStyle = '#02cff6'; x.beginPath(); x.arc(sg[0], sg[1], 5.5, 0, 7); x.fill(); tag(sg, 'Singapore', '', true); }
+  if (sg[2] > -.05 && Z < 1.6) { x.fillStyle = '#1e1e1e'; x.beginPath(); x.arc(sg[0], sg[1], 5.5, 0, 7); x.fill(); tag(sg, 'Singapore', '', true); }
   show.forEach(([p, q, u]) => { if (u > .3) tag(p, q.t, (Math.round(q.km * u / 10) * 10).toLocaleString('en') + ' km', false, show.some(([o]) => o[0] > p[0] && o[0] - p[0] < 150 && Math.abs(o[1] - p[1]) < 60)); });
 }
 function loop(T) {
