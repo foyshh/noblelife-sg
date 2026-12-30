@@ -1,6 +1,6 @@
 /* Where we are: a globe made only of dots. The dots fly in and form the world, routes run out from Singapore as light,
    a target closes on each office and the distance counts up. Drag it, or pick a region. The region names turn like an
-   airport board. Adapted from Slate's Straits MedTech globe (Foyshal's own code), in Noble Life's colours. */
+   airport board. Adapted from Slate's Straits MedTech globe (Foyshal's own code), in Noble Life's colours on the plain page. */
 (() => {
 const world = document.getElementById('world'); if (!world) return;
 const $ = s => world.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth <= 900;
@@ -50,7 +50,7 @@ const worldTo = () => { const r = world.getBoundingClientRect(), h = innerHeight
 addEventListener('scroll', worldTo, { passive: true }); worldTo();
 
 /* Noble Life colours on dark: ink is cyan at full strength, softer cyan, and two greys for land and sea */
-const INK = ['#02cff6', '#7fe7fb', '#4f6a70', '#2c3a3d'], pile = Array.from({ length: 48 }, () => []);
+const INK = ['#02cff6', '#1e1e1e', '#6f7773', '#cfd2cb'], pile = Array.from({ length: 48 }, () => []);
 const put = (X, Y, s, col, al) => { pile[INK.indexOf(col) * 12 + Math.min(11, al * 10 | 0)].push(X, Y, s); };
 const flush = () => { for (let k = 0; k < 48; k++) { const l = pile[k]; if (!l.length) continue; x.fillStyle = INK[k / 12 | 0]; x.globalAlpha = Math.min(1, (k % 12 + .5) / 10); for (let i = 0; i < l.length; i += 3) { const s = l[i + 2]; x.fillRect(l[i] - s / 2, l[i + 1] - s / 2, s, s); } l.length = 0; } x.globalAlpha = 1; };
 function draw(T) {
@@ -65,9 +65,9 @@ function draw(T) {
     const g = wave - p.d, w = p.land && g > 0 && g < .42 ? (1 - g / .42) * (1 - wave / 3.8) : 0, sc = p.land && Math.abs(y - scan) < .05 ? 1 : 0;
     const m = (1 + (1 - e) * (.35 + p.b * 1.1) + w * .045) * r, px = S + X * m, py = S - y * m; if (px < 0 || py < 0 || px > W || py > W) continue;
     const v = edge(px, py) * e; if (v < .05) continue;
-    if (z < 0) put(px, py, 1.3 * k * zs + .4, '#2c3a3d', .5 * v);
-    else if (!p.land) put(px, py, 1.2 * k * zs + .4, '#2c3a3d', (.35 + (1 - z) * .5) * v);
-    else put(px, py, Math.max(1.3, (1.5 + z * 1.1) * k) * zs + w * 2 * k + (p.on ? .8 * k : 0) + sc * 1.1, p.on || sc ? '#02cff6' : w > .1 ? '#7fe7fb' : '#4f6a70', (p.on || w > .1 || sc ? .95 : .45 + z * .55) * v);
+    if (z < 0) put(px, py, 1.3 * k * zs + .4, '#cfd2cb', .5 * v);
+    else if (!p.land) put(px, py, 1.2 * k * zs + .4, '#cfd2cb', (.35 + (1 - z) * .5) * v);
+    else put(px, py, Math.max(1.3, (1.5 + z * 1.1) * k) * zs + w * 2 * k + (p.on ? .8 * k : 0) + sc * 1.1, p.on || sc ? '#02cff6' : w > .1 ? '#1e1e1e' : '#6f7773', (p.on || w > .1 || sc ? .95 : .45 + z * .55) * v);
   }
   /* rings of dots around it, like an instrument */
   const born2 = smooth(cl((A - .9) / 1.4)), spin = calm ? .6 : sec;
@@ -79,17 +79,17 @@ function draw(T) {
         const g = i / n * 6.2832 + spin * sp, u = Math.cos(g) * q * rr, v = Math.sin(g) * q * tilt * rr, bk = Math.sin(g) < 0, X = S + u * cr - v * sr, Y = S + u * sr + v * cr;
         if (bk && Math.hypot(X - S, Y - S) < rr) continue;
         const hd = i % n < 9 ? 1 - (i % n) / 9 : 0;
-        put(X, Y, (1.3 + hd * 2.6) * k + .4, hd > .3 ? '#02cff6' : '#4f6a70', (bk ? .3 : .6 + hd * .4) * edge(X, Y));
+        put(X, Y, (1.3 + hd * 2.6) * k + .4, hd > .3 ? '#02cff6' : '#6f7773', (bk ? .3 : .6 + hd * .4) * edge(X, Y));
       }
     }
     for (let i = 0; i < 180 * born2; i++) {
       const g = i / 180 * 6.2832 - 1.57, L = i % 15 ? 1 : 3, arc = ((g + 1.57 + spin * .22) % 2.0944 + 2.0944) % 2.0944 < .34;
-      for (let j = 0; j < L; j++) { const q = (1.255 + j * .017) * rr, X = S + Math.cos(g) * q, Y = S + Math.sin(g) * q; put(X, Y, arc ? 2.3 * k + .4 : 1.2 * k + .3, arc ? '#02cff6' : '#4f6a70', (arc ? .9 : .55) * edge(X, Y)); }
+      for (let j = 0; j < L; j++) { const q = (1.255 + j * .017) * rr, X = S + Math.cos(g) * q, Y = S + Math.sin(g) * q; put(X, Y, arc ? 2.3 * k + .4 : 1.2 * k + .3, arc ? '#02cff6' : '#6f7773', (arc ? .9 : .55) * edge(X, Y)); }
     }
   }
   const vis = p => p[2] > 0 || Math.hypot(p[0] - S, p[1] - S) > r;
   /* the other regions' routes, faint, with dots drifting along them */
-  regs.forEach((g, i) => { if (i === on || A < 1.6) return; g.to.forEach((q, j) => { if (!q.l.length) return; for (let m = 2; m < 72; m += 4) { const p = f(q.l[(m + (calm ? 0 : sec * 5 + j)) % 72 | 0]); if (vis(p)) put(p[0], p[1], 1.3 * k + .4, '#4f6a70', .6 * edge(p[0], p[1])); } }); });
+  regs.forEach((g, i) => { if (i === on || A < 1.6) return; g.to.forEach((q, j) => { if (!q.l.length) return; for (let m = 2; m < 72; m += 4) { const p = f(q.l[(m + (calm ? 0 : sec * 5 + j)) % 72 | 0]); if (vis(p)) put(p[0], p[1], 1.3 * k + .4, '#6f7773', .6 * edge(p[0], p[1])); } }); });
   /* the picked region: routes run out as light, a bright head travelling along each */
   const g = regs[on], show = [];
   if (g && A > 1) {
@@ -97,7 +97,7 @@ function draw(T) {
     g.to.forEach((q, i) => {
       if (!q.l.length) return;
       const hd = calm ? -9 : ((T - t0) / 2100 + i * .31) % 1 * 90;
-      for (let m = 0; m <= 72 * u; m++) { const p = f(q.l[m]); if (!vis(p)) continue; const near = hd - m, w = near >= 0 && near < 16 ? 1 - near / 16 : 0; put(p[0], p[1], (1.7 + w * 3.4) * k + .6, w > .2 ? '#7fe7fb' : '#02cff6', .6 + w * .4); }
+      for (let m = 0; m <= 72 * u; m++) { const p = f(q.l[m]); if (!vis(p)) continue; const near = hd - m, w = near >= 0 && near < 16 ? 1 - near / 16 : 0; put(p[0], p[1], (1.7 + w * 3.4) * k + .6, w > .2 ? '#1e1e1e' : '#02cff6', .6 + w * .4); }
       const p = f(q.v); if (u > .86 && p[2] > -.05) show.push([p, q, cl((u - .86) / .14)]);
     });
   }
@@ -108,17 +108,17 @@ function draw(T) {
     let X = lerp(left ? p[0] - 16 - w : p[0] + 16, ed, W - w - ed), Y = p[1] - h - 10;
     while (boxes.some(o => X < o[0] + o[2] + 4 && X + w + 4 > o[0] && Y < o[1] + h + 4 && Y + h + 4 > o[1])) Y += 6;
     boxes.push([X, Y, w]);
-    x.strokeStyle = '#02cff6'; x.lineWidth = 1; x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(left ? X + w : X, Y + h / 2); x.stroke();
-    x.fillStyle = strong ? '#02cff6' : 'rgba(18,19,20,.86)'; x.fillRect(X, Y, w, h);
+    x.strokeStyle = '#1e1e1e'; x.lineWidth = 1; x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(left ? X + w : X, Y + h / 2); x.stroke();
+    x.fillStyle = strong ? '#02cff6' : 'rgba(255,255,255,.92)'; x.fillRect(X, Y, w, h);
     if (!strong) { const q = 6; x.beginPath(); [[X, Y, 1, 1], [X + w, Y, -1, 1], [X, Y + h, 1, -1], [X + w, Y + h, -1, -1]].forEach(([a, b, cc, d]) => { x.moveTo(a + cc * q, b); x.lineTo(a, b); x.lineTo(a, b + d * q); }); x.stroke(); }
-    x.textBaseline = 'middle'; x.font = `600 ${phone() ? 12 : 14}px ${FONT}`; x.fillStyle = strong ? '#121314' : '#f3f1ea'; x.fillText(t, X + 9, Y + h / 2 + 1);
-    if (s) { x.font = `500 ${phone() ? 12 : 14}px ${FONT}`; x.fillStyle = '#7fe7fb'; x.fillText(s, X + 19 + w1, Y + h / 2 + 1); }
+    x.textBaseline = 'middle'; x.font = `600 ${phone() ? 12 : 14}px ${FONT}`; x.fillStyle = '#1e1e1e'; x.fillText(t, X + 9, Y + h / 2 + 1);
+    if (s) { x.font = `500 ${phone() ? 12 : 14}px ${FONT}`; x.fillStyle = '#0b8aa3'; x.fillText(s, X + 19 + w1, Y + h / 2 + 1); }
   };
   /* Singapore breathes: two rings widen and fade */
   const sg = f(SG);
   if (sg[2] > 0) { x.strokeStyle = '#02cff6'; [0, .5].forEach(o => { const u = calm ? .3 : (T / 2600 + o) % 1; x.globalAlpha = (1 - u) * .8; x.lineWidth = 1; x.beginPath(); x.arc(sg[0], sg[1], 4 + u * 34 * k, 0, 7); x.stroke(); }); x.globalAlpha = 1; }
   /* a target closes in on each office, and the distance counts up */
-  show.forEach(([p, q, u]) => { const s = 7 + (1 - u) * 22, t = calm ? 0 : sec * .7 + (1 - u) * 2; x.save(); x.translate(p[0], p[1]); x.rotate(t); x.globalAlpha = u; x.strokeStyle = '#02cff6'; x.lineWidth = 1.5; for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(0, 0, s, i * 1.5708 + .3, i * 1.5708 + 1.2); x.stroke(); } x.fillStyle = '#02cff6'; x.beginPath(); x.arc(0, 0, 2.6, 0, 7); x.fill(); x.restore(); });
+  show.forEach(([p, q, u]) => { const s = 7 + (1 - u) * 22, t = calm ? 0 : sec * .7 + (1 - u) * 2; x.save(); x.translate(p[0], p[1]); x.rotate(t); x.globalAlpha = u; x.strokeStyle = '#1e1e1e'; x.lineWidth = 1.5; for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(0, 0, s, i * 1.5708 + .3, i * 1.5708 + 1.2); x.stroke(); } x.fillStyle = '#1e1e1e'; x.beginPath(); x.arc(0, 0, 2.6, 0, 7); x.fill(); x.restore(); });
   x.globalAlpha = 1;
   if (sg[2] > -.05 && Z < 1.6) { x.fillStyle = '#02cff6'; x.beginPath(); x.arc(sg[0], sg[1], 5.5, 0, 7); x.fill(); tag(sg, 'Singapore', '', true); }
   show.forEach(([p, q, u]) => { if (u > .3) tag(p, q.t, (Math.round(q.km * u / 10) * 10).toLocaleString('en') + ' km', false, show.some(([o]) => o[0] > p[0] && o[0] - p[0] < 150 && Math.abs(o[1] - p[1]) < 60)); });

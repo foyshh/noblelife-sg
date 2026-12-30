@@ -640,3 +640,23 @@ header.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none;transform:non
 }
 @media (max-width:900px){.where2 .globe{margin:-10px 0 -14px calc(-6vw - 20px)}}
 .where2 .write .ask-form>*{min-width:0}.where2 .write .ask-form input,.where2 .write .ask-form select,.where2 .write .ask-form textarea{width:100%;box-sizing:border-box;min-width:0}
+/* 31 Dec (later): plain page background, dark text, no lines between the regions */
+.where2 .world{background:var(--paper);color:#1e1e1e}
+.where2 .a-kick{color:#0b8aa3}
+.where2 .world .lead{color:#55524b}
+.where2 .regions{border:0}
+.where2 .regions button{border:0}
+.where2 .regions button::before{content:none}
+.where2 .regions span{color:#6b685f}
+.where2 .regions b i{background:rgba(30,30,30,.06);box-shadow:inset 0 0 0 1px rgba(30,30,30,.06)}
+.where2 .regions b i:not(.gap)::after{background:rgba(30,30,30,.12)}
+.where2 .regions [aria-pressed=true] b i:not(.gap){background:#1e1e1e;color:#fff}
+.where2 .regions [aria-pressed=true] b i::after{background:rgba(255,255,255,.22)}
+.where2 .regions button:focus-visible{outline-color:#1e1e1e}
+.where2 .wcard h3{color:#0b8aa3}
+.where2 .wcard li{color:#55524b}.where2 .wcard li b{color:#1e1e1e}.where2 .wcard li a{color:#0b8aa3}
+.where2 .write{background:#fff;color:#1e1e1e}
+.where2 .write .ask-form label{color:#3d3b36}
+.where2 .write .ask-form input,.where2 .write .ask-form select,.where2 .write .ask-form textarea{background:#f6f5f1;border:1px solid #dcd8cd;color:#1e1e1e}
+.where2 .write .ask-form .btn{background:#1e1e1e;color:#fff}
+.where2 .write .note{color:#6b685f}
